@@ -4,11 +4,11 @@
 
 | 想解决的问题 | 入口 | 可核对的结果 |
 |---|---|---|
-| 哪些文件属于哪一层，任务如何触发函数 | [代码理解](codeagent/understanding/) | [TC387 多核拓扑](codeagent/understanding/experiments/2026-12-28_tc/output/report.md) |
-| 调用是否真的绑定，固件和轨迹能证明什么 | [证据分级](codeagent/understanding/evidence/) | [六工程统计](codeagent/understanding/evidence/output/levels.json) |
-| 如何把模型的审核意见变成可测试的判断 | [审核](codeagent/review/) | [水泵阈值反例](codeagent/review/experiments/2026-12-28_pump/) |
-| 遇到陌生构建方式，规则能否改进 | [规则学习](codeagent/evolution/) | [回归前后](codeagent/evolution/experiments/2026-12-25_six_projects/) |
-| 如何检索已有函数和组合组件 | [组件复用](codeagent/composition/) | [车灯独立出题实验](codeagent/composition/experiments/2026-12-28_lighting/) |
+| 哪些文件属于哪一层，任务如何触发函数 | [代码理解](understanding/) | [TC387 多核拓扑](understanding/experiments/2026-12-28_tc/output/report.md) |
+| 调用是否真的绑定，固件和轨迹能证明什么 | [证据分级](understanding/evidence/) | [六工程统计](understanding/evidence/output/levels.json) |
+| 如何把模型的审核意见变成可测试的判断 | [审核](review/) | [水泵阈值反例](review/experiments/2026-12-28_pump/) |
+| 遇到陌生构建方式，规则能否改进 | [规则学习](evolution/) | [回归前后](evolution/experiments/2026-12-25_six_projects/) |
+| 如何检索已有函数和组合组件 | [组件复用](composition/) | [车灯独立出题实验](composition/experiments/2026-12-28_lighting/) |
 
 ## 快速验证
 
@@ -18,14 +18,14 @@ Linux、Python 3.12、Git、GCC。不要使用 Python 的 -O 模式。以下命�
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-D=codeagent/review/experiments/2026-12-28_pump
+D=review/experiments/2026-12-28_pump
 python -m codeagent review "$D/input" --requirements "$D/input/requirement.txt" -o pump
-python -m codeagent find codeagent/review/runs/pump/output_json/components.json PumpTask
+python -m codeagent find review/runs/pump/output_json/components.json PumpTask
 python "$D/tests/run.py"
-python -m unittest discover -s codeagent/integration/tests
+python -m unittest discover -s integration/tests
 ~~~
 
-打开 [审核模块](codeagent/review/) 下 runs/pump/output/report.md 查看两层架构和 Monitor → PumpTask → Pump_Write 路径。每次指定新的任务名，省略 -o 自动命名。运行时输出不加入 Git。
+打开 [审核模块](review/) 下 runs/pump/output/report.md 查看两层架构和 Monitor → PumpTask → Pump_Write 路径。每次指定新的任务名，省略 -o 自动命名。运行时输出不加入 Git。
 
 ## 接入自己的工程
 

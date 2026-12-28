@@ -2,7 +2,7 @@
 
 from pathlib import Path
 import argparse, subprocess, sys, json
-from codeagent.understanding.code.graph import build, dump
+from understanding.code.graph import build, dump
 from .artifacts import restore, publish
 from tempfile import TemporaryDirectory
 import shutil, re
@@ -63,7 +63,7 @@ def main():
     p.add_argument("--period", type=int)
     a = ap.parse_args()
     if a.cmd == "find":
-        from codeagent.composition.code.components import lookup
+        from composition.code.components import lookup
 
         print(
             json.dumps(lookup(a.graph, a.query, a.period), ensure_ascii=False, indent=2)
@@ -107,15 +107,15 @@ def execute(a, work, dest, ap):
         )
         print(build(a.out))
         if a.cmd == "analyze" and (a.gitnexus or a.archify):
-            from codeagent.understanding.code.compare import compare
+            from understanding.code.compare import compare
 
             compare(a.out, a.gitnexus, a.archify)
         if a.investigate:
-            from codeagent.understanding.code.investigate import investigate
+            from understanding.code.investigate import investigate
 
             print(investigate(a.repo, a.out, a.db))
         if getattr(a, "elf", None):
-            from codeagent.understanding.evidence.code.firmware import extract
+            from understanding.evidence.code.firmware import extract
 
             sites = json.loads((a.out / "sites.json").read_text())
             dump(
@@ -123,7 +123,7 @@ def execute(a, work, dest, ap):
                 extract(a.elf, [(None, *s.values()) for s in sites if s["level"] == 4]),
             )
         if a.cmd == "review":
-            from codeagent.review.code.review import review
+            from review.code.review import review
 
             review(a)
     elif a.cmd == "evolve":

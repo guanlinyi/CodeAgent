@@ -39,7 +39,7 @@ def build(out):
             dict(caller=a, target=b, file=f, line=l, definition=h, at=n, level=grade)
         )
     dump(out / "sites.json", sites)
-    from codeagent.composition.code.components import catalog
+    from composition.code.components import catalog
 
     catalog(out, sites, cc, roles)
     layers = Counter(roles.values())

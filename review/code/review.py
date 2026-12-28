@@ -1,7 +1,7 @@
 """Evidence-first review. Model output is advisory, never evaluated as code."""
 
 import json
-from codeagent.understanding.code.graph import dump
+from understanding.code.graph import dump
 
 
 def review(args):

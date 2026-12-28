@@ -2,5 +2,5 @@ __pycache__/
 *.pyc
 .venv/
 **/runs/
-codeagent/evolution/registry/
+evolution/registry/
 .ruff_cache/

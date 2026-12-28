@@ -5,7 +5,7 @@
 在仓库根目录运行以下命令。第一条生成审核材料，提供 `--model 路径` 时才调用模型。第二条比较三个固定版本。
 
 ~~~sh
-D=codeagent/review/experiments/2026-12-28_pump
+D=review/experiments/2026-12-28_pump
 python -m codeagent review "$D/input" --requirements "$D/input/requirement.txt" --limit 1
 python "$D/tests/run.py"
 ~~~

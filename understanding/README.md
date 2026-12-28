@@ -4,6 +4,6 @@
 
 [入口](code/run.py)调度 Tree-sitter、Clang、ARXML、OIL、任务宏和 ELF 解析。[图生成器](code/graph.py)合并规则和静态证据。report.md 展示跨层调用与前 120 条调度和调用关系。output_json 中的 sites.json 保留逐调用点等级，clang.json 保留宏、USR 与诊断，topology.json 为完整候选。按名称聚合的图可能合并同名节点。--investigate 仅尝试唯一的头文件大小写映射，在临时副本复查诊断和严格绑定变化，绝不改源仓。
 
-可用 --gitnexus 指向 functions.json、calls.json 所在目录。已有 GitNexus 1.6.12 索引时，使用 Node 24 与 @ladybugdb/core 0.18.3 执行 `node codeagent/understanding/code/export_gitnexus.cjs 工程目录 导出目录`。--archify 接收 cpp-source-direct-v1 的 raw-facts.json。只比较同范围、同路径的直接调用，外部索引不提升等级。
+可用 --gitnexus 指向 functions.json、calls.json 所在目录。已有 GitNexus 1.6.12 索引时，使用 Node 24 与 @ladybugdb/core 0.18.3 执行 `node understanding/code/export_gitnexus.cjs 工程目录 导出目录`。--archify 接收 cpp-source-direct-v1 的 raw-facts.json。只比较同范围、同路径的直接调用，外部索引不提升等级。
 
 实验记录见 [arccore](experiments/2026-12-28_arccore/)、[S32K144](experiments/2026-12-28_s32/) 和 [TC387](experiments/2026-12-28_tc/)。进一步核对[二进制与运行证据](evidence/)。

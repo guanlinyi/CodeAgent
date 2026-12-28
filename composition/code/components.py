@@ -2,7 +2,7 @@
 
 import json
 import networkx as nx
-from codeagent.understanding.code.graph import dump
+from understanding.code.graph import dump
 
 
 def catalog(out, sites, clang, roles):

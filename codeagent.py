@@ -1,4 +1,4 @@
-from .integration.code.cli import main
+from integration.code.cli import main
 
 if __name__ == "__main__":
     main()

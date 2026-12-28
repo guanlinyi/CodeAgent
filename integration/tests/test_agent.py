@@ -1,9 +1,9 @@
 from pathlib import Path
 import tempfile, subprocess, json, sys, unittest
-from codeagent.composition.code.components import lookup
-from codeagent.evolution.code.guard import tests as guard_tests
+from composition.code.components import lookup
+from evolution.code.guard import tests as guard_tests
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def get(p):
@@ -24,7 +24,7 @@ class AgentTest(unittest.TestCase):
             "adapters": "evolution/adapters",
             "evidence": "understanding/evidence",
         }[args[0]]
-        self.out = ROOT / "codeagent" / purpose / "runs" / self.task
+        self.out = ROOT / purpose / "runs" / self.task
         if args[0] in ("review", "analyze"):
             self.out = self.out / "output_json"
         else:
