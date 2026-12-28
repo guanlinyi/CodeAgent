@@ -1,10 +1,10 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>CodeWeaver · 车灯盲测</title>
+<title>CodeUnderstanding · 车灯盲测</title>
 <style>
 body{margin:auto;padding:5vw;max-width:980px;font:16px/1.75 'Microsoft YaHei',sans-serif;color:#18304a;background:#f5f8fb}
 h1,h2{line-height:1.35} small,b,summary{color:#006d68} section,details{background:white;padding:16px 24px;margin:10px 0;border:1px solid #dae4ed;border-radius:10px}
 summary{cursor:pointer;font-weight:bold}svg{width:100%;font-size:15px;fill:#25425c} strong{white-space:nowrap}
-</style><small>CODEWEAVER　 /　S32K144　 /　10 ms 主机仿真</small>
+</style><small>CODEUNDERSTANDING　 /　S32K144　 /　10 ms 主机仿真</small>
 <h1>倒车横向来车警示如何接入原车灯光</h1>
 <section><strong>独立验收　161 / 161 场景</strong>　　 <strong>原功能回归　780 / 780 场景</strong>　　 <strong>选定控制代码复用　71.36%</strong>
 <p>冻结组件库没有 150 ms 半周期。开发 Agent 选中 step_3，将其 200 ms 模式按 20∶15 推进，左右各保存一份状态。每帧只执行一次原车仲裁和最终输出。</p>
