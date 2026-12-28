@@ -1,7 +1,5 @@
 这张架构图它实际上描述的是 **CodeAgent 如何从一个陌生的代码工程中提取知识，并利用这些知识进行代码审核和组件复用。**
 
-先把原图简化一下：
-
 ```mermaid
 flowchart TD
     A["统一入口 integration"] --> B["代码解析 understanding"]
