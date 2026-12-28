@@ -1,0 +1,27 @@
+{
+  "drivers": [
+    "emit_0",
+    "emit_1",
+    "emit_2",
+    "emit_3"
+  ],
+  "waves": [
+    {
+      "request": 200,
+      "selected": "step_3",
+      "mode": 3,
+      "candidates": [
+        "step_3",
+        "step_1",
+        "step_0",
+        "step_2"
+      ]
+    }
+  ],
+  "base": "background",
+  "order": [
+    "background",
+    "extension",
+    "emit"
+  ]
+}

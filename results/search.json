@@ -1,0 +1,22 @@
+{
+  "question": "634875008061dab0522d5b9c83bb2657b4b49d47e77eb59f1fc1342a0fd40239",
+  "target_ms": 150,
+  "exact": false,
+  "offered_ms": [
+    200,
+    400
+  ],
+  "selected_ms": 200,
+  "engine": "step_3",
+  "candidates": [
+    "step_3",
+    "step_1",
+    "step_0",
+    "step_2"
+  ],
+  "method": "bounded rate conversion on two private instances",
+  "driver_pins": [
+    "emit_2",
+    "emit_3"
+  ]
+}
