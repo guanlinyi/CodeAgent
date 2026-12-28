@@ -1,0 +1,25 @@
+{
+  "mode": "IAR Debug",
+  "policy": "0c23369da1ea",
+  "layers": {
+    "平台": 1,
+    "服务": 53,
+    "ECUAL": 4,
+    "MCAL": 9,
+    "RTE": 2,
+    "应用": 4
+  },
+  "syntax_errors": 56,
+  "diagnostic_units": 72,
+  "levels": {
+    "1": 479,
+    "2": 73,
+    "3": 13
+  },
+  "sites": 565,
+  "dispatch": 19,
+  "cross_partition": 0,
+  "events": 0,
+  "topology_edges": 142,
+  "xml_errors": 0
+}

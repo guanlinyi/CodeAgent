@@ -1,0 +1,654 @@
+[
+  {
+    "label": "左后输出写入右后引脚",
+    "faulty": true,
+    "detected": true,
+    "first": {
+      "pinRL": [
+        "hold1-1",
+        0,
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        1,
+        255
+      ],
+      "pinRR": [
+        "hold1-4",
+        41,
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "label": "右前输出回写原电平",
+    "faulty": true,
+    "detected": true,
+    "first": {
+      "pinFR": [
+        "hold1-1",
+        0,
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        1,
+        255
+      ]
+    }
+  },
+  {
+    "label": "右后输出极性颠倒",
+    "faulty": true,
+    "detected": true,
+    "first": {
+      "pinRR": [
+        "hold1-1",
+        0,
+        [
+          255,
+          255,
+          255,
+          255
+        ],
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "label": "右前读取左前命令",
+    "faulty": true,
+    "detected": true,
+    "first": {
+      "pinFR": [
+        "hold1-1",
+        41,
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        1,
+        0
+      ],
+      "outFR": [
+        "hold1-1",
+        41,
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "label": "左前快闪灭相延长一拍",
+    "faulty": true,
+    "detected": true,
+    "first": {
+      "pinFL": [
+        "hold3-1",
+        21,
+        [
+          3,
+          0,
+          0,
+          0
+        ],
+        0,
+        1
+      ],
+      "outFL": [
+        "hold3-1",
+        21,
+        [
+          3,
+          0,
+          0,
+          0
+        ],
+        1,
+        0
+      ],
+      "CAN_L": [
+        "hold3-1",
+        21,
+        [
+          3,
+          0,
+          0,
+          0
+        ],
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "label": "左后普通闪烁熄灭时复位了左前定时器",
+    "faulty": true,
+    "detected": true,
+    "first": {
+      "pinRL": [
+        "hold1-4",
+        82,
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        1,
+        0
+      ],
+      "outRL": [
+        "hold1-4",
+        82,
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        0,
+        1
+      ],
+      "CAN_R": [
+        "hold1-4",
+        82,
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        0,
+        1
+      ],
+      "cnt_R": [
+        "hold1-4",
+        122,
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        1,
+        2
+      ],
+      "pinFL": [
+        "hold1-5",
+        161,
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        1,
+        0
+      ],
+      "outFL": [
+        "hold1-5",
+        161,
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        0,
+        1
+      ],
+      "CAN_L": [
+        "hold1-5",
+        161,
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        0,
+        1
+      ],
+      "cnt_L": [
+        "hold1-5",
+        161,
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "label": "右前长闪超过三次再切入命令2时提前退出",
+    "faulty": true,
+    "detected": true,
+    "first": {
+      "pinFR": [
+        "combo1",
+        466,
+        [
+          1,
+          2,
+          0,
+          0
+        ],
+        0,
+        1
+      ],
+      "outFR": [
+        "combo1",
+        466,
+        [
+          1,
+          2,
+          0,
+          0
+        ],
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "label": "左前亮相取消时计数饱和值少一",
+    "faulty": true,
+    "detected": true,
+    "first": {
+      "cnt_L": [
+        "saturated-cancel0",
+        20443,
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        255,
+        254
+      ]
+    }
+  },
+  {
+    "label": "左后普通闪烁亮相首拍总线状态错误",
+    "faulty": true,
+    "detected": true,
+    "first": {
+      "CAN_R": [
+        "hold1-4",
+        41,
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "label": "右侧计数取自右前",
+    "faulty": true,
+    "detected": true,
+    "first": {
+      "cnt_R": [
+        "hold1-2",
+        81,
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "label": "右前普通闪烁退出时误用左后电平",
+    "faulty": true,
+    "detected": true,
+    "first": {
+      "pinFR": [
+        "combo0",
+        476,
+        [
+          0,
+          0,
+          3,
+          2
+        ],
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "label": "右后快闪从错误子状态进入",
+    "faulty": true,
+    "detected": true,
+    "first": {
+      "outRR": [
+        "hold3-8",
+        2,
+        [
+          0,
+          0,
+          0,
+          3
+        ],
+        0,
+        1
+      ],
+      "pinRR": [
+        "hold3-8",
+        21,
+        [
+          0,
+          0,
+          0,
+          3
+        ],
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "label": "左后普通模式初始计数多一",
+    "faulty": true,
+    "detected": true,
+    "first": {
+      "cnt_R": [
+        "hold1-4",
+        1,
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        0,
+        1
+      ],
+      "pinRL": [
+        "hold2-4",
+        201,
+        [
+          0,
+          0,
+          2,
+          0
+        ],
+        0,
+        1
+      ],
+      "outRL": [
+        "hold2-4",
+        201,
+        [
+          0,
+          0,
+          2,
+          0
+        ],
+        1,
+        0
+      ],
+      "CAN_R": [
+        "hold2-4",
+        201,
+        [
+          0,
+          0,
+          2,
+          0
+        ],
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "label": "右后限次退出条件误用了命令1",
+    "faulty": true,
+    "detected": true,
+    "first": {
+      "pinRR": [
+        "hold1-8",
+        281,
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        0,
+        1
+      ],
+      "outRR": [
+        "hold1-8",
+        281,
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "label": "左前快闪遇到非零普通命令时错误退出",
+    "faulty": true,
+    "detected": true,
+    "first": {
+      "pinFL": [
+        "3to1@1",
+        21,
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        0,
+        1
+      ],
+      "outFL": [
+        "3to1@1",
+        21,
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        1,
+        0
+      ],
+      "CAN_L": [
+        "3to1@1",
+        21,
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        1,
+        0
+      ],
+      "cnt_L": [
+        "3to1@1",
+        83,
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "label": "右后快闪灭相调用右前硬件接口",
+    "faulty": true,
+    "detected": true,
+    "first": {
+      "pinRR": [
+        "hold3-8",
+        41,
+        [
+          0,
+          0,
+          0,
+          3
+        ],
+        1,
+        0
+      ],
+      "pinFR": [
+        "combo1",
+        735,
+        [
+          3,
+          2,
+          3,
+          2
+        ],
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "label": "同类型转换保留引脚电平",
+    "faulty": false,
+    "detected": false,
+    "first": {}
+  },
+  {
+    "label": "调用者仅传递布尔电平",
+    "faulty": false,
+    "detected": false,
+    "first": {}
+  },
+  {
+    "label": "逻辑非等价于判零",
+    "faulty": false,
+    "detected": false,
+    "first": {}
+  },
+  {
+    "label": "无符号数小于一等价于零",
+    "faulty": false,
+    "detected": false,
+    "first": {}
+  },
+  {
+    "label": "整数计时边界等价",
+    "faulty": false,
+    "detected": false,
+    "first": {}
+  },
+  {
+    "label": "整数计时上限等价",
+    "faulty": false,
+    "detected": false,
+    "first": {}
+  },
+  {
+    "label": "无符号计数与正整数比较结果相同",
+    "faulty": false,
+    "detected": false,
+    "first": {}
+  },
+  {
+    "label": "整型提升后饱和条件等价",
+    "faulty": false,
+    "detected": false,
+    "first": {}
+  },
+  {
+    "label": "同一分支已置一",
+    "faulty": false,
+    "detected": false,
+    "first": {}
+  },
+  {
+    "label": "计数器本身为八位无符号数",
+    "faulty": false,
+    "detected": false,
+    "first": {}
+  },
+  {
+    "label": "退出快闪已清零",
+    "faulty": false,
+    "detected": false,
+    "first": {}
+  },
+  {
+    "label": "子状态编码为一",
+    "faulty": false,
+    "detected": false,
+    "first": {}
+  },
+  {
+    "label": "同一分支命令已清零",
+    "faulty": false,
+    "detected": false,
+    "first": {}
+  },
+  {
+    "label": "整数区间等价",
+    "faulty": false,
+    "detected": false,
+    "first": {}
+  },
+  {
+    "label": "进入亮相后计时器从零逐拍递增，首次到二十时复位",
+    "faulty": false,
+    "detected": false,
+    "first": {}
+  },
+  {
+    "label": "整数加法交换律",
+    "faulty": false,
+    "detected": false,
+    "first": {}
+  }
+]

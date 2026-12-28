@@ -1,0 +1,168 @@
+[
+ {
+  "task": "OsTask_APP",
+  "event": "Rte_Ev_Run_CpLedTask_LedRunnable",
+  "fn": "LedRunnable",
+  "file": "S32K144_Autosar_Demo/Appl/GenData/Rte.c",
+  "line": 1299,
+  "alarm": "Rte_Al_TE_CpLedTask_LedRunnable",
+  "ms": 300,
+  "xml": [
+   300.0
+  ]
+ },
+ {
+  "task": "OsTask_APP",
+  "event": "Rte_Ev_Run_Cdd_SBC_UJA1169_Sbc_Test_Runnable",
+  "fn": "Sbc_Test_Runnable",
+  "file": "S32K144_Autosar_Demo/Appl/GenData/Rte.c",
+  "line": 1305,
+  "alarm": "Rte_Al_TE_Cdd_SBC_UJA1169_Sbc_Test_Runnable",
+  "ms": 100,
+  "xml": [
+   100.0
+  ]
+ },
+ {
+  "task": "OsTask_BSW_SCHM",
+  "event": "Rte_Ev_Cyclic2_OsTask_BSW_SCHM_0_10ms",
+  "fn": "BswM_MainFunction",
+  "file": "S32K144_Autosar_Demo/Appl/GenData/Rte.c",
+  "line": 1328,
+  "alarm": "Rte_Al_TE2_OsTask_BSW_SCHM_0_10ms",
+  "ms": 10,
+  "xml": [
+   10.0
+  ]
+ },
+ {
+  "task": "OsTask_BSW_SCHM",
+  "event": "Rte_Ev_Cyclic2_OsTask_BSW_SCHM_0_10ms",
+  "fn": "CanSM_MainFunction",
+  "file": "S32K144_Autosar_Demo/Appl/GenData/Rte.c",
+  "line": 1331,
+  "alarm": "Rte_Al_TE2_OsTask_BSW_SCHM_0_10ms",
+  "ms": 10,
+  "xml": []
+ },
+ {
+  "task": "OsTask_BSW_SCHM",
+  "event": "Rte_Ev_Run_CanTp_CanTp_MainFunction",
+  "fn": "CanTp_MainFunction",
+  "file": "S32K144_Autosar_Demo/Appl/GenData/Rte.c",
+  "line": 1337,
+  "alarm": "Rte_Al_TE_CanTp_CanTp_MainFunction",
+  "ms": 5,
+  "xml": []
+ },
+ {
+  "task": "OsTask_BSW_SCHM",
+  "event": "Rte_Ev_Cyclic2_OsTask_BSW_SCHM_0_10ms",
+  "fn": "Can_MainFunction_BusOff",
+  "file": "S32K144_Autosar_Demo/Appl/GenData/Rte.c",
+  "line": 1343,
+  "alarm": "Rte_Al_TE2_OsTask_BSW_SCHM_0_10ms",
+  "ms": 10,
+  "xml": []
+ },
+ {
+  "task": "OsTask_BSW_SCHM",
+  "event": "Rte_Ev_Cyclic2_OsTask_BSW_SCHM_0_10ms",
+  "fn": "Can_MainFunction_Mode",
+  "file": "S32K144_Autosar_Demo/Appl/GenData/Rte.c",
+  "line": 1346,
+  "alarm": "Rte_Al_TE2_OsTask_BSW_SCHM_0_10ms",
+  "ms": 10,
+  "xml": []
+ },
+ {
+  "task": "OsTask_BSW_SCHM",
+  "event": "Rte_Ev_Cyclic2_OsTask_BSW_SCHM_0_10ms",
+  "fn": "Can_MainFunction_Wakeup",
+  "file": "S32K144_Autosar_Demo/Appl/GenData/Rte.c",
+  "line": 1349,
+  "alarm": "Rte_Al_TE2_OsTask_BSW_SCHM_0_10ms",
+  "ms": 10,
+  "xml": []
+ },
+ {
+  "task": "OsTask_BSW_SCHM",
+  "event": "Rte_Ev_Cyclic2_OsTask_BSW_SCHM_0_20ms",
+  "fn": "ComM_MainFunction_0",
+  "file": "S32K144_Autosar_Demo/Appl/GenData/Rte.c",
+  "line": 1355,
+  "alarm": "Rte_Al_TE2_OsTask_BSW_SCHM_0_20ms",
+  "ms": 20,
+  "xml": [
+   20.0
+  ]
+ },
+ {
+  "task": "OsTask_BSW_SCHM",
+  "event": "Rte_Ev_Cyclic2_OsTask_BSW_SCHM_0_10ms",
+  "fn": "Com_MainFunctionRx",
+  "file": "S32K144_Autosar_Demo/Appl/GenData/Rte.c",
+  "line": 1361,
+  "alarm": "Rte_Al_TE2_OsTask_BSW_SCHM_0_10ms",
+  "ms": 10,
+  "xml": []
+ },
+ {
+  "task": "OsTask_BSW_SCHM",
+  "event": "Rte_Ev_Cyclic2_OsTask_BSW_SCHM_0_10ms",
+  "fn": "Com_MainFunctionTx",
+  "file": "S32K144_Autosar_Demo/Appl/GenData/Rte.c",
+  "line": 1364,
+  "alarm": "Rte_Al_TE2_OsTask_BSW_SCHM_0_10ms",
+  "ms": 10,
+  "xml": []
+ },
+ {
+  "task": "OsTask_BSW_SCHM",
+  "event": "Rte_Ev_Cyclic2_OsTask_BSW_SCHM_0_10ms",
+  "fn": "Dcm_MainFunction",
+  "file": "S32K144_Autosar_Demo/Appl/GenData/Rte.c",
+  "line": 1367,
+  "alarm": "Rte_Al_TE2_OsTask_BSW_SCHM_0_10ms",
+  "ms": 10,
+  "xml": [
+   10.0
+  ]
+ },
+ {
+  "task": "OsTask_BSW_SCHM",
+  "event": "Rte_Ev_Cyclic2_OsTask_BSW_SCHM_0_10ms",
+  "fn": "EcuM_MainFunction",
+  "file": "S32K144_Autosar_Demo/Appl/GenData/Rte.c",
+  "line": 1370,
+  "alarm": "Rte_Al_TE2_OsTask_BSW_SCHM_0_10ms",
+  "ms": 10,
+  "xml": [
+   10.0
+  ]
+ },
+ {
+  "task": "OsTask_BSW_SCHM",
+  "event": "Rte_Ev_Cyclic2_OsTask_BSW_SCHM_0_10ms",
+  "fn": "Dem_MasterMainFunction",
+  "file": "S32K144_Autosar_Demo/Appl/GenData/Rte.c",
+  "line": 1373,
+  "alarm": "Rte_Al_TE2_OsTask_BSW_SCHM_0_10ms",
+  "ms": 10,
+  "xml": [
+   10.0
+  ]
+ },
+ {
+  "task": "OsTask_BSW_SCHM",
+  "event": "Rte_Ev_Cyclic2_OsTask_BSW_SCHM_0_10ms",
+  "fn": "Dem_SatelliteMainFunction",
+  "file": "S32K144_Autosar_Demo/Appl/GenData/Rte.c",
+  "line": 1376,
+  "alarm": "Rte_Al_TE2_OsTask_BSW_SCHM_0_10ms",
+  "ms": 10,
+  "xml": [
+   10.0
+  ]
+ }
+]

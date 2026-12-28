@@ -1,0 +1,173 @@
+"""One entry point. Keep legacy extraction processes and fixtures isolated."""
+
+from pathlib import Path
+import argparse, subprocess, sys, json
+from codeagent.understanding.code.graph import build, dump
+from .artifacts import restore, publish
+from tempfile import TemporaryDirectory
+import shutil, re
+
+PKG = Path(__file__).resolve().parents[2]
+EV = PKG / "evolution"
+AN = PKG / "understanding"
+AD = EV / "adapters"
+GR = AN / "evidence"
+LIGHT = PKG / "composition/experiments/2026-12-28_lighting"
+AUDIT = PKG / "review/experiments/2026-12-25_lamp_faults"
+
+
+def run(script, *args, cwd):
+    subprocess.run([sys.executable, script, *args], check=True, cwd=cwd)
+
+
+def main():
+    if not __debug__:
+        raise SystemExit("Assertions required")
+    ap = argparse.ArgumentParser(prog="python -m codeagent")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name in ["analyze", "review", "lighting", "evolve", "evidence", "adapters"]:
+        p = sub.add_parser(name)
+        if name in ("analyze", "review", "lighting"):
+            p.add_argument("repo", type=lambda s: Path(s).resolve())
+        p.add_argument("-o", "--task", help="new task name under the owning purpose")
+        if name in ("analyze", "review"):
+            p.add_argument("--db", type=lambda s: Path(s).resolve())
+        if name == "review":
+            p.add_argument("--model", type=Path)
+            p.add_argument("--requirements", type=Path)
+            p.add_argument("--limit", type=int, default=3)
+        if name == "analyze":
+            p.add_argument("--elf", type=Path)
+        if name == "analyze":
+            p.add_argument("--gitnexus", type=Path)
+            p.add_argument("--archify", type=Path)
+        if name in ("analyze", "review"):
+            p.add_argument("--investigate", action="store_true")
+        if name == "adapters":
+            p.add_argument("--live", action="store_true")
+        if name == "evidence":
+            p.add_argument("--trace", type=lambda s: Path(s).resolve())
+        if name == "evolve":
+            p.add_argument(
+                "action",
+                nargs="?",
+                default="train",
+                choices=["train", "verify", "feedback", "rollback"],
+            )
+            p.add_argument("value", nargs="?")
+        if name == "lighting":
+            p.add_argument("--audit", action="store_true")
+    p = sub.add_parser("find")
+    p.add_argument("graph", type=Path)
+    p.add_argument("query")
+    p.add_argument("--period", type=int)
+    a = ap.parse_args()
+    if a.cmd == "find":
+        from codeagent.composition.code.components import lookup
+
+        print(
+            json.dumps(lookup(a.graph, a.query, a.period), ensure_ascii=False, indent=2)
+        )
+        return
+    if hasattr(a, "repo") and not a.repo.is_dir():
+        ap.error("Missing repository")
+    purpose = dict(
+        analyze=AN,
+        review=PKG / "review",
+        evidence=GR,
+        adapters=AD,
+        evolve=EV,
+        lighting=LIGHT,
+    )[a.cmd]
+    from datetime import datetime
+
+    task = a.task or datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    if not re.fullmatch(r"[a-zA-Z0-9_-]+", task):
+        ap.error("Use a simple task name")
+    dest = purpose / "runs" / task
+    dest.mkdir(parents=True, exist_ok=False)
+    print("Artifacts:", dest, flush=True)
+    with TemporaryDirectory(dir=dest) as tmp:
+        work = Path(tmp)
+        a.out = work / "run"
+        try:
+            execute(a, work, dest, ap)
+        finally:
+            if a.cmd != "lighting":
+                publish(a.out, dest)
+
+
+def execute(a, work, dest, ap):
+    SIX = EV / "regression"
+    if a.cmd in ("analyze", "review"):
+        a.out.mkdir()
+        run(AN / "code/run.py", a.repo, *([a.db] if a.db else []), cwd=a.out)
+        run(
+            EV / "code/manage.py", "apply", a.repo, a.out, a.out / "policy.json", cwd=EV
+        )
+        print(build(a.out))
+        if a.cmd == "analyze" and (a.gitnexus or a.archify):
+            from codeagent.understanding.code.compare import compare
+
+            compare(a.out, a.gitnexus, a.archify)
+        if a.investigate:
+            from codeagent.understanding.code.investigate import investigate
+
+            print(investigate(a.repo, a.out, a.db))
+        if getattr(a, "elf", None):
+            from codeagent.understanding.evidence.code.firmware import extract
+
+            sites = json.loads((a.out / "sites.json").read_text())
+            dump(
+                a.out / "binary.json",
+                extract(a.elf, [(None, *s.values()) for s in sites if s["level"] == 4]),
+            )
+        if a.cmd == "review":
+            from codeagent.review.code.review import review
+
+            review(a)
+    elif a.cmd == "evolve":
+        restore(SIX, work)
+        (work / "registry").symlink_to(EV / "registry", target_is_directory=True)
+        (EV / "registry").mkdir(exist_ok=True)
+        if a.action == "train":
+            run(EV / "code/agent.py", cwd=work)
+        else:
+            if a.action != "verify" and not a.value:
+                ap.error("Missing feedback CSV or version")
+            args = (
+                [Path(a.value).resolve()]
+                if a.action == "feedback"
+                else [a.value]
+                if a.value
+                else []
+            )
+            run(EV / "code/manage.py", a.action, *args, cwd=work)
+        if (work / "results").exists():
+            (work / "results").rename(a.out)
+    elif a.cmd == "evidence":
+        restore(GR, work / "evidence")
+        run(GR / "code/trace_import.py", a.trace or "-", a.out, cwd=work)
+    elif a.cmd == "adapters":
+        restore(AD, work)
+        run(AD / "code/run.py", a.out, *(["--live"] if a.live else []), cwd=work)
+    else:
+        restore(LIGHT, work, True)
+        run("replay.py", a.repo, cwd=work)
+        run("tools/controls.py", cwd=work)
+        run("tools/report.py", cwd=work)
+        for name in ["results", "challenge", "generated"]:
+            publish(work / name, dest / name)
+        publish_one = dest / "output"
+        publish_one.mkdir(exist_ok=True)
+        shutil.copy(work / "report.html", publish_one)
+        if a.audit:
+            shutil.copytree(AUDIT / "code", work / "review")
+            run("review/run.py", a.repo, cwd=work)
+            target = AUDIT / "runs" / dest.name / "output"
+            target.mkdir(parents=True, exist_ok=False)
+            shutil.copy(work / "review.json", target)
+
+
+if __name__ == "__main__":
+    main()

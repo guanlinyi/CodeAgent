@@ -1,0 +1,6 @@
+{
+ "C": "function adapt(s){const words=s.trim().split(/\\s+/);return  words[words.indexOf('-c')+1]}",
+ "O": "function adapt(s){const words=s.trim().split(/\\s+/);return  words[words.indexOf('-o')+1];}",
+ "T": "function adapt(s){const words=s.trim().split(/\\s+/);return  words[2]}",
+ "U": "function adapt(s){const words=s.trim().split(/\\s+/);return  words[2];}"
+}

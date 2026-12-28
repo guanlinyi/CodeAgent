@@ -1,0 +1,22 @@
+{
+ "roles": [
+  [
+   "dir=illd",
+   "MCAL",
+   22,
+   22,
+   19
+  ],
+  [
+   "dir=psa_mm",
+   "应用",
+   8,
+   8,
+   8
+  ]
+ ],
+ "alias": true,
+ "forward": 1,
+ "manifest": true,
+ "direct": "argument"
+}

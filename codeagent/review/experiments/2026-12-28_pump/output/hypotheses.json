@@ -1,0 +1,7 @@
+[
+  {
+    "file": "app/control.c",
+    "status": "unverified",
+    "hypothesis": "The code snippet provided does not match the requirement that the pump must be on at level 80 or above, off below 80. The `Pump_Write` function is called with the value of `level > 80`, which will always be `1` (true) if `level` is 80 or above, and `0` (false) if `level` is below 80. This means the pump will always be on, regardless of the input level.\n\nTo fix this, the `Pump_Write` function should be called with the `level` variable directly, not the result of a comparison. Here is the corrected code:\n\n```c\n1 #define TASK(name) void name(void)\n2 extern void Pump_Write(int on);\n3 static int level;\n4 void Sample(int input) { level = input; }\n5 TASK(PumpTask) {\n6     Pump_Write(level);\n7 }\n```\n\nWith this change, the pump will only be on if `level` is 80 or above, and off if `level` is below 80."
+  }
+]

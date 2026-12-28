@@ -1,0 +1,20 @@
+{
+  "input/fixtures.sha256": "fixtures.sha256",
+  "input/forward.csv": "v5/A/forward.csv",
+  "input/manifest.txt": "v5/B/manifest.txt",
+  "input/runnables.csv": "v5/A/runnables.csv",
+  "input/source_review.csv": "source_review.csv",
+  "input/verified_sites.csv": "corpus/verified_sites.csv",
+  "input_gz/A.json.gz": "corpus/A.json.gz",
+  "input_gz/B.json.gz": "corpus/B.json.gz",
+  "input_gz/arc.json.gz": "corpus/arc.json.gz",
+  "input_gz/rb.json.gz": "corpus/rb.json.gz",
+  "input_gz/t3.json.gz": "corpus/t3.json.gz",
+  "input_gz/t4.json.gz": "corpus/t4.json.gz",
+  "input_json/definitionB.json": "corpus/definitionB.json",
+  "input_json/review.json": "v5/B/review.json",
+  "input_json/roles.json": "corpus/roles.json",
+  "input_json/split.json": "corpus/split.json",
+  "input_json/t3.json": "v5/refs/t3.json",
+  "input_json/t4.json": "v5/refs/t4.json"
+}

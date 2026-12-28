@@ -1,0 +1,305 @@
+[
+ {
+  "rule": [
+   "dir=illd",
+   "MCAL",
+   22,
+   22,
+   19
+  ],
+  "accepted": true,
+  "reason": "新增正确 9，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "dir=psa_mm",
+   "应用",
+   8,
+   8,
+   8
+  ],
+  "accepted": true,
+  "reason": "新增正确 5，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "dir=sources",
+   "应用",
+   8,
+   8,
+   8
+  ],
+  "accepted": false,
+  "reason": "新增正确 0，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "dir=code_rte",
+   "应用",
+   9,
+   11,
+   7
+  ],
+  "accepted": false,
+  "reason": "新增正确 0，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "dir=asw",
+   "应用",
+   34,
+   37,
+   6
+  ],
+  "accepted": false,
+  "reason": "新增正确 0，损失 2；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "dir=_pinmap",
+   "MCAL",
+   4,
+   4,
+   4
+  ],
+  "accepted": false,
+  "reason": "新增正确 0，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "word=calibrations",
+   "应用",
+   4,
+   4,
+   4
+  ],
+  "accepted": false,
+  "reason": "新增正确 0，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "word=pinmap",
+   "MCAL",
+   4,
+   4,
+   4
+  ],
+  "accepted": false,
+  "reason": "新增正确 0，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "dir=_impl",
+   "MCAL",
+   3,
+   3,
+   3
+  ],
+  "accepted": false,
+  "reason": "新增正确 0，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "dir=ccu6",
+   "MCAL",
+   3,
+   3,
+   3
+  ],
+  "accepted": false,
+  "reason": "新增正确 0，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "word=ifxccu",
+   "MCAL",
+   3,
+   3,
+   3
+  ],
+  "accepted": false,
+  "reason": "新增正确 0，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "dir=gtm",
+   "MCAL",
+   2,
+   2,
+   2
+  ],
+  "accepted": false,
+  "reason": "新增正确 0，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "dir=service",
+   "平台",
+   7,
+   7,
+   2
+  ],
+  "accepted": false,
+  "reason": "新增正确 0，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "dir=stdif",
+   "平台",
+   2,
+   2,
+   2
+  ],
+  "accepted": false,
+  "reason": "新增正确 0，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "word=ifxgtm",
+   "MCAL",
+   2,
+   2,
+   2
+  ],
+  "accepted": false,
+  "reason": "新增正确 0，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "word=ifxqspi",
+   "MCAL",
+   2,
+   2,
+   2
+  ],
+  "accepted": false,
+  "reason": "新增正确 0，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "word=ifxstdif",
+   "平台",
+   2,
+   2,
+   2
+  ],
+  "accepted": false,
+  "reason": "新增正确 0，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "word=timer",
+   "MCAL",
+   2,
+   2,
+   2
+  ],
+  "accepted": false,
+  "reason": "新增正确 0，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "word=fct",
+   "应用",
+   7,
+   7,
+   1
+  ],
+  "accepted": false,
+  "reason": "新增正确 0，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "word=ifxi",
+   "MCAL",
+   2,
+   2,
+   1
+  ],
+  "accepted": false,
+  "reason": "新增正确 0，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "word=sch",
+   "应用",
+   8,
+   8,
+   1
+  ],
+  "accepted": false,
+  "reason": "新增正确 0，损失 0；要求学习集与验证集都严格改进且无旧命中丢失"
+ },
+ {
+  "rule": [
+   "alias",
+   "Os_Task_"
+  ],
+  "accepted": false,
+  "reason": "t4：26 个同位置前缀匹配，新增 0 对。必须有唯一拼接宏，不提升诊断等级"
+ },
+ {
+  "rule": [
+   "alias",
+   "Os_Entry_"
+  ],
+  "accepted": true,
+  "reason": "A：1613 个同位置前缀匹配，新增 1613 对。必须有唯一拼接宏，不提升诊断等级"
+ },
+ {
+  "rule": [
+   "forward",
+   0
+  ],
+  "accepted": false,
+  "reason": "路径搜索深度 0，开发锚点 0/12，只保留最短可行规则"
+ },
+ {
+  "rule": [
+   "forward",
+   1
+  ],
+  "accepted": true,
+  "reason": "路径搜索深度 1，开发锚点 12/12，只保留最短可行规则"
+ },
+ {
+  "rule": [
+   "forward",
+   2
+  ],
+  "accepted": false,
+  "reason": "路径搜索深度 2，开发锚点 0/12，只保留最短可行规则"
+ },
+ {
+  "rule": [
+   "alias",
+   "Os_Task_"
+  ],
+  "accepted": false,
+  "reason": "B：1 个同位置前缀匹配，新增 0 对。必须有唯一拼接宏，不提升诊断等级"
+ },
+ {
+  "rule": [
+   "manifest",
+   "static addprefix"
+  ],
+  "accepted": true,
+  "reason": "构建清单匹配，去除 4 个额外文件"
+ },
+ {
+  "rule": [
+   "direct",
+   "name"
+  ],
+  "accepted": false,
+  "reason": "只改周期参数为 37，名称不变。跟随新值 0/4。移除事件判断必须撤回关联"
+ },
+ {
+  "rule": [
+   "direct",
+   "argument"
+  ],
+  "accepted": true,
+  "reason": "只改周期参数为 37，名称不变。跟随新值 4/4。移除事件判断必须撤回关联"
+ }
+]

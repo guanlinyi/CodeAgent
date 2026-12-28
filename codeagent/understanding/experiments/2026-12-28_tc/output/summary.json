@@ -1,0 +1,26 @@
+{
+  "mode": "all",
+  "policy": "0c23369da1ea",
+  "layers": {
+    "服务": 76,
+    "平台": 33,
+    "未知": 34,
+    "MCAL": 137,
+    "测试": 1,
+    "RTE": 1
+  },
+  "syntax_errors": 109,
+  "diagnostic_units": 277,
+  "levels": {
+    "1": 5266,
+    "3": 3091,
+    "2": 141,
+    "4": 7
+  },
+  "sites": 8505,
+  "dispatch": 0,
+  "cross_partition": 0,
+  "events": 4,
+  "topology_edges": 3247,
+  "xml_errors": 0
+}

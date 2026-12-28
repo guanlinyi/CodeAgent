@@ -1,0 +1,79 @@
+[
+  {
+    "stage": "run",
+    "action": "C",
+    "prefix": "function adapt(s){",
+    "raw": "return s.split(' -c ')[1]}",
+    "accepted": false
+  },
+  {
+    "stage": "run",
+    "action": "C",
+    "prefix": "function adapt(s){",
+    "raw": "var i=s.indexOf(\"-c\")+2;return s.substring(i,s.indexOf(\" \",i))}",
+    "accepted": false
+  },
+  {
+    "stage": "run",
+    "action": "T",
+    "prefix": "function adapt(s){",
+    "raw": "return s.split(\":\")[3]}",
+    "accepted": false
+  },
+  {
+    "stage": "run",
+    "action": "T",
+    "prefix": "function adapt(s){",
+    "raw": "return s.split(':').pop()}",
+    "accepted": false
+  },
+  {
+    "stage": "run",
+    "action": "U",
+    "prefix": "function adapt(s){",
+    "raw": "return s.split(\":\")[3]}",
+    "accepted": false
+  },
+  {
+    "stage": "run",
+    "action": "O",
+    "prefix": "function adapt(s){",
+    "raw": "return s.split(' -o ')[1]}",
+    "accepted": false
+  },
+  {
+    "stage": "run",
+    "action": "O",
+    "prefix": "function adapt(s){",
+    "raw": "return s.split(' -o ')[1]}",
+    "accepted": false
+  },
+  {
+    "stage": "repair",
+    "action": "C",
+    "prefix": "function adapt(s){const words=s.trim().split(/\\s+/);return ",
+    "raw": " words[words.indexOf('-c')+1]}",
+    "accepted": true
+  },
+  {
+    "stage": "repair",
+    "action": "O",
+    "prefix": "function adapt(s){const words=s.trim().split(/\\s+/);return ",
+    "raw": " words[words.indexOf('-o')+1];}",
+    "accepted": true
+  },
+  {
+    "stage": "repair",
+    "action": "T",
+    "prefix": "function adapt(s){const words=s.trim().split(/\\s+/);return ",
+    "raw": " words[2]}",
+    "accepted": true
+  },
+  {
+    "stage": "repair",
+    "action": "U",
+    "prefix": "function adapt(s){const words=s.trim().split(/\\s+/);return ",
+    "raw": " words[2];}",
+    "accepted": true
+  }
+]

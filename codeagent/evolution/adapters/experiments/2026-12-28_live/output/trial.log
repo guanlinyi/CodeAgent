@@ -1,0 +1,6 @@
+llama_context: n_ctx_seq (2048) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+0 C function adapt(s){return s.split(' ')[3]} ('C', 'mismatch cc -other a -c dir/a_b.x -z expected dir/a_b.x got -c')
+1 C function adapt(s){var a=s.split(" ");return a[a.indexOf("-c")+1]} ('C', 'mismatch cc -c   t/a.s expected t/a.s got ')
+2 T function adapt(s){return s.split(":")[3]} ('T', 'mismatch x.o:  T  run_22 expected run_22 got None')
+3 T function adapt(s){return s.split(':').pop()} ('T', 'mismatch x.o:  T  run_22 expected run_22 got   T  run_22')
+4 U function adapt(s){return s.split(":")[3]} ('U', 'mismatch x.o:  U  run_22 expected run_22 got None')

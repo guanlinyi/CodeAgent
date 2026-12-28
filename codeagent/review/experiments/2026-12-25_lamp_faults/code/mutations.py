@@ -1,0 +1,36 @@
+act='TurnLightAct.c'
+dio='Cdd_IoHwAb.c'
+bad=[
+(dio,92,'PTD15','PTD16','左后输出写入右后引脚'),
+(dio,86,'CtrlCmd','ret','右前输出回写原电平'),
+(act,70,'== 0','!= 0','右后输出极性颠倒'),
+(act,476,'TurnLapm_FR','TurnLamp_FL','右前读取左前命令'),
+(act,125,'>= 20','> 20','左前快闪灭相延长一拍'),
+(act,404,'i1_l','i1_n','左后普通闪烁熄灭时复位了左前定时器'),
+(act,517,'Counter_f == 3','Counter_f >= 3','右前长闪超过三次再切入命令2时提前退出'),
+(act,166,'255','254','左前亮相取消时计数饱和值少一'),
+(act,383,'(1U)','(0U)','左后普通闪烁亮相首拍总线状态错误'),
+(act,756,'Counter_c','Counter_f','右侧计数取自右前'),
+(act,535,'CtrlCmd_n','CtrlCmd_c','右前普通闪烁退出时误用左后电平'),
+(act,735,'IN_OFF_d','IN_ON','右后快闪从错误子状态进入'),
+(act,424,'= 0U','= 1U','左后普通模式初始计数多一'),
+(act,663,'tmpRead_2 == 2','tmpRead_2 == 1','右后限次退出条件误用了命令1'),
+(act,108,'tmpRead == 0','tmpRead != 3','左前快闪遇到非零普通命令时错误退出'),
+(act,653+2,'Subsystem3','Subsystem1','右后快闪灭相调用右前硬件接口')]
+good=[
+(dio,80,',CtrlCmd',',(uint8)CtrlCmd','同类型转换保留引脚电平'),
+(dio,98,',CtrlCmd',',CtrlCmd != 0U','调用者仅传递布尔电平'),
+(act,50,'rtu_CtrlCmd == 0','!rtu_CtrlCmd','逻辑非等价于判零'),
+(act,295,'== 0','< 1U','无符号数小于一等价于零'),
+(act,331,'>= 20','> 19','整数计时边界等价'),
+(act,462,'< 63U','<= 62U','整数计时上限等价'),
+(act,161,'Counter_e == 3','Counter_e == 3U','无符号计数与正整数比较结果相同'),
+(act,398,'+ 1 > 255','>= 255','整型提升后饱和条件等价'),
+(act,143,'(1U)','(TurnLightAct_B.TurnLampCtrlCmd_c2)','同一分支已置一'),
+(act,753,'(TurnLightAct_B.Counter_e)','((uint8)TurnLightAct_B.Counter_e)','计数器本身为八位无符号数'),
+(act,631,'TurnLightAct_B.TurnLampCtrlCmd','0U','退出快闪已清零'),
+(act,589,'TurnLightAct_IN_OFF_d','1U','子状态编码为一'),
+(act,722,'= 0U','= TurnLightAct_B.TurnLampCtrlCmd','同一分支命令已清零'),
+(act,721,'(tmpRead_2 == 1) || (tmpRead_2 == 2)','(tmpRead_2 >= 1) && (tmpRead_2 <= 2)','整数区间等价'),
+(act,503,'>= 20','== 20','进入亮相后计时器从零逐拍递增，首次到二十时复位'),
+(act,700,'TurnLightAct_B.Counter + 1','1 + TurnLightAct_B.Counter','整数加法交换律')]

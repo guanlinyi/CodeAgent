@@ -1,0 +1,26 @@
+{
+  "original": {
+    "failures": 1,
+    "trace": [
+      "level=79, expected=0, actual=0",
+      "level=80, expected=1, actual=0",
+      "level=81, expected=1, actual=1"
+    ]
+  },
+  "model": {
+    "failures": 3,
+    "trace": [
+      "level=79, expected=0, actual=79",
+      "level=80, expected=1, actual=80",
+      "level=81, expected=1, actual=81"
+    ]
+  },
+  "inclusive": {
+    "failures": 0,
+    "trace": [
+      "level=79, expected=0, actual=0",
+      "level=80, expected=1, actual=1",
+      "level=81, expected=1, actual=1"
+    ]
+  }
+}

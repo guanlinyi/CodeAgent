@@ -1,59 +1,50 @@
-# CodeUnderstanding
+# CodeAgent
 
-用代码证据理解已有系统，检索和组合可复用组件，验证新增行为。本次原型用 S32K144 AUTOSAR 车灯软件验证一次独立出题的开发任务。
+面向 C 与 AUTOSAR 工程的代码理解、审核和组件复用原型。先找出代码和配置能证明的关系，再把不确定的地方交给模型或测试验证。核心分析不需要模型。车灯是一个有完整主机回归的案例。
 
-下载后打开 [交互报告](report.html) 可逐帧查看实际灯态，展开 9 个组件的端口和出处。另见 [中文原题](challenge/question.md)、[主机接口](interface.md)、[组件说明书](docs/components.md)、[图数据](docs/graph.json) 和 [独立验收](challenge/score.json)。
+| 想解决的问题 | 入口 | 可核对的结果 |
+|---|---|---|
+| 哪些文件属于哪一层，任务如何触发函数 | [代码理解](codeagent/understanding/) | [TC387 多核拓扑](codeagent/understanding/experiments/2026-12-28_tc/output/report.md) |
+| 调用是否真的绑定，固件和轨迹能证明什么 | [证据分级](codeagent/understanding/evidence/) | [六工程统计](codeagent/understanding/evidence/output/levels.json) |
+| 如何把模型的审核意见变成可测试的判断 | [审核](codeagent/review/) | [水泵阈值反例](codeagent/review/experiments/2026-12-28_pump/) |
+| 遇到陌生构建方式，规则能否改进 | [规则学习](codeagent/evolution/) | [回归前后](codeagent/evolution/experiments/2026-12-25_six_projects/) |
+| 如何检索已有函数和组合组件 | [组件复用](codeagent/composition/) | [车灯独立出题实验](codeagent/composition/experiments/2026-12-28_lighting/) |
 
-## 实验顺序
+## 快速验证
 
-1. 从同一车灯项目还原原有转向、双闪、锁车、解锁与制动控制。bootstrap.py 调用分析与提取工具，library.py 建立含 35 个节点和 46 条关系的有向图。4 个波形、4 个输出和 1 个背景策略可检索。其余节点描述周期、状态、引脚、事件和来源。seal.json 和 frozen.json 固定提取规则、编排器、图谱和库内容。
-2. 冻结后，独立 Agent 根据通用接口编写中文需求与独立评分器。开发 Agent 只读取题面，自行分解业务条件，编写 solution.py、extension.h 和开发测试。没有人把新题改写成 JSON。intent.json、request.json 是已有功能的输入。提交前开发 Agent 自行修正了编排返回字段和头文件路径。
-3. results/submission.sha256 记录交卷版本。交卷后才读取独立评分器，首次评分全部通过。仓库中的三个阶段是按工作快照重新整理的提交。隔离依靠独立上下文及摘要记录，没有操作系统级隔离或第三方时间戳。现在评分器已公开给复跑者。
-4. 开发时由 Codex 理解语义、设计缺失逻辑。重放无需模型 API。solution.py 校验原题摘要并读取数字，换题需要开发 Agent 重新推理。当前编排器针对车灯的 C 接口与固定插入位置，尚未验证跨工程自动编排。
+Linux、Python 3.12、Git、GCC。不要使用 Python 的 -O 模式。以下命令从仓库根目录执行，无需下载汽车源码或模型。
 
-## 运行路径
+~~~sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+D=codeagent/review/experiments/2026-12-28_pump
+python -m codeagent review "$D/input" --requirements "$D/input/requirement.txt" -o pump
+python -m codeagent find codeagent/review/runs/pump/output_json/components.json PumpTask
+python "$D/tests/run.py"
+python -m unittest discover -s codeagent/integration/tests
+~~~
 
-```mermaid
-flowchart LR
-  A[原四字节] --> B[后台仲裁与计数]
-  C[倒挡与左右来车] --> D[左右独立确认与撤销]
-  D --> E[两个 step_3 状态实例]
-  E --> F[150 ms 灯态]
-  B --> G[优先级与安静时间]
-  F --> G
-  G --> H[四路低有效输出与状态]
-```
+打开 [审核模块](codeagent/review/) 下 runs/pump/output/report.md 查看两层架构和 Monitor → PumpTask → Pump_Write 路径。每次指定新的任务名，省略 -o 自动命名。运行时输出不加入 Git。
 
-[图谱检索记录](results/search.json) 显示 150 ms 未命中，已有半周期为 200 和 400 ms。按周期、能力和成本选择 step_3 的模式 3，预热后分配两个独立状态。每个 10 ms 真实逻辑帧将相位加 20，每满 15 推进一步虚拟波形。最多两步，后台和实际输出只执行一轮。该适配依赖纯计算切片，不能对含硬件副作用的函数直接倍速调用。
+## 接入自己的工程
 
-[新增逻辑](extension.h) 在连续 3 帧确认后起闪，连续 20 帧无来车才撤销。原车拥有控制权时让行。拨杆、双闪或无所有者时的亮灯会再触发 100 帧保护。让行时内部相位继续推进。示例中第 57–101 帧紧急制动接管，第 102 帧恢复警示时两灯均处在暗段。
+~~~sh
+python -m codeagent analyze /path/to/repo --db /path/to/compile_commands.json --investigate
+python -m codeagent evolve
+python -m codeagent evolve verify
+python -m codeagent adapters
+python -m codeagent evidence
+~~~
 
-## 验证与复用
+编译数据库可省略。分析默认使用已验证的规则，训练后读取本地已激活版本。审核可通过 --model 指定本地 GGUF，需另装 llama-cpp-python。输入须为可信工作副本，模型建议不会自动修改源文件。缺少厂商编译器、硬件信号或追踪记录时，静态拓扑只能说明候选关系。
 
-|验证|场景|帧|依据|
-|---|---:|---:|---|
-|开发自测|129|42,998|独立历史序列计算与两种编译优化比较|
-|隐藏首次验收|161|222,194|独立评分器按帧比较 17 字节|
-|原功能回归|780|692,604|第五字节为零，与旧程序逐字节相等，含三种闪烁次数配置|
+## 复跑车灯实验
 
-各组全通过，按各自口径列示，有重叠。揭题后额外在临时副本中分别禁用新功能、保留 200 ms、提前确认、提前撤销、缩短保护和让行时暂停，分别有 154、154、154、128、34、67 个场景失败。[对照数据](results/controls.json) 说明测试对这六类偏差敏感，无法据此推断所有缺陷的检出率。
-
-[统计脚本](tools/metrics.py) 按选中控制路径的有效 C 行数统计，去注释、空行、独立括号和普通预处理行，保留生成的 7 行时序定义。冻结的波形 84 行、四路驱动 8 行、策略匹配 52 行、绑定和策略头 8 行，共 152 行，其中 84 行来自上游函数体。未改策略用行序列匹配，波形与驱动另做源码核对。复用率为 152 / 213 = **71.36%**。同一函数只算一次。分母排除整套后台、未选组件、主机接口、Python 工具和测试。增量 61 行中自动生成 19 行，AI 新写业务逻辑 42 行，没有直接复制旧代码。该比例不能代表节省的工时。
-
-本题开发环节人工转录、选件、改代码和改测试均为 0 次。仓库授权另计。仅验证主机逻辑，量产前仍需审核信号映射、灯法规、最坏执行时间、板端 I/O 和台架行为。
-
-## 从源码复跑
-
-Linux、Git、GCC 14、Python 3.12。第三方固件不随包分发。请在仓库根目录执行，使用独立的干净上游检出。
-
-```bash
+~~~sh
 git clone https://github.com/qq1186719468/S32K144-AUTOSAR-TurnLight.git ../turnlight
 git -C ../turnlight checkout --detach 3c562982936c6532188c1b1a76bfaa5cb179cf8a
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python replay.py ../turnlight
-.venv/bin/python tools/controls.py
-.venv/bin/python tools/report.py
-```
+python -m codeagent lighting ../turnlight --audit
+~~~
 
-重放会重建本地中间文件、用于核对摘要的组件及测试结果。保留 LF 换行。不同编译器产生的二进制摘要可能不同，重放校验源文件和结果，原始二进制摘要留作记录。工具默认启用断言，请勿启用 Python 优化模式。
+该入口重建冻结组件、回放一次既有的自然语言开发提交并执行测试。跨项目自动合成、量产部署和硬件台架验证尚未完成。第三方固件源码、模型与厂商 SDK 均未随仓库发布。

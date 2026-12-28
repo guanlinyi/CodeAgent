@@ -1,0 +1,5 @@
+{
+  "input/A.nm": "evidence/A.nm",
+  "input/attempts.json": "attempts.json",
+  "input/build.json": "evidence/build.json"
+}

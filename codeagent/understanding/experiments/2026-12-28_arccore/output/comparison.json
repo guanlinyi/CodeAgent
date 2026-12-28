@@ -1,0 +1,111 @@
+{
+  "gitnexus": {
+    "external": 25,
+    "matched": 25,
+    "only_external": [],
+    "only_internal": []
+  },
+  "archify": {
+    "external": 9,
+    "matched": 9,
+    "only_external": [],
+    "only_internal": [
+      [
+        "boards/mpc5567qrtech/examples/rte_simple/config/Rte.c",
+        "Rte_FreqReqRunnable",
+        "examples/rte_simple/Tester.c",
+        "FreqReqRunnable"
+      ],
+      [
+        "boards/mpc5567qrtech/examples/rte_simple/config/Rte.c",
+        "Rte_Logger2Runnable",
+        "examples/rte_simple/Logger2.c",
+        "Logger2Runnable"
+      ],
+      [
+        "boards/mpc5567qrtech/examples/rte_simple/config/Rte.c",
+        "Rte_LoggerRunnable",
+        "examples/rte_simple/Logger.c",
+        "LoggerRunnable"
+      ],
+      [
+        "boards/mpc5567qrtech/examples/rte_simple/config/Rte.c",
+        "Rte_Multiply",
+        "examples/rte_simple/Calculator.c",
+        "Multiply"
+      ],
+      [
+        "boards/mpc5567qrtech/examples/rte_simple/config/Rte.c",
+        "Rte_POST_TesterRunnable",
+        "boards/mpc5567qrtech/examples/rte_simple/config/Rte_Data.c",
+        "Rte_WriteBuffer_Rte_Buf_Tester_prototype_Result_result"
+      ],
+      [
+        "boards/mpc5567qrtech/examples/rte_simple/config/Rte.c",
+        "Rte_TesterRunnable",
+        "examples/rte_simple/Tester.c",
+        "TesterRunnable"
+      ],
+      [
+        "boards/mpc5567qrtech/examples/rte_simple/config/Rte_Cbk.c",
+        "Rte_COMCbk_FreqReqSig",
+        "boards/mpc5567qrtech/examples/rte_simple/config/Rte.c",
+        "Rte_FreqReqRunnable"
+      ],
+      [
+        "boards/mpc5567qrtech/examples/rte_simple/config/Rte_Tester.c",
+        "Rte_Call_Tester_Calculator_Multiply",
+        "boards/mpc5567qrtech/examples/rte_simple/config/Rte.c",
+        "Rte_Multiply"
+      ],
+      [
+        "examples/rte_simple/Logger.c",
+        "LoggerRunnable",
+        "boards/mpc5567qrtech/examples/rte_simple/config/Rte_Logger.c",
+        "Rte_IRead_LoggerRunnable_Result_result"
+      ],
+      [
+        "examples/rte_simple/Logger2.c",
+        "Logger2Runnable",
+        "boards/mpc5567qrtech/examples/rte_simple/config/Rte_Logger2.c",
+        "Rte_IRead_Logger2Runnable_Result_result"
+      ],
+      [
+        "examples/rte_simple/Tester.c",
+        "FreqReqRunnable",
+        "boards/mpc5567qrtech/examples/rte_simple/config/Rte_Tester.c",
+        "Rte_IRead_FreqReqRunnable_FreqReq_freq"
+      ],
+      [
+        "examples/rte_simple/Tester.c",
+        "FreqReqRunnable",
+        "boards/mpc5567qrtech/examples/rte_simple/config/Rte_Tester.c",
+        "Rte_IWrite_FreqReqRunnable_FreqReqInd_freq"
+      ],
+      [
+        "examples/rte_simple/Tester.c",
+        "TesterRunnable",
+        "boards/mpc5567qrtech/examples/rte_simple/config/Rte_Tester.c",
+        "Rte_Call_Tester_Calculator_Multiply"
+      ],
+      [
+        "examples/rte_simple/Tester.c",
+        "TesterRunnable",
+        "boards/mpc5567qrtech/examples/rte_simple/config/Rte_Tester.c",
+        "Rte_IRead_TesterRunnable_Arguments_arg1"
+      ],
+      [
+        "examples/rte_simple/Tester.c",
+        "TesterRunnable",
+        "boards/mpc5567qrtech/examples/rte_simple/config/Rte_Tester.c",
+        "Rte_IRead_TesterRunnable_Arguments_arg2"
+      ],
+      [
+        "examples/rte_simple/Tester.c",
+        "TesterRunnable",
+        "boards/mpc5567qrtech/examples/rte_simple/config/Rte_Tester.c",
+        "Rte_IWrite_TesterRunnable_Result_result"
+      ]
+    ]
+  }
+}

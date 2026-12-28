@@ -1,0 +1,38 @@
+[
+ {
+  "core": 0,
+  "task": "Core0_10ms_Task",
+  "event": "Rte_Ev_Cyclic2_Core0_10ms_Task_0_10ms",
+  "alarm": "Rte_Al_TE2_Core0_10ms_Task_0_10ms",
+  "ms": 2,
+  "line": 73,
+  "init": 40
+ },
+ {
+  "core": 1,
+  "task": "Core1_10ms_Task",
+  "event": "Rte_Ev_Cyclic2_Core1_10ms_Task_0_10ms",
+  "alarm": "Rte_Al_TE2_Core1_10ms_Task_0_10ms",
+  "ms": 10,
+  "line": 136,
+  "init": 46
+ },
+ {
+  "core": 2,
+  "task": "Core2_10ms_Task",
+  "event": "Rte_Ev_Cyclic2_Core2_10ms_Task_0_10ms",
+  "alarm": "Rte_Al_TE2_Core2_10ms_Task_0_10ms",
+  "ms": 10,
+  "line": 183,
+  "init": 52
+ },
+ {
+  "core": 3,
+  "task": "Core3_10ms_Task",
+  "event": "Rte_Ev_Cyclic2_Core3_10ms_Task_0_10ms",
+  "alarm": "Rte_Al_TE2_Core3_10ms_Task_0_10ms",
+  "ms": 10,
+  "line": 230,
+  "init": 58
+ }
+]

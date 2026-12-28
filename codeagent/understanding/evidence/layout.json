@@ -1,0 +1,6 @@
+{
+  "input/firmware.json": "firmware.json",
+  "input/rb-link.json": "rb-link.json",
+  "input/static.json": "static.json",
+  "output/levels.json": "levels.json"
+}

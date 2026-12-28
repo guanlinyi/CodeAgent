@@ -1,0 +1,39 @@
+{
+ "hash": "b3bb735fa21d46cdf8d57af3e54ad60020d0bfc0983bbde8ab73928a41b2348a",
+ "items": [
+  {
+   "caller": "s32k3_trigger_config",
+   "callee": "Gpt_StartTimer",
+   "callerLine": 114,
+   "defLine": 1699,
+   "defDwarf": [
+    [
+     1699,
+     "0x4152c8"
+    ]
+   ],
+   "relocations": [
+    "0000002e  00001e0a R_ARM_THM_CALL         00000000   Gpt_StartTimer"
+   ],
+   "objectHash": "da1635b0ab8d7d6f582910cc98d0acf56665ba5550ca5752af6a850f0c0251bb",
+   "sourcesSame": true
+  },
+  {
+   "caller": "s32k3_trigger_config",
+   "callee": "Gpt_EnableNotification",
+   "callerLine": 115,
+   "defLine": 1842,
+   "defDwarf": [
+    [
+     1842,
+     "0x41539c"
+    ]
+   ],
+   "relocations": [
+    "00000038  00001f1e R_ARM_THM_JUMP24       00000000   Gpt_EnableNotification"
+   ],
+   "objectHash": "da1635b0ab8d7d6f582910cc98d0acf56665ba5550ca5752af6a850f0c0251bb",
+   "sourcesSame": true
+  }
+ ]
+}
