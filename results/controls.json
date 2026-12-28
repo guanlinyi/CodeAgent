@@ -1,0 +1,8 @@
+{
+  "no_extension": 154,
+  "native_200ms": 154,
+  "early_confirm": 154,
+  "early_release": 128,
+  "short_hold": 34,
+  "pause_when_yielding": 67
+}

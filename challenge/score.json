@@ -1,0 +1,94 @@
+{
+  "total": 161,
+  "passed": 161,
+  "frames": 222194,
+  "passed_frames": 222194,
+  "first_failure": null,
+  "groups": {
+    "compatibility": {
+      "total": 7,
+      "passed": 7,
+      "frames": 5600,
+      "passed_frames": 5600,
+      "first_failure": null
+    },
+    "cold": {
+      "total": 4,
+      "passed": 4,
+      "frames": 1932,
+      "passed_frames": 1932,
+      "first_failure": null
+    },
+    "confirmation": {
+      "total": 16,
+      "passed": 16,
+      "frames": 3464,
+      "passed_frames": 3464,
+      "first_failure": null
+    },
+    "release": {
+      "total": 24,
+      "passed": 24,
+      "frames": 6872,
+      "passed_frames": 6872,
+      "first_failure": null
+    },
+    "independent": {
+      "total": 10,
+      "passed": 10,
+      "frames": 3370,
+      "passed_frames": 3370,
+      "first_failure": null
+    },
+    "reset": {
+      "total": 10,
+      "passed": 10,
+      "frames": 2126,
+      "passed_frames": 2126,
+      "first_failure": null
+    },
+    "manual": {
+      "total": 16,
+      "passed": 16,
+      "frames": 13656,
+      "passed_frames": 13656,
+      "first_failure": null
+    },
+    "quiet": {
+      "total": 8,
+      "passed": 8,
+      "frames": 3486,
+      "passed_frames": 3486,
+      "first_failure": null
+    },
+    "priority": {
+      "total": 21,
+      "passed": 21,
+      "frames": 35945,
+      "passed_frames": 35945,
+      "first_failure": null
+    },
+    "interruption": {
+      "total": 21,
+      "passed": 21,
+      "frames": 43988,
+      "passed_frames": 43988,
+      "first_failure": null
+    },
+    "random_timing": {
+      "total": 12,
+      "passed": 12,
+      "frames": 51432,
+      "passed_frames": 51432,
+      "first_failure": null
+    },
+    "mixed": {
+      "total": 12,
+      "passed": 12,
+      "frames": 50323,
+      "passed_frames": 50323,
+      "first_failure": null
+    }
+  },
+  "unit": "cold-start sequences"
+}
