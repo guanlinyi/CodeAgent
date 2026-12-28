@@ -1,0 +1,4 @@
+networkx==3.7
+libclang==18.1.1
+tree-sitter==0.27.0
+tree-sitter-c==0.24.2

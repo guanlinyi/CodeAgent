@@ -1,0 +1,466 @@
+{
+  "nodes": {
+    "step_0": {
+      "kind": "wave",
+      "summary": "从周期命令生成单路闪烁波形",
+      "ports": "Instance* + uint8 → 0/1",
+      "limits": "各实例状态独立。清零后先输入 0 初始化。切换模式前先复位。",
+      "period": 10,
+      "evidence": "602300 帧逻辑差分",
+      "source": "TurnLightAct.c:[89, 269]",
+      "cost": 87
+    },
+    "period:10": {},
+    "origin:TurnLightAct.c:[89, 269]": {},
+    "emit_0": {
+      "kind": "output",
+      "summary": "把逻辑灯态写到低有效引脚",
+      "ports": "uint8 → PTD0",
+      "limits": "仅接受 0/1。只允许最终仲裁器写入。",
+      "period": 10,
+      "evidence": "引脚路径与主机回归",
+      "source": "TurnLight_FunctionCallSubsystem",
+      "cost": 2
+    },
+    "origin:TurnLight_FunctionCallSubsystem": {},
+    "state:step_0": {},
+    "input:Rte_Read_TurnLamp_FL_Out_u8_Signal": {},
+    "PTD0": {},
+    "half:400": {},
+    "half:200": {},
+    "step_1": {
+      "kind": "wave",
+      "summary": "从周期命令生成单路闪烁波形",
+      "ports": "Instance* + uint8 → 0/1",
+      "limits": "各实例状态独立。清零后先输入 0 初始化。切换模式前先复位。",
+      "period": 10,
+      "evidence": "602300 帧逻辑差分",
+      "source": "TurnLightAct.c:[463, 602]",
+      "cost": 74
+    },
+    "origin:TurnLightAct.c:[463, 602]": {},
+    "emit_1": {
+      "kind": "output",
+      "summary": "把逻辑灯态写到低有效引脚",
+      "ports": "uint8 → PTD1",
+      "limits": "仅接受 0/1。只允许最终仲裁器写入。",
+      "period": 10,
+      "evidence": "引脚路径与主机回归",
+      "source": "TurnLigh_FunctionCallSubsystem1",
+      "cost": 2
+    },
+    "origin:TurnLigh_FunctionCallSubsystem1": {},
+    "state:step_1": {},
+    "input:Rte_Read_TurnLapm_FR_Out_u8_Signal": {},
+    "PTD1": {},
+    "step_2": {
+      "kind": "wave",
+      "summary": "从周期命令生成单路闪烁波形",
+      "ports": "Instance* + uint8 → 0/1",
+      "limits": "各实例状态独立。清零后先输入 0 初始化。切换模式前先复位。",
+      "period": 10,
+      "evidence": "602300 帧逻辑差分",
+      "source": "TurnLightAct.c:[276, 456]",
+      "cost": 88
+    },
+    "origin:TurnLightAct.c:[276, 456]": {},
+    "emit_2": {
+      "kind": "output",
+      "summary": "把逻辑灯态写到低有效引脚",
+      "ports": "uint8 → PTD15",
+      "limits": "仅接受 0/1。只允许最终仲裁器写入。",
+      "period": 10,
+      "evidence": "引脚路径与主机回归",
+      "source": "TurnLigh_FunctionCallSubsystem2",
+      "cost": 2
+    },
+    "origin:TurnLigh_FunctionCallSubsystem2": {},
+    "state:step_2": {},
+    "input:Rte_Read_TurnLamp_RL_Out_u8_Signal": {},
+    "PTD15": {},
+    "step_3": {
+      "kind": "wave",
+      "summary": "从周期命令生成单路闪烁波形",
+      "ports": "Instance* + uint8 → 0/1",
+      "limits": "各实例状态独立。清零后先输入 0 初始化。切换模式前先复位。",
+      "period": 10,
+      "evidence": "602300 帧逻辑差分",
+      "source": "TurnLightAct.c:[609, 748]",
+      "cost": 73
+    },
+    "origin:TurnLightAct.c:[609, 748]": {},
+    "emit_3": {
+      "kind": "output",
+      "summary": "把逻辑灯态写到低有效引脚",
+      "ports": "uint8 → PTD16",
+      "limits": "仅接受 0/1。只允许最终仲裁器写入。",
+      "period": 10,
+      "evidence": "引脚路径与主机回归",
+      "source": "TurnLigh_FunctionCallSubsystem3",
+      "cost": 2
+    },
+    "origin:TurnLigh_FunctionCallSubsystem3": {},
+    "state:step_3": {},
+    "input:Rte_Read_TurnLapme_RR_Out_u8_Signal": {},
+    "PTD16": {},
+    "background": {
+      "kind": "policy",
+      "summary": "原转向、手动双闪、锁车、解锁与制动仲裁",
+      "ports": "拨杆、点火、事件位 → 灯态与控制来源",
+      "limits": "持续运行，复用时禁止二次写引脚。",
+      "period": 10,
+      "evidence": "旧版回归包",
+      "source": "product/policy.c",
+      "cost": 0
+    },
+    "event:lock": {},
+    "event:unlock": {},
+    "event:emergency": {}
+  },
+  "edges": [
+    [
+      "step_0",
+      "period:10",
+      {
+        "relation": "每拍毫秒"
+      }
+    ],
+    [
+      "step_0",
+      "origin:TurnLightAct.c:[89, 269]",
+      {
+        "relation": "提取自"
+      }
+    ],
+    [
+      "step_0",
+      "state:step_0",
+      {
+        "relation": "独占实例"
+      }
+    ],
+    [
+      "step_0",
+      "input:Rte_Read_TurnLamp_FL_Out_u8_Signal",
+      {
+        "relation": "原输入"
+      }
+    ],
+    [
+      "step_0",
+      "half:400",
+      {
+        "relation": "可输出半周期毫秒",
+        "mode": 1,
+        "warm": 41
+      }
+    ],
+    [
+      "step_0",
+      "half:200",
+      {
+        "relation": "可输出半周期毫秒",
+        "mode": 3,
+        "warm": 21
+      }
+    ],
+    [
+      "emit_0",
+      "period:10",
+      {
+        "relation": "每拍毫秒"
+      }
+    ],
+    [
+      "emit_0",
+      "origin:TurnLight_FunctionCallSubsystem",
+      {
+        "relation": "提取自"
+      }
+    ],
+    [
+      "emit_0",
+      "PTD0",
+      {
+        "relation": "写入"
+      }
+    ],
+    [
+      "step_1",
+      "period:10",
+      {
+        "relation": "每拍毫秒"
+      }
+    ],
+    [
+      "step_1",
+      "origin:TurnLightAct.c:[463, 602]",
+      {
+        "relation": "提取自"
+      }
+    ],
+    [
+      "step_1",
+      "state:step_1",
+      {
+        "relation": "独占实例"
+      }
+    ],
+    [
+      "step_1",
+      "input:Rte_Read_TurnLapm_FR_Out_u8_Signal",
+      {
+        "relation": "原输入"
+      }
+    ],
+    [
+      "step_1",
+      "half:400",
+      {
+        "relation": "可输出半周期毫秒",
+        "mode": 1,
+        "warm": 41
+      }
+    ],
+    [
+      "step_1",
+      "half:200",
+      {
+        "relation": "可输出半周期毫秒",
+        "mode": 3,
+        "warm": 21
+      }
+    ],
+    [
+      "emit_1",
+      "period:10",
+      {
+        "relation": "每拍毫秒"
+      }
+    ],
+    [
+      "emit_1",
+      "origin:TurnLigh_FunctionCallSubsystem1",
+      {
+        "relation": "提取自"
+      }
+    ],
+    [
+      "emit_1",
+      "PTD1",
+      {
+        "relation": "写入"
+      }
+    ],
+    [
+      "step_2",
+      "period:10",
+      {
+        "relation": "每拍毫秒"
+      }
+    ],
+    [
+      "step_2",
+      "origin:TurnLightAct.c:[276, 456]",
+      {
+        "relation": "提取自"
+      }
+    ],
+    [
+      "step_2",
+      "state:step_2",
+      {
+        "relation": "独占实例"
+      }
+    ],
+    [
+      "step_2",
+      "input:Rte_Read_TurnLamp_RL_Out_u8_Signal",
+      {
+        "relation": "原输入"
+      }
+    ],
+    [
+      "step_2",
+      "half:400",
+      {
+        "relation": "可输出半周期毫秒",
+        "mode": 1,
+        "warm": 41
+      }
+    ],
+    [
+      "step_2",
+      "half:200",
+      {
+        "relation": "可输出半周期毫秒",
+        "mode": 3,
+        "warm": 21
+      }
+    ],
+    [
+      "emit_2",
+      "period:10",
+      {
+        "relation": "每拍毫秒"
+      }
+    ],
+    [
+      "emit_2",
+      "origin:TurnLigh_FunctionCallSubsystem2",
+      {
+        "relation": "提取自"
+      }
+    ],
+    [
+      "emit_2",
+      "PTD15",
+      {
+        "relation": "写入"
+      }
+    ],
+    [
+      "step_3",
+      "period:10",
+      {
+        "relation": "每拍毫秒"
+      }
+    ],
+    [
+      "step_3",
+      "origin:TurnLightAct.c:[609, 748]",
+      {
+        "relation": "提取自"
+      }
+    ],
+    [
+      "step_3",
+      "state:step_3",
+      {
+        "relation": "独占实例"
+      }
+    ],
+    [
+      "step_3",
+      "input:Rte_Read_TurnLapme_RR_Out_u8_Signal",
+      {
+        "relation": "原输入"
+      }
+    ],
+    [
+      "step_3",
+      "half:400",
+      {
+        "relation": "可输出半周期毫秒",
+        "mode": 1,
+        "warm": 41
+      }
+    ],
+    [
+      "step_3",
+      "half:200",
+      {
+        "relation": "可输出半周期毫秒",
+        "mode": 3,
+        "warm": 21
+      }
+    ],
+    [
+      "emit_3",
+      "period:10",
+      {
+        "relation": "每拍毫秒"
+      }
+    ],
+    [
+      "emit_3",
+      "origin:TurnLigh_FunctionCallSubsystem3",
+      {
+        "relation": "提取自"
+      }
+    ],
+    [
+      "emit_3",
+      "PTD16",
+      {
+        "relation": "写入"
+      }
+    ],
+    [
+      "background",
+      "event:lock",
+      {
+        "relation": "处理事件",
+        "mask": 1,
+        "pulses": 2
+      }
+    ],
+    [
+      "background",
+      "event:unlock",
+      {
+        "relation": "处理事件",
+        "mask": 2,
+        "pulses": 1
+      }
+    ],
+    [
+      "background",
+      "event:emergency",
+      {
+        "relation": "处理事件",
+        "mask": 4,
+        "pulses": 0
+      }
+    ],
+    [
+      "background",
+      "emit_0",
+      {
+        "relation": "驱动"
+      }
+    ],
+    [
+      "background",
+      "emit_1",
+      {
+        "relation": "驱动"
+      }
+    ],
+    [
+      "background",
+      "emit_2",
+      {
+        "relation": "驱动"
+      }
+    ],
+    [
+      "background",
+      "emit_3",
+      {
+        "relation": "驱动"
+      }
+    ],
+    [
+      "event:lock",
+      "step_3",
+      {
+        "relation": "调用"
+      }
+    ],
+    [
+      "event:unlock",
+      "step_3",
+      {
+        "relation": "调用"
+      }
+    ],
+    [
+      "event:emergency",
+      "step_3",
+      {
+        "relation": "调用"
+      }
+    ]
+  ]
+}

@@ -1,0 +1,4 @@
+{"tick_ms":10,"channels":["PTD0","PTD1","PTD15","PTD16"],"events":[
+ {"signal":"lock","bit":1,"trigger":"rise","half_ms":400,"pulses":2},
+ {"signal":"unlock","bit":2,"trigger":"rise","half_ms":400,"pulses":1},
+ {"signal":"emergency","bit":4,"trigger":"level","half_ms":200,"pulses":0}]}

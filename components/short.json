@@ -1,0 +1,1 @@
+{"id":"short.flash.limit","version":"1.0","implementation":"short.h","mode":2,"completed":"uint8","period_ms":10,"scope":"normal to short before first pulse completes","outputs":["short_limit","short_done"],"supported":[3,5,7],"state":"external per lamp","reset":"normal entry clears pulse counter"}

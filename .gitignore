@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+/base/
+/src/
+/out/
+/.tmp/
+/catalog/
+/inc/TurnLightAct*.h
+/work/graph.json
+/results/host
+/results/ref
+/.venv/

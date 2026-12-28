@@ -1,0 +1,18 @@
+#include "Rte_Type.h"
+#define Rte_Call_TurnLightService_TurnLightControl_Operation TurnLightService_TurnLightControl_Operation
+#define Rte_Read_CountSignal_Left_u8_Signal(p) (*(p)=rte[6])
+#define Rte_Read_CountSignal_Right_u8_Signal(p) (*(p)=rte[7])
+#define Rte_Read_TurnLampSw_u8_Signal(p) (*(p)=in[0])
+#define Rte_Read_HazardSw_u8_Signal(p) (*(p)=in[1])
+#define Rte_Read_IGN_Status_u8_signal(p) (*(p)=in[2])
+#define Rte_Read_CrashIntensity_u8_Signal(p) (*(p)=0)
+#define Rte_Read_EmergencyBrakeLight_u8_Signal(p) (*(p)=0)
+#define Rte_Read_TurnLampCtrlCmd_FL_u8_signal(p) (*(p)=rte[0])
+#define Rte_Read_TurnLampCtrlCmd_FR_u8_signa(p) (*(p)=rte[1])
+#define Rte_Read_TurnLampCtrlCmd_RL_u8_signal(p) (*(p)=rte[2])
+#define Rte_Read_TurnLampFb_FL_u8_Signal(p) (*(p)=0)
+#define Rte_Read_TurnLampFb_FR_u8_Signal(p) (*(p)=0)
+#define Rte_Read_TurnLampFb_RL_u8_Signal(p) (*(p)=0)
+#define Rte_Read_VehicleSpeed_Valid_u8_Signal(p) (*(p)=1)
+#define Rte_Read_VehicleSpeed_u16_signal(p) (*(p)=0)
+#define Rte_Write_TurnLampSwMode_u8_signa(x) ((void)0)
