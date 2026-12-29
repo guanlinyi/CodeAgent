@@ -1,0 +1,153 @@
+{
+  "revision": "03f9ee0b2529bc52127cd2da3f67958051c48c5b",
+  "host": {
+    "ok": true,
+    "expected": 470,
+    "passed": 470,
+    "counts": {
+      "PASS": 470
+    },
+    "disabled": [
+      "ClosedLoop.PrintDrive",
+      "ClosedLoop.PrintColdStart"
+    ],
+    "failed": [],
+    "names": null,
+    "sha256": "268db7296f2f00562a316cd4133fe540f1aae52e9c5c8a458a1558ffdaab5ed9"
+  },
+  "renode": {
+    "ok": true,
+    "expected": 38,
+    "passed": 38,
+    "counts": {
+      "PASS": 38
+    },
+    "disabled": [],
+    "failed": [],
+    "names": null,
+    "sha256": "b9114476738e32cd15b215be8f93c483babcb3246c78dae1e26db23c8bcbb93d"
+  },
+  "analysis": {
+    "mode": "database",
+    "policy": "0c23369da1ea",
+    "layers": {
+      "应用": 9,
+      "平台": 12,
+      "MCAL": 5,
+      "服务": 13,
+      "ECUAL": 1
+    },
+    "syntax_errors": 7,
+    "diagnostic_units": 0,
+    "levels": {
+      "1": 1510,
+      "4": 666,
+      "2": 139
+    },
+    "sites": 2315,
+    "dispatch": 0,
+    "cross_partition": 0,
+    "events": 0,
+    "topology_edges": 805,
+    "xml_errors": 0
+  },
+  "unique_debug_matches": 255,
+  "trace": {
+    "elf": "69f05e0aab63c00298674ab4868310f921dc89aa55b987613c22d521f2ba3c5c",
+    "seconds": 0.5,
+    "registrations": [
+      "blink_task",
+      "can_rx_task",
+      "can_tx_task",
+      "control_task",
+      "diag_task",
+      "health_task",
+      "heartbeat_task",
+      "nvm_task",
+      "selftest_task",
+      "sensor_task"
+    ],
+    "task_symbols": [
+      "blink_task",
+      "can_rx_task",
+      "can_tx_task",
+      "control_task",
+      "diag_task",
+      "health_task",
+      "heartbeat_task",
+      "nvm_task",
+      "sensor_task"
+    ],
+    "observed_tasks": [
+      "blink_task",
+      "can_rx_task",
+      "can_tx_task",
+      "control_task",
+      "diag_task",
+      "health_task",
+      "heartbeat_task",
+      "nvm_task",
+      "sensor_task"
+    ],
+    "missing_symbols": [
+      "selftest_task"
+    ],
+    "unresolved": [
+      {
+        "file": "third_party/FreeRTOS-Kernel/tasks.c",
+        "line": 3682,
+        "api": "xTaskCreateStatic",
+        "target": "pxIdleTaskFunction",
+        "conditional": true,
+        "argument": "pxIdleTaskFunction"
+      },
+      {
+        "file": "third_party/FreeRTOS-Kernel/tasks.c",
+        "line": 3702,
+        "api": "xTaskCreate",
+        "target": "pxIdleTaskFunction",
+        "conditional": true,
+        "argument": "pxIdleTaskFunction"
+      }
+    ],
+    "hits": {
+      "time_ms": 2,
+      "can_rx_task": 1,
+      "sensor_task": 1,
+      "sensors_task_step": 49,
+      "health_checkin": 598,
+      "can_tx_task": 1,
+      "control_task": 1,
+      "control_init": 1,
+      "diag_task": 1,
+      "nvm_task": 1,
+      "heartbeat_task": 1,
+      "blink_task": 1,
+      "health_task": 1,
+      "health_monitor_init": 1,
+      "control_step": 4,
+      "nvm_wake": 1,
+      "health_take_checkins": 4,
+      "health_monitor_window": 4,
+      "health_boot_write": 4
+    },
+    "all_symbolized_tasks_seen": true
+  },
+  "init_safe_baseline_mutant_recheck": [
+    {
+      "status": "PASS",
+      "ms": 3102.2697,
+      "sha256": "b9114476738e32cd15b215be8f93c483babcb3246c78dae1e26db23c8bcbb93d"
+    },
+    {
+      "status": "FAIL",
+      "ms": 3602.26174,
+      "sha256": "209450832e5021dfa94add1a93a47e62b71b66c0d6196d2c153fcda1dc6c69a3"
+    },
+    {
+      "status": "PASS",
+      "ms": 3102.2697,
+      "sha256": "6f6bef861d9d6316d66aac2432be9f95ec4ced30d632994ebf01e71af9bbb68a"
+    }
+  ]
+}

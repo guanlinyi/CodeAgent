@@ -4,7 +4,11 @@
 
 **当前可以从仓库自带的水泵示例开始**，生成分层图和调度图，定位函数定义，再用边界测试检验修改建议。核心分析无需模型。车灯组件编排、自动修复和自主选工具已有实验记录，完整闭环仍需人或外部 AI 会话参与。
 
-[九工程一键复现](#九工程一键复现) · [换挡测试](integration/experiments/2026-12-29_clean_build/#换挡案例的边界) · [快速验证](#快速验证) · [外部依赖与复现范围](#外部依赖与复现范围) · [复跑车灯实验](#复跑车灯实验) · [代码架构与阅读顺序](#代码架构与阅读顺序)
+[虚拟验证与任务跟踪](verification/) · [九工程一键复现](#九工程一键复现) · [换挡测试](integration/experiments/2026-12-29_clean_build/#换挡案例的边界) · [快速验证](#快速验证) · [外部依赖与复现范围](#外部依赖与复现范围) · [复跑车灯实验](#复跑车灯实验) · [代码架构与阅读顺序](#代码架构与阅读顺序)
+
+## BTMS 电池热管理虚拟验证
+
+[独立分支的全长回归](https://github.com/guanlinyi/CodeAgent/actions/runs/52478306414)通过 470 项主机测试、38 项 Renode 测试、47 项虚拟整车测试和 8 个场景。[实测与图解](verification/experiments/2026-12-29_btms/)记录了 STM32H743 固件、主机测试、Renode 板级仿真和保护超时反例。可用 [verify 和 trace 接口](verification/) 分别核对测试报告和应用任务执行记录。虚拟板级测试与真实台架验收分开计数。
 
 ## 项目目标与进度
 
@@ -16,7 +20,7 @@
 | [代码理解](understanding/) | 2/3 · 66.7% | 33.3% | 索引与函数绑定、分层与静态调度图 | [固件调用核验](understanding/evidence/) | — |
 | [代码审核](review/) | 2/3 · 66.7% | 33.3% | 证据缺口检查、本地模型建议 | 注入缺陷并验证修复 | — |
 | [组件复用与开发](composition/) | 1/3 · 33.3% | 66.7% | 检索函数及依赖 | 车灯组件编排 | 跨工程生成补丁 |
-| [测试与验证](composition/experiments/2026-12-28_lighting/) | 0/3 · 0% | 100% | — | 车灯主机回归 | 跨工程生成测试、自动执行台架测试 |
+| [测试与验证](composition/experiments/2026-12-28_lighting/) | 0/3 · 0% | 100% | — | 车灯主机回归、[BTMS 虚拟验证](verification/) | 跨工程生成测试、自动执行台架测试 |
 | [知识管理](understanding/code/graph.py) | 2/5 · 40% | 60% | 代码关系图谱、[规则版本库](evolution/) | [车灯原子组件库](composition/experiments/2026-12-28_lighting/output/components.md) | 跨工程统一读写与追溯、业务与硬件知识库 |
 | [自我进化](evolution/) | 2/4 · 50% | 50% | 固定样本学习、规则回归与回退 | AI 编写适配器 | 从新故障自动触发调查、验证和发布 |
 | **合计** | **10/24 · 41.7%** | **58.3%** | **10 项** | **8 项** | **6 项** |
@@ -359,9 +363,10 @@ python -m unittest discover -s evolution/tests
 python -m unittest discover -s understanding/build/tests
 python -m unittest discover -s understanding/binding/tests
 python -m unittest discover -s integration/reproduce/tests
+python -m unittest discover -s verification/tests
 ~~~
 
-共 55 项测试，依次为 8、15、5、22、5 项。缺少 ARM 工具时，第四组会跳过 1 项真实编译测试。要跑全，请安装带 C/C++ 编译器和相关库的 Arm GNU Toolchain，将其 `bin` 目录加入 `PATH`，再执行以下命令。验证环境使用 Arm GCC 14.2.1。
+共 61 项测试，依次为 8、15、6、22、5、5 项。缺少 ARM 工具时，第四组会跳过 1 项真实编译测试。要跑全，请安装带 C/C++ 编译器和相关库的 Arm GNU Toolchain，将其 `bin` 目录加入 `PATH`，再执行以下命令。验证环境使用 Arm GCC 14.2.1。
 
 ~~~sh
 python -m pip install cmake==3.31.10 ninja==1.13.2

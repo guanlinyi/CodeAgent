@@ -57,7 +57,14 @@ def main():
             p.add_argument("value", nargs="?")
         if name == "lighting":
             p.add_argument("--audit", action="store_true")
-    p = sub.add_parser("verify", help="check JUnit and Robot reports against a required suite list")
+    p = sub.add_parser(
+        "trace", help="observe task entries on a trusted Renode platform"
+    )
+    for arg in ["repo", "analysis", "elf", "platform", "output"]:
+        p.add_argument(arg, type=Path)
+    p = sub.add_parser(
+        "verify", help="check JUnit and Robot reports against a required suite list"
+    )
     p.add_argument("folder", type=Path)
     p.add_argument("--profile", type=Path)
     p = sub.add_parser("find")
@@ -65,8 +72,13 @@ def main():
     p.add_argument("query")
     p.add_argument("--period", type=int)
     a = ap.parse_args()
+    if a.cmd == "trace":
+        from verification.code.trace import trace
+
+        raise SystemExit(trace(a.repo, a.analysis, a.elf, a.platform, a.output))
     if a.cmd == "verify":
         from verification.code.results import report
+
         raise SystemExit(report(a.folder, a.profile))
     if a.cmd == "find":
         from composition.code.components import lookup
@@ -144,9 +156,7 @@ def execute(a, work, dest, ap):
             args = (
                 [Path(a.value).resolve()]
                 if a.action == "feedback"
-                else [a.value]
-                if a.value
-                else []
+                else [a.value] if a.value else []
             )
             run(EV / "code/manage.py", a.action, *args, cwd=work)
         if (work / "results").exists():

@@ -38,19 +38,36 @@ if dbs:
         v = []
         it = iter(flags[1:])
         for a in it:
-            if a in ("-I", "-isystem", "-D", "-U", "-include"):
+            if a in ("-I", "-iquote", "-isystem", "-D", "-U", "-include"):
                 y = next(it, "")
                 v.extend(
                     [
                         a,
-                        str((w.resolve().parent / row["directory"]) / y)
-                        if a not in ["-D", "-U"]
-                        else y,
+                        (
+                            str((w.resolve().parent / row["directory"]) / y)
+                            if a not in ["-D", "-U"]
+                            else y
+                        ),
                     ]
+                )
+            elif a.startswith("-iquote"):
+                v.extend(
+                    ["-iquote", str((w.resolve().parent / row["directory"]) / a[7:])]
                 )
             elif a.startswith("-I"):
                 v.append("-I" + str((w.resolve().parent / row["directory"]) / a[2:]))
-            elif a.startswith(("-D", "-U", "--target=", "-mcpu=", "-std=")):
+            elif a.startswith(
+                (
+                    "-D",
+                    "-U",
+                    "--target=",
+                    "-mcpu=",
+                    "-std=",
+                    "-mfpu=",
+                    "-mfloat-abi=",
+                    "-mthumb",
+                )
+            ):
                 v.append(a)
         units[rel(p)] = v
 elif ews:
