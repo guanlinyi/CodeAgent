@@ -1,0 +1,212 @@
+{
+  "projects": 9,
+  "verified": 9,
+  "linked": 4,
+  "results": {
+    "f407": {
+      "repo": "OmurCeran/Autosar_Bsw_Mini",
+      "revision": "a1508ac1a2e926d324f56124c1e0819480f1791d",
+      "dependency_check": {},
+      "source": true,
+      "dependencies": true,
+      "linked": true,
+      "baseline": true,
+      "targets": {
+        "Debug": {
+          "stage": "linked",
+          "objects": 64,
+          "elf": "AUTOSAR_Mini.elf",
+          "arch": "EM_ARM",
+          "entry": "0x800f789"
+        }
+      }
+    },
+    "f746": {
+      "repo": "larriti/STM32F7-FreeRTOS-Blinky",
+      "revision": "45a602d0732c7467707277a20acba5a256d3e6f8",
+      "dependency_check": {},
+      "source": true,
+      "dependencies": true,
+      "linked": true,
+      "baseline": true,
+      "targets": {
+        "Debug": {
+          "stage": "linked",
+          "verified": {
+            "phase": "verified",
+            "unit": "app",
+            "objects": 5
+          }
+        }
+      }
+    },
+    "h745": {
+      "repo": "Clomann/stm32h7-CAN-sniffer",
+      "revision": "f4171157c3b9d805fe88bb9c9e1957be3a2eaf7e",
+      "dependency_check": {
+        "libs/coreJSON": true,
+        "libs/lwip-tcpip": true,
+        "libs/mbedtls": true,
+        "libs/mcuboot": true,
+        "libs/STM32_HAL/STM32H7": true,
+        "vendor/lwrb": true,
+        "vendor/lts": true,
+        "vendor/lts/FreeRTOS/FreeRTOS-Kernel": true
+      },
+      "source": true,
+      "dependencies": true,
+      "linked": true,
+      "baseline": true,
+      "targets": {
+        "Debug_CM7": {
+          "stage": "linked",
+          "objects": 204,
+          "elf": "SPI_FullDuplex_ComDMA_CM7_app.elf",
+          "arch": "EM_ARM",
+          "entry": "0x8025371"
+        },
+        "Debug_CM4": {
+          "stage": "linked",
+          "objects": 108,
+          "elf": "SPI_FullDuplex_ComDMA_CM4_app.elf",
+          "arch": "EM_ARM",
+          "entry": "0x8104f51"
+        },
+        "Debug_CM7_Boot": {
+          "stage": "linked",
+          "objects": 73,
+          "elf": "SPI_FullDuplex_ComDMA_CM7_boot.elf",
+          "arch": "EM_ARM",
+          "entry": "0x800ad95"
+        }
+      }
+    },
+    "tc387": {
+      "repo": "zhengshulai/Tc387_Hightec",
+      "revision": "10cf4723ada879a20748cb9ef21a4c1f5d866e95",
+      "dependency_check": {},
+      "source": true,
+      "dependencies": true,
+      "linked": true,
+      "baseline": true,
+      "targets": {
+        "Debug": {
+          "stage": "linked",
+          "objects": 282,
+          "elf": "fw.elf",
+          "arch": "EM_TRICORE",
+          "entry": "0x80000000"
+        }
+      }
+    },
+    "s32": {
+      "repo": "qq1186719468/S32K144-AUTOSAR-TurnLight",
+      "revision": "3c562982936c6532188c1b1a76bfaa5cb179cf8a",
+      "dependency_check": {},
+      "source": true,
+      "dependencies": true,
+      "linked": false,
+      "baseline": true,
+      "targets": {
+        "Debug": {
+          "stage": "project",
+          "profile": "IAR Debug",
+          "files": 73,
+          "missing": 89,
+          "need": "IAR EWARM and referenced sources"
+        }
+      }
+    },
+    "s1": {
+      "repo": "zhuxp2026/S32K1xx_Autosar",
+      "revision": "87b53be2df8f5694f6b94b0f2506e05d1ca27a76",
+      "dependency_check": {},
+      "source": true,
+      "dependencies": true,
+      "linked": false,
+      "baseline": true,
+      "targets": {
+        "Debug": {
+          "stage": "project",
+          "profile": "IAR Debug",
+          "files": 158,
+          "missing": 0,
+          "need": "IAR EWARM and referenced sources"
+        }
+      }
+    },
+    "arc": {
+      "repo": "inniyah/arccore",
+      "revision": "3461a1eb659b454231808394d326e8bcf64b8c07",
+      "dependency_check": {},
+      "source": true,
+      "dependencies": true,
+      "linked": false,
+      "baseline": true,
+      "targets": {
+        "Debug": {
+          "stage": "project",
+          "make_commands": 75,
+          "need": "powerpc-eabispe-gcc"
+        }
+      }
+    },
+    "rb": {
+      "repo": "Caler10/RBCM_S32K344_AUTOSAR_MBD",
+      "revision": "1e08eea65743345d4d93d5d038e72f04ca6b3287",
+      "dependency_check": {},
+      "source": true,
+      "dependencies": true,
+      "linked": false,
+      "baseline": true,
+      "targets": {
+        "Debug": {
+          "stage": "objects",
+          "objects": 341,
+          "expected": 345,
+          "aliases": [
+            "SchM_Motor_Control.h",
+            "Schm_Fee.h",
+            "Schm_MemAcc.h"
+          ]
+        }
+      }
+    },
+    "tc297": {
+      "repo": "AceStrikert/EngineControl_Aurix_ChatGPT_RE",
+      "revision": "90eb779e60f2255751e3c38c9e8d9b4315f128ca",
+      "dependency_check": {},
+      "source": true,
+      "dependencies": true,
+      "linked": false,
+      "baseline": true,
+      "targets": {
+        "Debug": {
+          "stage": "objects",
+          "objects": 526,
+          "expected": 526
+        }
+      }
+    },
+    "nag52": {
+      "repo": "rnd-ash/ultimate-nag52-fw",
+      "revision": "2ef0eea00e696e9112d695199e3e715266a966e9",
+      "dependency_check": {},
+      "source": true,
+      "dependencies": true,
+      "linked": false,
+      "baseline": true,
+      "targets": {
+        "Debug": {
+          "stage": "host",
+          "manual_cases": 5,
+          "transitions": 8,
+          "invalid_indices": 2,
+          "gear_indices": 10,
+          "selector_checks": 4,
+          "tcc_header_present": false
+        }
+      }
+    }
+  }
+}

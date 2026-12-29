@@ -4,7 +4,7 @@
 
 **当前可以从仓库自带的水泵示例开始**，生成分层图和调度图，定位函数定义，再用边界测试检验修改建议。核心分析无需模型。车灯组件编排、自动修复和自主选工具已有实验记录，完整闭环仍需人或外部 AI 会话参与。
 
-[快速验证](#快速验证) · [外部依赖与复现范围](#外部依赖与复现范围) · [复跑车灯实验](#复跑车灯实验) · [代码架构与阅读顺序](#代码架构与阅读顺序)
+[九工程一键复现](#九工程一键复现) · [换挡测试](integration/experiments/2026-12-29_clean_build/#换挡案例的边界) · [快速验证](#快速验证) · [外部依赖与复现范围](#外部依赖与复现范围) · [复跑车灯实验](#复跑车灯实验) · [代码架构与阅读顺序](#代码架构与阅读顺序)
 
 ## 项目目标与进度
 
@@ -23,7 +23,7 @@
 
 **怎样计分**　每项能力等权，按表中可独立验收的目标计数。能通过正式入口用于支持范围内的新输入，且有可核对的输出，计 1 项。仅有特定工程、实验脚本或人工衔接的端到端结果暂计 0 项。达成率为已达成项数除以本行总项数，总计按 24 项计算。这个比例只反映功能覆盖，不能换算成剩余工期、量产成熟度或准确率。
 
-**怎样判断效果**　以[九工程实验报告](understanding/experiments/2026-12-29_native/output/report.md)为例，固定集的 180,003 个语法调用点中，原 L4 或新增原生证据可定位 15,496 个（8.61%）。在有独立证据可核对的 3,539 个直接调用中，定位了 3,129 个（88.41%），这 3,129 个均匹配。两个分母不同。9 个工程中 5 个取得了原生编译器证据，1 个验证了从干净副本恢复到完整可执行文件，尚无台架验收。
+**怎样判断效果**　以[九工程实验报告](understanding/experiments/2026-12-29_native/output/report.md)为例，固定集的 180,003 个语法调用点中，原 L4 或新增原生证据可定位 15,496 个（8.61%）。在有独立证据可核对的 3,539 个直接调用中，定位了 3,129 个（88.41%），这 3,129 个均匹配。两个分母不同。该轮历史实验中 5 个工程取得了原生编译器证据，1 个从干净副本恢复到完整可执行文件。[本轮固定配置构建](#九工程一键复现)已链接 4 个工程，未重新测量函数绑定或进行台架验收。固定工程适配暂不增加通用能力得分。
 
 ## 从代码到组件的工作原理
 
@@ -285,16 +285,46 @@ flowchart TD
 | 遇到陌生构建方式，规则能否改进 | [规则学习](evolution/) | [回归前后](evolution/experiments/2026-12-25_six_projects/) |
 | 如何检索已有函数和组合组件 | [组件复用](composition/) | [车灯独立出题实验](composition/experiments/2026-12-28_lighting/) |
 
+## 九工程一键复现
+
+准备 Linux x86-64、Git、Bash、Docker 和网络。无需先安装 SDK 或 AI 模型。命令会创建临时容器、按提交下载源码、安装公开工具链、恢复目标配置并导出证据。默认另跑换挡测试，单独计分。
+
+~~~bash
+git clone https://github.com/guanlinyi/CodeAgent.git
+cd CodeAgent
+bash integration/reproduce/run.sh
+~~~
+
+**实测结果**　干净容器分阶段验证，9/9 核对了源码版本，6/9 生成了目标文件，4/9（44.4%）完成所有指定目标的链接，共 6 个 ELF。其余 5/9（55.6%）仍需补齐材料或环境。表中“链接”仅表示构建通过，尚无硬件验收。
+
+| 工程与运行参数 | 自动恢复到哪一步 | 还缺什么 |
+|---|---|---|
+| STM32F407 AUTOSAR Mini · f407 | ARM ELF，64 个目标文件 | 板上验证 |
+| STM32F746 FreeRTOS · f746 | 重建驱动和内核库，链接应用 | 板上验证 |
+| STM32H745 CAN · h745 | 8 项依赖，CM7、CM4、Boot 三个 ELF | 正式签名、双核启动验证 |
+| AURIX TC387 · tc387 | 282/282，TriCore ELF | 原 HighTec 环境等价性验证 |
+| AURIX TC297 · tc297 | 526/526 个指定文件，43 个有警告 | 产品变体、启动与链接配置 |
+| S32K344 RBCM · rb | 341/345 个目标文件 | can_message.h，模型再生成需厂商环境 |
+| S32K144 车灯 · s32 | IAR 配置，73 个文件 | 89 项引用缺失、EWARM |
+| S32K1xx · s1 | IAR 配置，158 个文件，零缺失引用 | EWARM 与目标环境 |
+| Arctic Core · arc | 展开 75 条 PowerPC 构建命令 | powerpc-eabispe-gcc 和板级验证 |
+
+只跑一个工程可用 `bash integration/reproduce/run.sh h745`。结果在终端打印的 `integration/runs/…/output/summary.json`。**退出 0 表示达到各自的回归门槛**，完整链接数请看顶层 linked。开发中修正过依赖路径和头文件大小写。尚未按最终脚本一次无人值守跑完全部清单。
+
+**换挡案例**　运行 `bash integration/reproduce/run.sh nag52`。用 [Ultimate NAG52](https://github.com/rnd-ash/ultimate-nag52-fw) 的实际代码检查奔驰 722.6 五速自动变速箱的相邻挡切换、离合器关系、选挡和手动模式边界，主机通过 29/29 个输入场景。该项目是 ESP32 独立 TCU，未验证整套 ESP32 固件或台架。
+
+[使用说明与故障定位](integration/reproduce/) · [源码锁](integration/reproduce/sources.lock) · [实验方法与干预](integration/experiments/2026-12-29_clean_build/) · [实测 JSON](integration/experiments/2026-12-29_clean_build/output/summary.json)
+
 ## 外部依赖与复现范围
 
-**克隆仓库即可运行自带示例和大部分回归测试。** 仓库保留了分析工具、测试、冻结规则、部分输入快照和精简报告。第三方工程、厂商 SDK、模型权重、完整编译目录及固件需按验证目标另行准备。
+**克隆仓库即可运行自带示例和大部分回归测试。** 仓库保留了分析工具、测试、冻结规则、部分输入快照和精简报告。固定工程的公开源码与指定依赖由复现脚本下载。授权 SDK、未公开输入、模型权重和历史固件需按验证目标另行准备。
 
 | 复现目标 | 还要准备什么 | 可以核对什么 |
 |---|---|---|
 | 水泵示例、规则验证 | 下方基础环境，无需汽车工程或模型 | 分层、任务调用、阈值错误、固定样本回归 |
 | 复跑 S32K144 车灯 | 固定提交的公开源码和主机 GCC | 重建组件、回放已有解法和评分。无需车身控制器 |
 | 核对九工程历史结果 | 直接看[报告](understanding/experiments/2026-12-29_native/output/report.md)和[统计数据](understanding/experiments/2026-12-29_native/output/coverage.json) | 可以复算覆盖率。下载 [dashboard.html](understanding/experiments/2026-12-29_native/output/dashboard.html) 后可离线查看明细 |
-| 从源码重建九工程 | 各工程对应版本、子模块、生成代码、SDK、编译器及目标配置 | 依照[构建记录](understanding/experiments/2026-12-29_build/output/report.md)和[原生绑定实验](understanding/experiments/2026-12-29_native/)分目标重建。固定集清单含历史绝对路径，需映射到本机。仓库没有完整输入，无法一键复跑全部工程 |
+| 从源码重建九工程 | [容器入口](integration/reproduce/)与网络，缺项见上表 | 可核对当前构建阶段。若复算[历史绑定实验](understanding/experiments/2026-12-29_native/)，仍需匹配旧输入并映射绝对路径 |
 | 证明某次调用或硬件行为 | 同一构建的 ELF、符号与调试信息，或实测轨迹、台架和信号定义 | [固件与轨迹核验](understanding/evidence/)可补充静态证据。缺失的历史轨迹不能从源码恢复 |
 
 ## 快速验证
@@ -328,9 +358,10 @@ python -m unittest discover -s integration/tests
 python -m unittest discover -s evolution/tests
 python -m unittest discover -s understanding/build/tests
 python -m unittest discover -s understanding/binding/tests
+python -m unittest discover -s integration/reproduce/tests
 ~~~
 
-基线共 50 项测试，依次为 8、15、5、22 项。缺少 ARM 工具时，最后一组会跳过 1 项真实编译测试。要跑全，请安装带 C/C++ 编译器和相关库的 Arm GNU Toolchain，将其 `bin` 目录加入 `PATH`，再执行以下命令。验证环境使用 Arm GCC 14.2.1。
+共 55 项测试，依次为 8、15、5、22、5 项。缺少 ARM 工具时，第四组会跳过 1 项真实编译测试。要跑全，请安装带 C/C++ 编译器和相关库的 Arm GNU Toolchain，将其 `bin` 目录加入 `PATH`，再执行以下命令。验证环境使用 Arm GCC 14.2.1。
 
 ~~~sh
 python -m pip install cmake==3.31.10 ninja==1.13.2
