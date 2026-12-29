@@ -1,0 +1,56 @@
+[
+ {
+  "file": "01_Get_Src/ASW/CODE_RTE/Rte_Application_Core1.c",
+  "task": "OSTSK_C_100MS_1_ASW",
+  "name": "RE_MPM_AftsNvm",
+  "implicit": false
+ },
+ {
+  "file": "01_Get_Src/ASW/CODE_RTE/Rte_Application_Core1.c",
+  "task": "OSTSK_C_100MS_2_ASW",
+  "name": "CoFan_SdlMid_CmdPwmCoFan",
+  "implicit": true
+ },
+ {
+  "file": "01_Get_Src/ASW/CODE_RTE/Rte_Application_Core1.c",
+  "task": "OSTSK_C_100MS_2_ASW",
+  "name": "Cstr_SdlMid_CmdPwmCstr",
+  "implicit": true
+ },
+ {
+  "file": "01_Get_Src/ASW/CODE_RTE/Rte_Application_Core1.c",
+  "task": "OSTSK_C_10MS_9_ASW",
+  "name": "FuPmp_SdlFast_CmdPwmPropFuPmp",
+  "implicit": true
+ },
+ {
+  "file": "01_Get_Src/ASW/CODE_RTE/Rte_Application_Core1.c",
+  "task": "OSTSK_C_10MS_9_ASW",
+  "name": "Thr_SdlMid_CmdPwmThrCmd",
+  "implicit": true
+ },
+ {
+  "file": "01_Get_Src/ASW/CODE_RTE/Rte_Application_Core1.c",
+  "task": "OSTSK_S_ENG_RUN_ASW",
+  "name": "IgCmd_EveStTR_IgCoilMng",
+  "implicit": true
+ },
+ {
+  "file": "01_Get_Src/ASW/CODE_RTE/Rte_Application_Core1.c",
+  "task": "OSTSK_S_LTOO1_ASW",
+  "name": "IgSys_EveCkSnOn_IgCoilMng",
+  "implicit": true
+ },
+ {
+  "file": "01_Get_Src/ASW/CODE_RTE/Rte_Application_Core1.c",
+  "task": "OSTSK_S_THR_ASW",
+  "name": "Thr_EveClcnServo_CmdPwmThrCmd",
+  "implicit": true
+ },
+ {
+  "file": "01_Get_Src/ASW/CODE_RTE/Rte_Application_Core1.c",
+  "task": "OSTSK_S_TOLO_ASW",
+  "name": "IgCmd_EveCkSnOf_IgCoilMng",
+  "implicit": true
+ }
+]

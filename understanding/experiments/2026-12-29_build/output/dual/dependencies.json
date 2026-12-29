@@ -1,0 +1,27 @@
+{
+ "libs/STM32_HAL/STM32H7": {
+  "expected": "68f3d2c0002489bd232963aeeaf9a58668befe7a",
+  "actual": "68f3d2c0002489bd232963aeeaf9a58668befe7a",
+  "ok": true
+ },
+ "libs/coreJSON": {
+  "expected": "2137d79f1176ddae99fd1bc6ce49a903bf643dc8",
+  "actual": "2137d79f1176ddae99fd1bc6ce49a903bf643dc8",
+  "ok": true
+ },
+ "libs/lwip-tcpip": {
+  "expected": "31d8988f89699aa357b0468a700483ea340e9da9",
+  "actual": "31d8988f89699aa357b0468a700483ea340e9da9",
+  "ok": true
+ },
+ "libs/mbedtls": {
+  "expected": "be1dd5b11d8f59af0ab0995985e348a429999013",
+  "actual": "be1dd5b11d8f59af0ab0995985e348a429999013",
+  "ok": true
+ },
+ "libs/mcuboot": {
+  "expected": "549182be57f5ba3334d340376ecc747e331994fd",
+  "actual": "549182be57f5ba3334d340376ecc747e331994fd",
+  "ok": true
+ }
+}

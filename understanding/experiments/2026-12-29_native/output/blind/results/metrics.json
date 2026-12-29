@@ -1,0 +1,22 @@
+{
+ "stats": {
+  "commands": 73,
+  "objects": 73,
+  "ir": 67
+ },
+ "sites": 10061,
+ "baseline": 179,
+ "confirmed": 1497,
+ "added": 1318,
+ "union": 1497,
+ "reasons": {
+  "unmatched": 8153,
+  "weak": 375,
+  "inline": 69,
+  "direct": 1183,
+  "linked_weak": 227,
+  "nonunique_or_missing": 6,
+  "expanded": 18,
+  "duplicate": 30
+ }
+}

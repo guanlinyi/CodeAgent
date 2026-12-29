@@ -1,0 +1,41 @@
+[
+ {
+  "phase": "discover",
+  "library": "Drivers/Build/lib/libSTM32F7xx_HAL_Driver.a"
+ },
+ {
+  "phase": "configure failed",
+  "unit": "lib2",
+  "attempt": 0,
+  "adapt": {
+   "CMAKE_POLICY_VERSION_MINIMUM": "3.5"
+  }
+ },
+ {
+  "phase": "configure failed",
+  "unit": "lib2",
+  "attempt": 1,
+  "adapt": {
+   "CMAKE_TRY_COMPILE_TARGET_TYPE": "STATIC_LIBRARY"
+  }
+ },
+ {
+  "phase": "verified",
+  "unit": "lib2",
+  "objects": 61
+ },
+ {
+  "phase": "discover",
+  "library": "FreeRTOS/Build/lib/libSTM32F7xx_FreeRTOS.a"
+ },
+ {
+  "phase": "verified",
+  "unit": "lib3",
+  "objects": 8
+ },
+ {
+  "phase": "verified",
+  "unit": "app",
+  "objects": 5
+ }
+]

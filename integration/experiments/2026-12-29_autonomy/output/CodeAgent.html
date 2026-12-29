@@ -1,0 +1,1578 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>CodeAgent 自主决策验证</title><style>
+body{max-width:1120px;margin:auto;padding:30px 4%;font:16px/1.6 system-ui,sans-serif;color:#152f48}h1{font-size:32px;margin:8px 0}h2{margin-top:34px;font-size:22px}small,b{color:#14609b}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}td,th{text-align:center;padding:11px 7px;border:1px solid #e0e7ed}td:first-child,th:first-child{text-align:left}th{background:#edf2f7}div{overflow:auto}.yes{color:#08674e;background:#e9f8f2}.no{background:#ffe9e6;color:#a9343e}aside{background:#eff6ff;padding:16px 20px;border-left:4px solid #2167ac}summary{cursor:pointer;padding:10px;font-weight:600}details{border-bottom:1px solid #dbe5ef}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8fc;padding:10px;font-size:13px}a{color:#1260a5}</style><small>CODEAGENT　 /　自主决策验证　 ·　 2026-12-29</small><h1>六个历史工程回归与一个新工程盲测</h1><aside>历史工程共取得 <b>32 / 36</b> 项产物。新工程从 <b>4 / 6</b> 提升到 <b>5 / 6</b>。用户在任务执行中介入 <b>0 次</b>。决策由当前 Codex 会话承担，Python 接口每次执行一个请求。</aside><h2>哪些结果由工具生成？</h2><div><table><tr><th>工程</th><th>源码提取</th><th>分层图</th><th>调度边</th><th>存在 L4</th><th>缺口审核</th><th>命中候选</th><th>L4 / 语法调用点</th><th>得分</th></tr><tr><td>S32K344 · RBCM</td><td class=yes>✓</td><td class=yes>✓</td><td class=no>×</td><td class=yes>✓</td><td class=yes>✓</td><td class=yes>✓</td><td>3,942 / 21,461</td><td>5/6</td></tr><tr><td>arccore · rte_simple</td><td class=yes>✓</td><td class=yes>✓</td><td class=no>×</td><td class=yes>✓</td><td class=yes>✓</td><td class=yes>✓</td><td>26 / 60</td><td>5/6</td></tr><tr><td>S32K144 · TurnLight</td><td class=yes>✓</td><td class=yes>✓</td><td class=yes>✓</td><td class=no>×</td><td class=yes>✓</td><td class=yes>✓</td><td>0 / 565</td><td>5/6</td></tr><tr><td>S32K1xx · AUTOSAR</td><td class=yes>✓</td><td class=yes>✓</td><td class=yes>✓</td><td class=yes>✓</td><td class=yes>✓</td><td class=yes>✓</td><td>823 / 16,001</td><td>6/6</td></tr><tr><td>TC297 · EngineControl</td><td class=yes>✓</td><td class=yes>✓</td><td class=yes>✓</td><td class=no>×</td><td class=yes>✓</td><td class=yes>✓</td><td>0 / 98,638</td><td>5/6</td></tr><tr><td>TC387 · HighTec</td><td class=yes>✓</td><td class=yes>✓</td><td class=yes>✓</td><td class=yes>✓</td><td class=yes>✓</td><td class=yes>✓</td><td>7 / 8,505</td><td>6/6</td></tr><tr><td>STM32 · 首轮</td><td class=yes>✓</td><td class=yes>✓</td><td class=no>×</td><td class=no>×</td><td class=yes>✓</td><td class=yes>✓</td><td>0 / 7,105</td><td>4/6</td></tr><tr><td>STM32 · 恢复构建</td><td class=yes>✓</td><td class=yes>✓</td><td class=no>×</td><td class=yes>✓</td><td class=yes>✓</td><td class=yes>✓</td><td>1,751 / 7,073</td><td>5/6</td></tr></table></div><p>✓ 达到预先设定的最低交付条件。× 未达到。两行 STM32 是同一工程的两次分析。分层图只要求两个已知类别，调度需有任务派发、跨分区路径或事件，L4 只要求有一处，检索只要求命中一个候选。因此这些分数不能衡量工程准确率或整体自主程度。</p>
+<h2>盲测中改变结果的决策</h2>
+<p>首次扫描发现 63 个 C 文件中 62 个有编译诊断。Codex 根据 CMake 显式清单重建 Debug 编译数据库，改用 ARM 目标和对应标准头文件。清单注释掉了 heap_4.c。第二次分析 62 个单元均无 Clang 错误。在完全相同的 199 个业务和基础软件调用点上，严格绑定从 0 增至 178。扭矩计算函数未解决的直接调用从 7 降至 0。</p>
+<p>自动图漏掉 main.c 的全部五个线程注册。Codex 查阅 osThreadNew 参数和函数体，补充了以下关系。抽查三个 Runnable 与诊断函数的定义，源码位置都与 L4 结果一致。未运行台架。</p>
+<div><table><tr><th>注册位置</th><th>触发与工作内容</th><th>源码依据</th></tr>
+<tr><td>main.c:272</td><td>默认线程执行演示场景</td><td>多种不同延时</td></tr>
+<tr><td>main.c:275</td><td>扭矩计算，循环末延时 1 tick</td><td>926 → App_Swc.c:119</td></tr>
+<tr><td>main.c:278</td><td>传感器更新，延时 10 tick</td><td>949 → App_Swc.c:56</td></tr>
+<tr><td>main.c:281</td><td>诊断监测，延时 100 tick</td><td>972 → App_Swc.c:153</td></tr>
+<tr><td>main.c:284</td><td>诊断线程等待消息队列</td><td>998 → Mini_Dcm.c:432</td></tr></table></div>
+<p><a href="https://github.com/OmurCeran/Autosar_Bsw_Mini/blob/a1508ac1a2e926d324f56124c1e0819480f1791d/Core/Src/main.c#L272-L284">查看固定提交的线程注册代码</a>。该工程采用 STM32 和 FreeRTOS，属于 AUTOSAR 风格示例。相对延时不保证真实周期。</p><h2>历史样本核验</h2><p>两个 IAR 工程分别命中 19/19、15/15 条历史派发。TC387 四条事件均吻合，包括名称为 10 ms、实际配置为 2 ms 的 Core 0 任务。历史标签只用于回归，不能当作新工程准确率。</p><p><b>TC297</b>　分层标签命中 79/87。关键调用匹配 1570/1578，其中严格绑定 0/1578。</p><p><b>TC387</b>　分层标签命中 87/100。关键调用匹配 9/9，其中严格绑定 0/9。</p><h2>哪些工作仍依赖会话外的工具？</h2><p>运行时由 Codex 选工具，同一轮可批量提交相互独立的查询。历史两份编译库及已有规则来自早期工作。Codex 还借助终端完成 GitNexus 导出路径归一化、CMake 参数整理和 TC297 超时恢复。这三处还需要固化为可重复的工具。未采集台架轨迹，也没有开展新需求开发或真实故障修复。</p><h2>逐工程请求记录</h2><p>展开可查看每个接口请求的目的和返回摘要。底层工具可能包含固定步骤。终端补充操作单独说明。</p><details><summary>S32K344 · RBCM　·　13 次请求</summary><p><b>1　start</b>　登记回归对象　0.001 s</p><pre>&quot;恢复架构、调度和严格绑定，核查缺口及可复用函数&quot;</pre><p><b>2　inventory</b>　检查可用构建和固件证据　0.031 s</p><pre>{
+ &quot;types&quot;: [
+  [
+   &quot;.h&quot;,
+   798
+  ],
+  [
+   &quot;.c&quot;,
+   345
+  ]
+ ],
+ &quot;build&quot;: []
+}</pre><p><b>3　extract</b>　使用历史编译数据库恢复构建　144.616 s</p><pre>{
+ &quot;mode&quot;: &quot;database&quot;,
+ &quot;files&quot;: 345,
+ &quot;calls&quot;: 21461,
+ &quot;errors&quot;: 6,
+ &quot;example&quot;: &quot;[(&#x27;RBCM_Model_Config/RTD/src/SchM_Motor_control.c&#x27;, [13, [\&quot;/tmp/rbclean/RBCM_Model_Config/RTD/src/SchM_Motor_control.c:49:10: error: &#x27;SchM_Motor_Control.h&#x27; file not found\&quot;, \&quot;/tmp/rbclean/RBCM_Model_Config/RTD/src/SchM_Motor_control.c:119:59&quot;
+}</pre><p><b>4　rules</b>　解析构建范围内任务与分层　27.21 s</p><pre>{
+ &quot;version&quot;: &quot;0c23369da1ea&quot;,
+ &quot;layers&quot;: {
+  &quot;平台&quot;: 15,
+  &quot;MCAL&quot;: 108,
+  &quot;应用&quot;: 133,
+  &quot;ECUAL&quot;: 20,
+  &quot;服务&quot;: 9,
+  &quot;RTE&quot;: 60
+ },
+ &quot;dispatch&quot;: 0
+}</pre><p><b>5　graph</b>　核对应用与RTE跨层关系　14.092 s</p><pre>{
+ &quot;mode&quot;: &quot;database&quot;,
+ &quot;policy&quot;: &quot;0c23369da1ea&quot;,
+ &quot;layers&quot;: {
+  &quot;平台&quot;: 15,
+  &quot;MCAL&quot;: 108,
+  &quot;应用&quot;: 133,
+  &quot;ECUAL&quot;: 20,
+  &quot;服务&quot;: 9,
+  &quot;RTE&quot;: 60
+ },
+ &quot;syntax_errors&quot;: 327,
+ &quot;diagnostic_units&quot;: 6,
+ &quot;levels&quot;: {
+  &quot;3&quot;: 219,
+  &quot;1&quot;: 13543,
+  &quot;2&quot;: 3757,
+  &quot;4&quot;: 3942
+ },
+ &quot;sites&quot;: 21461,
+ &quot;dispatch&quot;: 0,
+ &quot;cross_partition&quot;: 0,
+ &quot;events&quot;: 0,
+ &quot;topology_edges&quot;: 7918,
+ &quot;xml_errors&quot;: 0
+}</pre><p><b>6　inspect</b>　抽取业务派发样本　0.0 s</p><pre>{
+ &quot;count&quot;: 0,
+ &quot;sample&quot;: []
+}</pre><p><b>7　review</b>　检查已绑定图的证据缺口　11.018 s</p><pre>{
+ &quot;compiler_diagnostics&quot;: 6,
+ &quot;binding_gap&quot;: 17519
+}</pre><p><b>8　compare</b>　用历史GitNexus与Archify产物交叉核验　3.489 s</p><pre>null</pre><p><b>9　inspect</b>　任务宏有匹配但调度为空，定位被调用函数　0.002 s</p><pre>{
+ &quot;count&quot;: 354,
+ &quot;sample&quot;: [
+  [
+   &quot;RBCM_Model_Config/RTD/src/Adc_Sar_Ip_Irq.c&quot;,
+   98,
+   &quot;ISR&quot;,
+   &quot;Adc_Sar_0_Isr&quot;,
+   [
+    [
+     &quot;Adc_Sar_Ip_IRQHandler&quot;,
+     101
+    ]
+   ]
+  ],
+  [
+   &quot;RBCM_Model_Config/RTD/src/Adc_Sar_Ip_Irq.c&quot;,
+   105,
+   &quot;ISR&quot;,
+   &quot;Adc_Sar_1_Isr&quot;,
+   [
+    [
+     &quot;Adc_Sar_Ip_IRQHandler&quot;,
+     108
+    ]
+   ]
+  ]
+ ]
+}</pre><p><b>10　find</b>　验证ISR调用的驱动候选　0.042 s</p><pre>{
+ &quot;count&quot;: 1,
+ &quot;sample&quot;: [
+  {
+   &quot;id&quot;: &quot;RBCM_Model_Config/RTD/src/Adc_Sar_Ip.c#2326:Adc_Sar_Ip_IRQHandler&quot;,
+   &quot;contract&quot;: {
+    &quot;kind&quot;: &quot;function&quot;,
+    &quot;name&quot;: &quot;Adc_Sar_Ip_IRQHandler&quot;,
+    &quot;ports&quot;: &quot;void (unsigned long)&quot;,
+    &quot;source&quot;: &quot;RBCM_Model_Config/RTD/src/Adc_Sar_Ip.c&quot;,
+    &quot;line&quot;: 2326,
+    &quot;layer&quot;: &quot;MCAL&quot;,
+    &quot;verified&quot;: false,
+    &quot;unresolved&quot;: 0
+   },
+   &quot;dependency_first&quot;: [
+    &quot;RBCM_Model_Config/RTD/src/Adc_Sar_Ip.c#2326:Adc_Sar_Ip_IRQHandler&quot;
+   ]
+  }
+ ]
+}</pre><p><b>11　inspect</b>　确认零交集是外部路径前缀差异　0.031 s</p><pre>{
+ &quot;count&quot;: 4,
+ &quot;sample&quot;: [
+  [
+   &quot;external&quot;,
+   6693
+  ]
+ ]
+}</pre><p><b>12　compare</b>　只剥离历史工作区根前缀后重试　1.186 s</p><pre>null</pre><p><b>13　finish</b>　归档外部索引核对　0.0 s</p><pre>{
+ &quot;assessment&quot;: &quot;修正路径前缀后 GitNexus 5898/6693、Archify 2107/3118 有交集。中断宏不等价于任务调度，未识别派发。&quot;
+}</pre></details><details><summary>arccore · rte_simple　·　10 次请求</summary><p><b>1　start</b>　登记回归对象　0.0 s</p><pre>&quot;恢复架构、调度和严格绑定，核查缺口及可复用函数&quot;</pre><p><b>2　inventory</b>　检查可用构建和固件证据　0.017 s</p><pre>{
+ &quot;types&quot;: [
+  [
+   &quot;.v8&quot;,
+   80
+  ],
+  [
+   &quot;&quot;,
+   74
+  ],
+  [
+   &quot;.h&quot;,
+   24
+  ],
+  [
+   &quot;.c&quot;,
+   21
+  ],
+  [
+   &quot;.sample&quot;,
+   14
+  ],
+  [
+   &quot;.md&quot;,
+   8
+  ],
+  [
+   &quot;.json&quot;,
+   4
+  ],
+  [
+   &quot;.mk&quot;,
+   4
+  ],
+  [
+   &quot;.arxml&quot;,
+   3
+  ],
+  [
+   &quot;.cjs&quot;,
+   1
+  ]
+ ],
+ &quot;build&quot;: []
+}</pre><p><b>3　extract</b>　使用历史编译数据库恢复构建　13.59 s</p><pre>{
+ &quot;mode&quot;: &quot;database&quot;,
+ &quot;files&quot;: 21,
+ &quot;calls&quot;: 60,
+ &quot;errors&quot;: 0,
+ &quot;example&quot;: &quot;[]&quot;
+}</pre><p><b>4　rules</b>　源文件诊断为零，提取调度　0.304 s</p><pre>{
+ &quot;version&quot;: &quot;0c23369da1ea&quot;,
+ &quot;layers&quot;: {
+  &quot;ECUAL&quot;: 1,
+  &quot;MCAL&quot;: 4,
+  &quot;服务&quot;: 4,
+  &quot;RTE&quot;: 12
+ },
+ &quot;dispatch&quot;: 0
+}</pre><p><b>5　graph</b>　未识别任务，核查普通调用图　0.034 s</p><pre>{
+ &quot;mode&quot;: &quot;database&quot;,
+ &quot;policy&quot;: &quot;0c23369da1ea&quot;,
+ &quot;layers&quot;: {
+  &quot;ECUAL&quot;: 1,
+  &quot;MCAL&quot;: 4,
+  &quot;服务&quot;: 4,
+  &quot;RTE&quot;: 12
+ },
+ &quot;syntax_errors&quot;: 3,
+ &quot;diagnostic_units&quot;: 0,
+ &quot;levels&quot;: {
+  &quot;1&quot;: 34,
+  &quot;4&quot;: 26
+ },
+ &quot;sites&quot;: 60,
+ &quot;dispatch&quot;: 0,
+ &quot;cross_partition&quot;: 0,
+ &quot;events&quot;: 0,
+ &quot;topology_edges&quot;: 26,
+ &quot;xml_errors&quot;: 0
+}</pre><p><b>6　search</b>　确认StepTask入口与调用者　0.005 s</p><pre>[
+ [
+  &quot;boards/mpc5567qrtech/examples/rte_simple/config/Os_Cfg.c&quot;,
+  101,
+  &quot;TASK_ID_StepTask,&quot;
+ ],
+ [
+  &quot;boards/mpc5567qrtech/examples/rte_simple/config/Os_Cfg.c&quot;,
+  118,
+  &quot;DECLARE_STACK(StepTask,2048);&quot;
+ ],
+ [
+  &quot;boards/mpc5567qrtech/examples/rte_simple/config/Os_Cfg.c&quot;,
+  170,
+  &quot;/* \t        \t\t*/StepTask,&quot;
+ ],
+ [
+  &quot;boards/mpc5567qrtech/examples/rte_simple/config/Os_Cfg.c&quot;,
+  171,
+  &quot;/* name        \t\t*/\&quot;StepTask\&quot;,&quot;
+ ],
+ [
+  &quot;boards/mpc5567qrtech/examples/rte_simple/config/Rte.c&quot;,
+  156,
+  &quot;void StepTask(void) {&quot;
+ ],
+ [
+  &quot;boards/mpc5567qrtech/examples/rte_simple/config/Rte.c&quot;,
+  161,
+  &quot;GetEvent(TASK_ID_StepTask, &amp;eventMask);&quot;
+ ]
+]</pre><p><b>7　find</b>　检索配置表注册入口　0.036 s</p><pre>{
+ &quot;excerpt&quot;: &quot;{\&quot;count\&quot;: 1, \&quot;sample\&quot;: [{\&quot;id\&quot;: \&quot;boards/mpc5567qrtech/examples/rte_simple/config/Rte.c#156:StepTask\&quot;, \&quot;contract\&quot;: {\&quot;kind\&quot;: \&quot;function\&quot;, \&quot;name\&quot;: \&quot;StepTask\&quot;, \&quot;ports\&quot;: \&quot;void (void)\&quot;, \&quot;source\&quot;: \&quot;boards/mpc5567qrtech/examples/rte_simple/config/Rte.c\&quot;, \&quot;line\&quot;: 156, \&quot;layer\&quot;: \&quot;RTE\&quot;, \&quot;verified\&quot;: false, \&quot;unresolved\&quot;: 5}, \&quot;dependency_first\&quot;: [\&quot;examples/rte_simple/Calculator.c#10:Multiply\&quot;, \&quot;boards/mpc5567qrtech/examples/rte_simple/config/Rte.c#136:Rte_Multiply\&quot;, \&quot;boards/mpc5567qrtech/examples/rte_simple/config/Rte_Tester.c#33:Rte_IWrite_TesterRunnable_Result_result\&quot;, \&quot;boards/mpc5567qrtech/examples/rte_simple/config/Rte_Tester.c#29:Rte_IRead_TesterRunnable_Arguments_arg2\&quot;, \&quot;boards/mpc5567qrtech/examples/rte_simple/config/Rte_Tester.c#25:Rte_IRead_TesterRunnable_Arguments_arg1\&quot;, \&quot;boards/mpc5567qrtech/examples/rte_simple/config/Rte_Tester.c#38:Rte_Call_Tester_Calculator_Multiply\&quot;, \&quot;boards/mpc5567qrtech/examples/rte_simple/config/Rte_Data.c#23:Rte_WriteBuffer_Rte_Buf_Tester_prototype_Result_result\&quot;, \&quot;boards/mpc5567qrtech/examples/rte_simple/config/Rte_Logger.c#24:Rte_IRead_LoggerRunnable_Result_result\&quot;, \&quot;boards/mpc5567qrtech/examples/rte_simple/config/Rte_Logger2.c#24:Rte_IRead_Logger2Runnable_Result_result\&quot;, \&quot;examples/rte_simple/Tester.c#11:TesterRunnable\&quot;, \&quot;boards/mpc5567qrtech/examples/rte_simple/config/Rte.c#52:Rte_PRE_TesterRunnable\&quot;, \&quot;boards/mpc5567qrtech/examples/rte_simple/config/Rte.c#99:Rte_POST_TesterRunnable\&quot;, \&quot;boards/mpc5567qrtech/examples/rte_simple/config/Rte.c#79:Rte_PRE_Logge&quot;
+}</pre><p><b>8　review</b>　检查已绑定图的证据缺口　0.069 s</p><pre>{
+ &quot;binding_gap&quot;: 34
+}</pre><p><b>9　compare</b>　用历史GitNexus与Archify产物交叉核验　0.097 s</p><pre>null</pre><p><b>10　finish</b>　记录静态图边界　0.0 s</p><pre>{
+ &quot;assessment&quot;: &quot;GitNexus 25/25 与 Archify 9/9 重合。Os_Cfg.c:170 注册 StepTask，自动图未提取调度。&quot;
+}</pre></details><details><summary>S32K144 · TurnLight　·　14 次请求</summary><p><b>1　start</b>　登记回归对象　0.0 s</p><pre>&quot;恢复架构、调度和严格绑定，核查缺口及可复用函数&quot;</pre><p><b>2　inventory</b>　检查可用构建和固件证据　0.022 s</p><pre>{
+ &quot;types&quot;: [
+  [
+   &quot;.h&quot;,
+   309
+  ],
+  [
+   &quot;.c&quot;,
+   91
+  ],
+  [
+   &quot;.arxml&quot;,
+   74
+  ],
+  [
+   &quot;.md&quot;,
+   16
+  ],
+  [
+   &quot;&quot;,
+   14
+  ],
+  [
+   &quot;.sample&quot;,
+   14
+  ],
+  [
+   &quot;.m&quot;,
+   11
+  ],
+  [
+   &quot;.png&quot;,
+   11
+  ],
+  [
+   &quot;.dvg&quot;,
+   9
+  ],
+  [
+   &quot;.slx&quot;,
+   6
+  ],
+  [
+   &quot;.icf&quot;,
+   5
+  ],
+  [
+   &quot;.xml&quot;,
+   5
+  ]
+ ],
+ &quot;build&quot;: [
+  &quot;Project/ASR_S32K144_Start.ewp&quot;,
+  &quot;Project/Appl/GenData/Rte.oil&quot;
+ ]
+}</pre><p><b>3　extract</b>　使用检测到的IAR工程　27.755 s</p><pre>{
+ &quot;mode&quot;: &quot;IAR Debug&quot;,
+ &quot;files&quot;: 73,
+ &quot;calls&quot;: 565,
+ &quot;errors&quot;: 72,
+ &quot;example&quot;: &quot;[(&#x27;Project/Appl/BrsAsrMain.c&#x27;, [29, [\&quot;/tmp/qq1186719468/Project/Appl/BrsAsrMain.c:131:10: error: &#x27;Os.h&#x27; file not found\&quot;, \&quot;/tmp/qq1186719468/Project/Appl/BrsAsrMain.c:134:10: error: &#x27;EcuM.h&#x27; file not found\&quot;, \&quot;/tmp/qq1186719468/Project/Appl/B&quot;
+}</pre><p><b>4　rules</b>　IAR缺头文件，独立恢复配置派发　7.538 s</p><pre>{
+ &quot;version&quot;: &quot;0c23369da1ea&quot;,
+ &quot;layers&quot;: {
+  &quot;平台&quot;: 1,
+  &quot;服务&quot;: 53,
+  &quot;ECUAL&quot;: 4,
+  &quot;MCAL&quot;: 9,
+  &quot;RTE&quot;: 2,
+  &quot;应用&quot;: 4
+ },
+ &quot;dispatch&quot;: 19
+}</pre><p><b>5　investigate</b>　Os.h缺失，尝试大小写修复但不覆盖原结果　0.061 s</p><pre>{
+ &quot;candidate_headers&quot;: {},
+ &quot;status&quot;: &quot;no_unique_candidate&quot;
+}</pre><p><b>6　graph</b>　检查配置派发与绑定差距　0.356 s</p><pre>{
+ &quot;mode&quot;: &quot;IAR Debug&quot;,
+ &quot;policy&quot;: &quot;0c23369da1ea&quot;,
+ &quot;layers&quot;: {
+  &quot;平台&quot;: 1,
+  &quot;服务&quot;: 53,
+  &quot;ECUAL&quot;: 4,
+  &quot;MCAL&quot;: 9,
+  &quot;RTE&quot;: 2,
+  &quot;应用&quot;: 4
+ },
+ &quot;syntax_errors&quot;: 56,
+ &quot;diagnostic_units&quot;: 72,
+ &quot;levels&quot;: {
+  &quot;1&quot;: 479,
+  &quot;2&quot;: 73,
+  &quot;3&quot;: 13
+ },
+ &quot;sites&quot;: 565,
+ &quot;dispatch&quot;: 19,
+ &quot;cross_partition&quot;: 0,
+ &quot;events&quot;: 0,
+ &quot;topology_edges&quot;: 142,
+ &quot;xml_errors&quot;: 0
+}</pre><p><b>7　inspect</b>　获取具体周期函数　0.047 s</p><pre>{
+ &quot;count&quot;: 19,
+ &quot;sample&quot;: [
+  {
+   &quot;task&quot;: &quot;OsTask_APP&quot;,
+   &quot;event&quot;: &quot;Rte_Ev_Run_CpLedTask_LedRunnable&quot;,
+   &quot;fn&quot;: &quot;LedRunnable&quot;,
+   &quot;file&quot;: &quot;Project/Appl/GenData/Rte.c&quot;,
+   &quot;line&quot;: 1369,
+   &quot;alarm&quot;: &quot;Rte_Al_TE_CpLedTask_LedRunnable&quot;,
+   &quot;ms&quot;: 300,
+   &quot;xml&quot;: [
+    300.0
+   ]
+  }
+ ]
+}</pre><p><b>8　review</b>　评估缺头文件时的审核结果　0.016 s</p><pre>{
+ &quot;compiler_diagnostics&quot;: 72,
+ &quot;binding_gap&quot;: 565
+}</pre><p><b>9　find</b>　核对300ms配置对应函数　0.001 s</p><pre>{
+ &quot;count&quot;: 0,
+ &quot;sample&quot;: []
+}</pre><p><b>10　inspect</b>　查询可用候选名称，排除只是检索拼写不同　0.058 s</p><pre>{
+ &quot;count&quot;: 31,
+ &quot;sample&quot;: [
+  [
+   &quot;Project/Appl/BrsAsrMain.c#281:TASK&quot;,
+   {
+    &quot;kind&quot;: &quot;function&quot;,
+    &quot;name&quot;: &quot;TASK&quot;,
+    &quot;ports&quot;: &quot;int (int)&quot;,
+    &quot;source&quot;: &quot;Project/Appl/BrsAsrMain.c&quot;,
+    &quot;line&quot;: 281,
+    &quot;layer&quot;: &quot;平台&quot;,
+    &quot;verified&quot;: false,
+    &quot;unresolved&quot;: 0
+   }
+  ]
+ ]
+}</pre><p><b>11　search</b>　确认LedRunnable是否有函数体　1.063 s</p><pre>[
+ [
+  &quot;Project/Appl/GenData/Rte.c&quot;,
+  1369,
+  &quot;LedRunnable();&quot;
+ ],
+ [
+  &quot;Project/Appl/GenData/Rte_SystemApplication_OsCore0.c&quot;,
+  433,
+  &quot;LedRunnable();&quot;
+ ],
+ [
+  &quot;Project/Appl/Source/CtLedTask.c&quot;,
+  152,
+  &quot;FUNC(void, CtLedTask_CODE) LedRunnable(void) /* PRQA S 0850 */ /* MD_MSR_19.8 */&quot;
+ ]
+]</pre><p><b>12　inspect</b>　查询有定义的候选任务　0.085 s</p><pre>{
+ &quot;count&quot;: 13,
+ &quot;sample&quot;: [
+  {
+   &quot;caller&quot;: &quot;TurnLight_Runnable_10ms&quot;,
+   &quot;target&quot;: &quot;TurnLigh_DecideRightLongOrShort&quot;,
+   &quot;file&quot;: &quot;Project/Appl/Source/TurnLight.c&quot;,
+   &quot;line&quot;: 553,
+   &quot;definition&quot;: &quot;Project/Appl/Source/TurnLight.c&quot;,
+   &quot;at&quot;: 112,
+   &quot;level&quot;: 3
+  },
+  {
+   &quot;caller&quot;: &quot;TurnLight_Runnable_10ms&quot;,
+   &quot;target&quot;: &quot;TurnLigh_DecideRightLongOrShort&quot;,
+   &quot;file&quot;: &quot;Project/Appl/Source/TurnLight.c&quot;,
+   &quot;line&quot;: 659,
+   &quot;definition&quot;: &quot;Project/Appl/Source/TurnLight.c&quot;,
+   &quot;at&quot;: 112,
+   &quot;level&quot;: 3
+  },
+  {
+   &quot;caller&quot;: &quot;TurnLight_Runnable_10ms&quot;,
+   &quot;target&quot;: &quot;TurnLigh_DecideRightLongOrShort&quot;,
+   &quot;file&quot;: &quot;Project/Appl/Source/TurnLight.c&quot;,
+   &quot;line&quot;: 674,
+   &quot;definition&quot;: &quot;Project/Appl/Source/TurnLight.c&quot;,
+   &quot;at&quot;: 112,
+   &quot;level&quot;: 3
+  }
+ ]
+}</pre><p><b>13　find</b>　原候选宏定义未被收录，改查有L3证据的转向逻辑　0.025 s</p><pre>{
+ &quot;count&quot;: 1,
+ &quot;sample&quot;: [
+  {
+   &quot;id&quot;: &quot;Project/Appl/Source/TurnLight.c#112:TurnLigh_DecideRightLongOrShort&quot;,
+   &quot;contract&quot;: {
+    &quot;kind&quot;: &quot;function&quot;,
+    &quot;name&quot;: &quot;TurnLigh_DecideRightLongOrShort&quot;,
+    &quot;ports&quot;: &quot;void (void)&quot;,
+    &quot;source&quot;: &quot;Project/Appl/Source/TurnLight.c&quot;,
+    &quot;line&quot;: 112,
+    &quot;layer&quot;: &quot;应用&quot;,
+    &quot;verified&quot;: false,
+    &quot;unresolved&quot;: 2
+   },
+   &quot;dependency_first&quot;: [
+    &quot;Project/Appl/Source/TurnLight.c#112:TurnLigh_DecideRightLongOrShort&quot;
+   ]
+  }
+ ]
+}</pre><p><b>14　finish</b>　保留不确定绑定　0.0 s</p><pre>{
+ &quot;assessment&quot;: &quot;19 项派发已对照，缺少头文件且没有安全替代。LedRunnable 源码可见但未收录，替代查询命中转向逻辑。&quot;
+}</pre></details><details><summary>S32K1xx · AUTOSAR　·　9 次请求</summary><p><b>1　start</b>　登记回归对象　0.003 s</p><pre>&quot;恢复架构、调度和严格绑定，核查缺口及可复用函数&quot;</pre><p><b>2　inventory</b>　检查可用构建和固件证据　0.116 s</p><pre>{
+ &quot;types&quot;: [
+  [
+   &quot;.h&quot;,
+   1395
+  ],
+  [
+   &quot;.c&quot;,
+   481
+  ],
+  [
+   &quot;.epd&quot;,
+   273
+  ],
+  [
+   &quot;.d&quot;,
+   175
+  ],
+  [
+   &quot;.err&quot;,
+   163
+  ],
+  [
+   &quot;.mak&quot;,
+   121
+  ],
+  [
+   &quot;.xml&quot;,
+   109
+  ],
+  [
+   &quot;.m&quot;,
+   107
+  ],
+  [
+   &quot;.mf&quot;,
+   102
+  ],
+  [
+   &quot;.arxml&quot;,
+   69
+  ],
+  [
+   &quot;.pdf&quot;,
+   44
+  ],
+  [
+   &quot;.xdm&quot;,
+   29
+  ]
+ ],
+ &quot;build&quot;: [
+  &quot;S32K144_Autosar_Demo/ASR_S32K144_Start.ewp&quot;,
+  &quot;DaVinci_Project/Appl/GenData/Rte.oil&quot;,
+  &quot;S32K144_Autosar_Demo/Appl/GenData/Rte.oil&quot;
+ ]
+}</pre><p><b>3　extract</b>　使用检测到的IAR工程　79.352 s</p><pre>{
+ &quot;mode&quot;: &quot;IAR Debug&quot;,
+ &quot;files&quot;: 158,
+ &quot;calls&quot;: 16001,
+ &quot;errors&quot;: 76,
+ &quot;example&quot;: &quot;[(&#x27;S32K144_Autosar_Demo/Appl/BrsAsrMain.c&#x27;, [8, [\&quot;/tmp/ecu4/S32K1xx_Autosar-HEAD/S32K144_Autosar_Demo/Appl/BrsAsrMain.c:386:5: error: call to undeclared function &#x27;Can_DisableControllerInterrupts&#x27;; ISO C99 and later do not support implicit f&quot;
+}</pre><p><b>4　rules</b>　定位配置与RTOS任务　3.079 s</p><pre>{
+ &quot;version&quot;: &quot;0c23369da1ea&quot;,
+ &quot;layers&quot;: {
+  &quot;平台&quot;: 3,
+  &quot;服务&quot;: 116,
+  &quot;ECUAL&quot;: 4,
+  &quot;MCAL&quot;: 32,
+  &quot;RTE&quot;: 2,
+  &quot;应用&quot;: 1
+ },
+ &quot;dispatch&quot;: 15
+}</pre><p><b>5　graph</b>　15条派发核对绑定等级　12.324 s</p><pre>{
+ &quot;mode&quot;: &quot;IAR Debug&quot;,
+ &quot;policy&quot;: &quot;0c23369da1ea&quot;,
+ &quot;layers&quot;: {
+  &quot;平台&quot;: 3,
+  &quot;服务&quot;: 116,
+  &quot;ECUAL&quot;: 4,
+  &quot;MCAL&quot;: 32,
+  &quot;RTE&quot;: 2,
+  &quot;应用&quot;: 1
+ },
+ &quot;syntax_errors&quot;: 141,
+ &quot;diagnostic_units&quot;: 76,
+ &quot;levels&quot;: {
+  &quot;1&quot;: 11876,
+  &quot;3&quot;: 1218,
+  &quot;4&quot;: 823,
+  &quot;2&quot;: 2084
+ },
+ &quot;sites&quot;: 16001,
+ &quot;dispatch&quot;: 15,
+ &quot;cross_partition&quot;: 0,
+ &quot;events&quot;: 0,
+ &quot;topology_edges&quot;: 4173,
+ &quot;xml_errors&quot;: 0
+}</pre><p><b>6　inspect</b>　定位首个被调度函数　0.049 s</p><pre>{
+ &quot;count&quot;: 15,
+ &quot;sample&quot;: [
+  {
+   &quot;task&quot;: &quot;OsTask_APP&quot;,
+   &quot;event&quot;: &quot;Rte_Ev_Run_CpLedTask_LedRunnable&quot;,
+   &quot;fn&quot;: &quot;LedRunnable&quot;,
+   &quot;file&quot;: &quot;S32K144_Autosar_Demo/Appl/GenData/Rte.c&quot;,
+   &quot;line&quot;: 1299,
+   &quot;alarm&quot;: &quot;Rte_Al_TE_CpLedTask_LedRunnable&quot;,
+   &quot;ms&quot;: 300,
+   &quot;xml&quot;: [
+    300.0
+   ]
+  }
+ ]
+}</pre><p><b>7　find</b>　查询300ms派发目标　0.119 s</p><pre>{
+ &quot;count&quot;: 1,
+ &quot;sample&quot;: [
+  {
+   &quot;id&quot;: &quot;S32K144_Autosar_Demo/Appl/Source/CtLedTask.c#152:LedRunnable&quot;,
+   &quot;contract&quot;: {
+    &quot;kind&quot;: &quot;function&quot;,
+    &quot;name&quot;: &quot;LedRunnable&quot;,
+    &quot;ports&quot;: &quot;void (void)&quot;,
+    &quot;source&quot;: &quot;S32K144_Autosar_Demo/Appl/Source/CtLedTask.c&quot;,
+    &quot;line&quot;: 152,
+    &quot;layer&quot;: &quot;应用&quot;,
+    &quot;verified&quot;: false,
+    &quot;unresolved&quot;: 0
+   },
+   &quot;dependency_first&quot;: [
+    &quot;S32K144_Autosar_Demo/MCAL/Dio_TS_T40D2M10I1R0/src/Dio.c#681:Dio_WriteChannel&quot;,
+    &quot;S32K144_Autosar_Demo/Appl/Source/CtLedTask.c#152:LedRunnable&quot;
+   ]
+  }
+ ]
+}</pre><p><b>8　review</b>　对照ARXML周期与代码缺口　1.081 s</p><pre>{
+ &quot;compiler_diagnostics&quot;: 76,
+ &quot;binding_gap&quot;: 15178
+}</pre><p><b>9　finish</b>　对照历史配置　0.0 s</p><pre>{
+ &quot;assessment&quot;: &quot;15 项派发吻合，检索到 LedRunnable。仍有76个诊断单元。&quot;
+}</pre></details><details><summary>TC297 · EngineControl　·　10 次请求</summary><p><b>1　start</b>　登记回归对象　0.0 s</p><pre>&quot;恢复架构、调度和严格绑定，核查缺口及可复用函数&quot;</pre><p><b>2　inventory</b>　检查可用构建和固件证据　0.495 s</p><pre>{
+ &quot;types&quot;: [
+  [
+   &quot;.h&quot;,
+   4022
+  ],
+  [
+   &quot;.c&quot;,
+   3454
+  ],
+  [
+   &quot;.txt&quot;,
+   2739
+  ],
+  [
+   &quot;.a2l&quot;,
+   215
+  ],
+  [
+   &quot;.xml&quot;,
+   116
+  ],
+  [
+   &quot;.arxml&quot;,
+   66
+  ],
+  [
+   &quot;.csv&quot;,
+   14
+  ],
+  [
+   &quot;.tfm&quot;,
+   14
+  ],
+  [
+   &quot;.xdm&quot;,
+   13
+  ],
+  [
+   &quot;.xls&quot;,
+   4
+  ],
+  [
+   &quot;.bat&quot;,
+   4
+  ],
+  [
+   &quot;.7z&quot;,
+   3
+  ]
+ ],
+ &quot;build&quot;: []
+}</pre><p><b>3　extract</b>　无编译库按源码全量提取　600.254 s</p><pre>&quot;TimeoutExpired: Command &#x27;[&#x27;/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python&#x27;, PosixPath(&#x27;/workspace/CodeUnderstanding/understanding/code/run.py&#x27;), PosixPath(&#x27;/tmp/fifthA/EngineControl_Aurix_ChatGPT_RE-HEAD&#x27;)]&#x27; timed out after 600 seconds&quot;</pre><p><b>4　inspect</b>　超时后底层提取成功，核验任务调用　0.046 s</p><pre>{
+ &quot;count&quot;: 5258,
+ &quot;sample&quot;: [
+  {
+   &quot;file&quot;: &quot;01_Get_Src/ASW/CODE_RTE/Rte_Application_Core1.c&quot;,
+   &quot;task&quot;: &quot;OSTSK_S_DUMMY_TIE_CORE1&quot;,
+   &quot;target&quot;: &quot;TerminateTask&quot;,
+   &quot;line&quot;: 83688,
+   &quot;bindings&quot;: []
+  },
+  {
+   &quot;file&quot;: &quot;01_Get_Src/ASW/CODE_RTE/Rte_Application_Core1.c&quot;,
+   &quot;task&quot;: &quot;OSTSK_C_10MS_7_ASW&quot;,
+   &quot;target&quot;: &quot;AirSys_SdlFast_AirTqEff&quot;,
+   &quot;line&quot;: 83711,
+   &quot;bindings&quot;: []
+  }
+ ]
+}</pre><p><b>5　rules</b>　254项任务宏但无直接派发，尝试跨分区规则　14.163 s</p><pre>{
+ &quot;version&quot;: &quot;0c23369da1ea&quot;,
+ &quot;layers&quot;: {
+  &quot;应用&quot;: 2414,
+  &quot;RTE&quot;: 65,
+  &quot;服务&quot;: 450,
+  &quot;ECUAL&quot;: 19,
+  &quot;MCAL&quot;: 53,
+  &quot;平台&quot;: 14,
+  &quot;未知&quot;: 439
+ },
+ &quot;dispatch&quot;: 0
+}</pre><p><b>6　graph</b>　检查跨分区和严格绑定　6.552 s</p><pre>{
+ &quot;mode&quot;: &quot;all&quot;,
+ &quot;policy&quot;: &quot;0c23369da1ea&quot;,
+ &quot;layers&quot;: {
+  &quot;应用&quot;: 2414,
+  &quot;RTE&quot;: 65,
+  &quot;服务&quot;: 450,
+  &quot;ECUAL&quot;: 19,
+  &quot;MCAL&quot;: 53,
+  &quot;平台&quot;: 14,
+  &quot;未知&quot;: 439
+ },
+ &quot;syntax_errors&quot;: 627,
+ &quot;diagnostic_units&quot;: 3451,
+ &quot;levels&quot;: {
+  &quot;2&quot;: 14700,
+  &quot;1&quot;: 69364,
+  &quot;3&quot;: 14574
+ },
+ &quot;sites&quot;: 98638,
+ &quot;dispatch&quot;: 0,
+ &quot;cross_partition&quot;: 144,
+ &quot;events&quot;: 0,
+ &quot;topology_edges&quot;: 29562,
+ &quot;xml_errors&quot;: 0
+}</pre><p><b>7　inspect</b>　确认别名绑定质量　0.017 s</p><pre>{
+ &quot;count&quot;: 1613,
+ &quot;sample&quot;: [
+  [
+   &quot;01_Get_Src/ASW/CODE_RTE/Rte_Application_Core1.c&quot;,
+   &quot;OSTSK_C_1000MS_1_ASW&quot;,
+   &quot;CcpDaqListSetEvent_Slow&quot;,
+   &quot;01_Get_Src/PATCH/CCP_API.c&quot;,
+   100,
+   &quot;degraded&quot;
+  ],
+  [
+   &quot;01_Get_Src/ASW/CODE_RTE/Rte_Application_Core1.c&quot;,
+   &quot;OSTSK_C_1000MS_1_ASW&quot;,
+   &quot;CoFan_SdlSlow_CmdDiagECTReq&quot;,
+   &quot;01_Get_Src/ASW/CODE_RTE/ACQDGOHAL/ACQDGOHAL_SCH2.c&quot;,
+   249,
+   &quot;degraded&quot;
+  ]
+ ]
+}</pre><p><b>8　find</b>　抽查从任务恢复的降级候选　1.163 s</p><pre>{
+ &quot;count&quot;: 1,
+ &quot;sample&quot;: [
+  {
+   &quot;id&quot;: &quot;01_Get_Src/ASW/CODE_RTE/ACQDGOHAL/ACQDGOHAL_SCH2.c#249:CoFan_SdlSlow_CmdDiagECTReq&quot;,
+   &quot;contract&quot;: {
+    &quot;kind&quot;: &quot;function&quot;,
+    &quot;name&quot;: &quot;CoFan_SdlSlow_CmdDiagECTReq&quot;,
+    &quot;ports&quot;: &quot;void (void)&quot;,
+    &quot;source&quot;: &quot;01_Get_Src/ASW/CODE_RTE/ACQDGOHAL/ACQDGOHAL_SCH2.c&quot;,
+    &quot;line&quot;: 249,
+    &quot;layer&quot;: &quot;RTE&quot;,
+    &quot;verified&quot;: false,
+    &quot;unresolved&quot;: 3
+   },
+   &quot;dependency_first&quot;: [
+    &quot;01_Get_Src/ASW/CODE_RTE/ACQDGOHAL/ACQDGOHAL_SCH2.c#249:CoFan_SdlSlow_CmdDiagECTReq&quot;
+   ]
+  }
+ ]
+}</pre><p><b>9　review</b>　确认诊断导致的严格绑定缺口　6.308 s</p><pre>{
+ &quot;compiler_diagnostics&quot;: 3451,
+ &quot;binding_gap&quot;: 98638
+}</pre><p><b>10　finish</b>　归档超时恢复与未解决项　0.0 s</p><pre>{
+ &quot;assessment&quot;: &quot;经独立扫描和续跑恢复，144条跨分区路径，3451个单元有错误。候选不可当作严格绑定。&quot;
+}</pre></details><details><summary>TC387 · HighTec　·　13 次请求</summary><p><b>1　start</b>　登记回归对象　0.0 s</p><pre>&quot;恢复架构、调度和严格绑定，核查缺口及可复用函数&quot;</pre><p><b>2　inventory</b>　检查可用构建和固件证据　0.022 s</p><pre>{
+ &quot;types&quot;: [
+  [
+   &quot;.h&quot;,
+   656
+  ],
+  [
+   &quot;.c&quot;,
+   286
+  ],
+  [
+   &quot;.xml&quot;,
+   38
+  ],
+  [
+   &quot;&quot;,
+   2
+  ],
+  [
+   &quot;.mk&quot;,
+   2
+  ],
+  [
+   &quot;.bat&quot;,
+   1
+  ],
+  [
+   &quot;.lnk&quot;,
+   1
+  ],
+  [
+   &quot;.bak&quot;,
+   1
+  ],
+  [
+   &quot;.ld&quot;,
+   1
+  ],
+  [
+   &quot;.dox&quot;,
+   1
+  ]
+ ],
+ &quot;build&quot;: [
+  &quot;Makefile&quot;
+ ]
+}</pre><p><b>3　evolve</b>　先对历史固定样本运行规则验证　2.981 s</p><pre>&quot;Artifacts: /workspace/CodeUnderstanding/evolution/runs/B-1798505752158308270\nmutation tests OK\nBad period policy blocked\nverified 0c23369da1ea\n&quot;</pre><p><b>4　extract</b>　无数据库提取全量源码　187.245 s</p><pre>{
+ &quot;mode&quot;: &quot;all&quot;,
+ &quot;files&quot;: 286,
+ &quot;calls&quot;: 8505,
+ &quot;errors&quot;: 277,
+ &quot;example&quot;: &quot;[(&#x27;Autosar/Os/Os_AccessCheck.c&#x27;, [96, [&#x27;/tmp/fifthB/Tc387_Hightec-HEAD/Infra/Compilers/Compilers.h:111:2: error: \&quot;Compiler unsupported\&quot;&#x27;, &#x27;/tmp/fifthB/Tc387_Hightec-HEAD/Infra/Compilers/Compilers.h:132:2: error: \&quot;Please specify compiler.\&quot;&#x27;,&quot;
+}</pre><p><b>5　rules</b>　用Makefile收窄范围并匹配OS事件　2.291 s</p><pre>{
+ &quot;version&quot;: &quot;0c23369da1ea&quot;,
+ &quot;layers&quot;: {
+  &quot;服务&quot;: 76,
+  &quot;平台&quot;: 33,
+  &quot;未知&quot;: 34,
+  &quot;MCAL&quot;: 137,
+  &quot;测试&quot;: 1,
+  &quot;RTE&quot;: 1
+ },
+ &quot;dispatch&quot;: 0
+}</pre><p><b>6　inspect</b>　查事件实际周期　0.0 s</p><pre>{
+ &quot;count&quot;: 4,
+ &quot;sample&quot;: [
+  [
+   0,
+   &quot;Core0_10ms_Task&quot;,
+   &quot;Rte_Ev_Cyclic2_Core0_10ms_Task_0_10ms&quot;,
+   &quot;Rte_Al_TE2_Core0_10ms_Task_0_10ms&quot;,
+   2
+  ],
+  [
+   1,
+   &quot;Core1_10ms_Task&quot;,
+   &quot;Rte_Ev_Cyclic2_Core1_10ms_Task_0_10ms&quot;,
+   &quot;Rte_Al_TE2_Core1_10ms_Task_0_10ms&quot;,
+   10
+  ],
+  [
+   2,
+   &quot;Core2_10ms_Task&quot;,
+   &quot;Rte_Ev_Cyclic2_Core2_10ms_Task_0_10ms&quot;,
+   &quot;Rte_Al_TE2_Core2_10ms_Task_0_10ms&quot;,
+   10
+  ],
+  [
+   3,
+   &quot;Core3_10ms_Task&quot;,
+   &quot;Rte_Ev_Cyclic2_Core3_10ms_Task_0_10ms&quot;,
+   &quot;Rte_Al_TE2_Core3_10ms_Task_0_10ms&quot;,
+   10
+  ]
+ ]
+}</pre><p><b>7　inspect</b>　定位应用侧调用　0.021 s</p><pre>{
+ &quot;count&quot;: 70,
+ &quot;sample&quot;: [
+  [
+   &quot;Os_Task_Core0_10ms_Task&quot;,
+   &quot;ClearEvent&quot;,
+   &quot;User/Rte_OsApplication.c&quot;,
+   80
+  ],
+  [
+   &quot;Os_Task_Core0_10ms_Task&quot;,
+   &quot;GetEvent&quot;,
+   &quot;User/Rte_OsApplication.c&quot;,
+   79
+  ],
+  [
+   &quot;Os_Task_Core0_10ms_Task&quot;,
+   &quot;PmsmFoc_ASWSpeedLoop&quot;,
+   &quot;User/Rte_OsApplication.c&quot;,
+   95
+  ]
+ ]
+}</pre><p><b>8　graph</b>　事件已恢复，检查函数等级　0.513 s</p><pre>{
+ &quot;mode&quot;: &quot;all&quot;,
+ &quot;policy&quot;: &quot;0c23369da1ea&quot;,
+ &quot;layers&quot;: {
+  &quot;服务&quot;: 76,
+  &quot;平台&quot;: 33,
+  &quot;未知&quot;: 34,
+  &quot;MCAL&quot;: 137,
+  &quot;测试&quot;: 1,
+  &quot;RTE&quot;: 1
+ },
+ &quot;syntax_errors&quot;: 109,
+ &quot;diagnostic_units&quot;: 277,
+ &quot;levels&quot;: {
+  &quot;1&quot;: 5287,
+  &quot;3&quot;: 3057,
+  &quot;2&quot;: 154,
+  &quot;4&quot;: 7
+ },
+ &quot;sites&quot;: 8505,
+ &quot;dispatch&quot;: 0,
+ &quot;cross_partition&quot;: 0,
+ &quot;events&quot;: 4,
+ &quot;topology_edges&quot;: 3226,
+ &quot;xml_errors&quot;: 0
+}</pre><p><b>9　search</b>　核查Core0名字与周期不符　0.009 s</p><pre>[
+ [
+  &quot;User/Rte_OsApplication.c&quot;,
+  40,
+  &quot;(void)SetRelAlarm(Rte_Al_TE2_Core0_10ms_Task_0_10ms, OS_MS2TICKS_SystemTimer_Core0(0)+(TickType)1, OS_MS2TICKS_SystemTimer_Core0(2));&quot;
+ ],
+ [
+  &quot;User/Rte_OsApplication.c&quot;,
+  46,
+  &quot;(void)SetRelAlarm(Rte_Al_TE2_Core1_10ms_Task_0_10ms, OS_MS2TICKS_SystemTimer_Core0(0)+(TickType)1, OS_MS2TICKS_SystemTimer_Core0(10));&quot;
+ ],
+ [
+  &quot;User/Rte_OsApplication.c&quot;,
+  52,
+  &quot;(void)SetRelAlarm(Rte_Al_TE2_Core2_10ms_Task_0_10ms, OS_MS2TICKS_SystemTimer_Core0(0)+(TickType)1, OS_MS2TICKS_SystemTimer_Core0(10));&quot;
+ ],
+ [
+  &quot;User/Rte_OsApplication.c&quot;,
+  58,
+  &quot;(void)SetRelAlarm(Rte_Al_TE2_Core3_10ms_Task_0_10ms, OS_MS2TICKS_SystemTimer_Core0(0)+(TickType)1, OS_MS2TICKS_SystemTimer_Core0(10));&quot;
+ ]
+]</pre><p><b>10　review</b>　排查跨核周期与函数缺口　2.745 s</p><pre>{
+ &quot;compiler_diagnostics&quot;: 277,
+ &quot;binding_gap&quot;: 8498
+}</pre><p><b>11　find</b>　核对PMSM速度环组件的可复用程度　0.195 s</p><pre>{
+ &quot;count&quot;: 1,
+ &quot;sample&quot;: [
+  {
+   &quot;id&quot;: &quot;User/ControlModules/PmsmFoc_Functions.c#629:PmsmFoc_ASWSpeedLoop&quot;,
+   &quot;contract&quot;: {
+    &quot;kind&quot;: &quot;function&quot;,
+    &quot;name&quot;: &quot;PmsmFoc_ASWSpeedLoop&quot;,
+    &quot;ports&quot;: &quot;void (MotorControl *)&quot;,
+    &quot;source&quot;: &quot;User/ControlModules/PmsmFoc_Functions.c&quot;,
+    &quot;line&quot;: 629,
+    &quot;layer&quot;: &quot;未知&quot;,
+    &quot;verified&quot;: false,
+    &quot;unresolved&quot;: 1
+   },
+   &quot;dependency_first&quot;: [
+    &quot;User/ControlModules/PmsmFoc_Functions.c#629:PmsmFoc_ASWSpeedLoop&quot;
+   ]
+  }
+ ]
+}</pre><p><b>12　inspect</b>　检验7个L4是否覆盖电机应用　0.367 s</p><pre>{
+ &quot;count&quot;: 7,
+ &quot;sample&quot;: [
+  {
+   &quot;caller&quot;: &quot;CurrentControl_step&quot;,
+   &quot;target&quot;: &quot;GetSection&quot;,
+   &quot;file&quot;: &quot;User/SilmulinkCode/CurrentControl.c&quot;,
+   &quot;line&quot;: 346,
+   &quot;definition&quot;: &quot;User/SilmulinkCode/CurrentControl.c&quot;,
+   &quot;at&quot;: 161,
+   &quot;level&quot;: 4
+  },
+  {
+   &quot;caller&quot;: &quot;CurrentControl_step&quot;,
+   &quot;target&quot;: &quot;look1_is16lftf_bingc&quot;,
+   &quot;file&quot;: &quot;User/SilmulinkCode/CurrentControl.c&quot;,
+   &quot;line&quot;: 225,
+   &quot;definition&quot;: &quot;User/SilmulinkCode/CurrentControl.c&quot;,
+   &quot;at&quot;: 42,
+   &quot;level&quot;: 4
+  }
+ ]
+}</pre><p><b>13　finish</b>　记录关键样本与全库差异　0.006 s</p><pre>{
+ &quot;assessment&quot;: &quot;User/Rte_OsApplication.c:40 实参为2 ms，另三核为10 ms。4事件匹配，7处L4不覆盖9处关键样本，组件分层仍未知。&quot;
+}</pre></details><details><summary>STM32 · 首轮　·　18 次请求</summary><p><b>1　start</b>　冻结后引入未分析仓库　0.0 s</p><pre>&quot;恢复架构、调度和严格绑定，核查缺口及可复用函数&quot;</pre><p><b>2　inventory</b>　检查编译数据库与配置类型　0.005 s</p><pre>{
+ &quot;types&quot;: [
+  [
+   &quot;.h&quot;,
+   125
+  ],
+  [
+   &quot;.c&quot;,
+   63
+  ],
+  [
+   &quot;.txt&quot;,
+   6
+  ],
+  [
+   &quot;.png&quot;,
+   6
+  ],
+  [
+   &quot;.json&quot;,
+   4
+  ],
+  [
+   &quot;&quot;,
+   2
+  ],
+  [
+   &quot;.md&quot;,
+   2
+  ],
+  [
+   &quot;.s&quot;,
+   2
+  ],
+  [
+   &quot;.cmake&quot;,
+   2
+  ],
+  [
+   &quot;.ioc&quot;,
+   1
+  ],
+  [
+   &quot;.ld&quot;,
+   1
+  ],
+  [
+   &quot;.yml&quot;,
+   1
+  ]
+ ],
+ &quot;build&quot;: []
+}</pre><p><b>3　extract</b>　无编译数据库先建立全量基线　32.294 s</p><pre>{
+ &quot;mode&quot;: &quot;all&quot;,
+ &quot;files&quot;: 63,
+ &quot;calls&quot;: 7105,
+ &quot;errors&quot;: 62,
+ &quot;example&quot;: &quot;[(&#x27;Core/Segger_Lib/Src/SEGGER_RTT.c&#x27;, [80, [\&quot;/usr/include/stdlib.h:32:10: error: &#x27;stddef.h&#x27; file not found\&quot;, \&quot;/usr/include/stdlib.h:98:8: error: unknown type name &#x27;size_t&#x27;\&quot;, \&quot;/usr/include/x86_64-linux-gnu/sys/types.h:144:10: error: &#x27;stddef.&quot;
+}</pre><p><b>4　rules</b>　建立未修正基线，检查调度缺失　0.321 s</p><pre>{
+ &quot;version&quot;: &quot;0c23369da1ea&quot;,
+ &quot;layers&quot;: {
+  &quot;未知&quot;: 11,
+  &quot;服务&quot;: 20,
+  &quot;应用&quot;: 3,
+  &quot;平台&quot;: 26,
+  &quot;RTE&quot;: 2,
+  &quot;MCAL&quot;: 1
+ },
+ &quot;dispatch&quot;: 0
+}</pre><p><b>5　search</b>　查找实际编译目标　0.003 s</p><pre>[
+ [
+  &quot;CMakeLists.txt&quot;,
+  41,
+  &quot;target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE&quot;
+ ],
+ [
+  &quot;CMakeLists.txt&quot;,
+  46,
+  &quot;target_sources(${CMAKE_PROJECT_NAME} PRIVATE&quot;
+ ],
+ [
+  &quot;CMakeLists.txt&quot;,
+  69,
+  &quot;target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE&quot;
+ ],
+ [
+  &quot;CMakeLists.txt&quot;,
+  96,
+  &quot;target_compile_definitions(${CMAKE_PROJECT_NAME} PRIVATE&quot;
+ ],
+ [
+  &quot;CMakeLists.txt&quot;,
+  104,
+  &quot;target_link_libraries(${CMAKE_PROJECT_NAME}&quot;
+ ],
+ [
+  &quot;cmake/stm32cubemx/CMakeLists.txt&quot;,
+  115,
+  &quot;target_include_directories(stm32cubemx INTERFACE ${MX_Include_Dirs})&quot;
+ ],
+ [
+  &quot;cmake/stm32cubemx/CMakeLists.txt&quot;,
+  116,
+  &quot;target_compile_definitions(stm32cubemx INTERFACE ${MX_Defines_Syms})&quot;
+ ],
+ [
+  &quot;cmake/stm32cubemx/CMakeLists.txt&quot;,
+  120,
+  &quot;target_sources(STM32_Drivers PRIVATE ${STM32_Drivers_Src})&quot;
+ ],
+ [
+  &quot;cmake/stm32cubemx/CMakeLists.txt&quot;,
+  121,
+  &quot;target_link_libraries(STM32_Drivers PUBLIC stm32cubemx)&quot;
+ ],
+ [
+  &quot;cmake/stm32cubemx/CMakeLists.txt&quot;,
+  126,
+  &quot;target_sources(FreeRTOS PRIVATE ${FreeRTOS_Src})&quot;
+ ],
+ [
+  &quot;cmake/stm32cubemx/CMakeLists.txt&quot;,
+  127,
+  &quot;target_link_libraries(FreeRTOS PUBLIC stm32cubemx)&quot;
+ ],
+ [
+  &quot;cmake/stm32cubemx/CMakeLists.txt&quot;,
+  131,
+  &quot;target_sources(USB_Host_Library PRIVATE ${USB_Host_Library_Src})&quot;
+ ]
+]</pre><p><b>6　search</b>　检查芯片宏与构建开关　0.003 s</p><pre>[
+ [
+  &quot;cmake/gcc-arm-none-eabi.cmake&quot;,
+  25,
+  &quot;set(TARGET_FLAGS \&quot;-mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard \&quot;)&quot;
+ ],
+ [
+  &quot;cmake/gcc-arm-none-eabi.cmake&quot;,
+  42,
+  &quot;set(CMAKE_EXE_LINKER_FLAGS \&quot;${CMAKE_EXE_LINKER_FLAGS} -Wl,--print-memory-usage\&quot;)&quot;
+ ],
+ [
+  &quot;cmake/starm-clang.cmake&quot;,
+  31,
+  &quot;set(TOOLCHAIN_MULTILIBS \&quot;--multi-lib-config=\\\&quot;$ENV{CLANG_GCC_CMSIS_COMPILER}/multilib.gnu_tools_for_stm32.yaml\\\&quot; --gcc-toolchain=\\\&quot;$ENV{GCC_TOOLCHAIN_&quot;
+ ],
+ [
+  &quot;cmake/starm-clang.cmake&quot;,
+  37,
+  &quot;set(TARGET_FLAGS \&quot;-mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard ${TOOLCHAIN_MULTILIBS}\&quot;)&quot;
+ ],
+ [
+  &quot;cmake/starm-clang.cmake&quot;,
+  65,
+  &quot;set(CMAKE_EXE_LINKER_FLAGS \&quot;${CMAKE_EXE_LINKER_FLAGS} -Wl,--print-memory-usage \&quot;)&quot;
+ ]
+]</pre><p><b>7　inspect</b>　定位非库函数的入口候选　0.015 s</p><pre>{
+ &quot;count&quot;: 394,
+ &quot;sample&quot;: [
+  [
+   107,
+   &quot;StartDefaultTask&quot;
+  ],
+  [
+   101,
+   &quot;main&quot;
+  ],
+  [
+   58,
+   &quot;USBH_Process&quot;
+  ],
+  [
+   56,
+   &quot;DiagnosticTask_Function&quot;
+  ],
+  [
+   48,
+   &quot;task100msHandleFunction&quot;
+  ],
+  [
+   32,
+   &quot;USBH_CDC_Process&quot;
+  ],
+  [
+   30,
+   &quot;xQueueCreateMutex&quot;
+  ],
+  [
+   29,
+   &quot;prvProcessReceivedCommands&quot;
+  ],
+  [
+   26,
+   &quot;xQueueTakeMutexRecursive&quot;
+  ],
+  [
+   26,
+   &quot;xQueueCreateMutexStatic&quot;
+  ]
+ ]
+}</pre><p><b>8　graph</b>　保存原始图，检查静态绑定　0.898 s</p><pre>{
+ &quot;mode&quot;: &quot;all&quot;,
+ &quot;policy&quot;: &quot;0c23369da1ea&quot;,
+ &quot;layers&quot;: {
+  &quot;未知&quot;: 11,
+  &quot;服务&quot;: 20,
+  &quot;应用&quot;: 3,
+  &quot;平台&quot;: 26,
+  &quot;RTE&quot;: 2,
+  &quot;MCAL&quot;: 1
+ },
+ &quot;syntax_errors&quot;: 33,
+ &quot;diagnostic_units&quot;: 62,
+ &quot;levels&quot;: {
+  &quot;1&quot;: 5032,
+  &quot;2&quot;: 991,
+  &quot;3&quot;: 1082
+ },
+ &quot;sites&quot;: 7105,
+ &quot;dispatch&quot;: 0,
+ &quot;cross_partition&quot;: 0,
+ &quot;events&quot;: 0,
+ &quot;topology_edges&quot;: 2073,
+ &quot;xml_errors&quot;: 0
+}</pre><p><b>9　search</b>　根节点形似RTOS任务，核对任务创建API　0.014 s</p><pre>[
+ [
+  &quot;Core/Src/main.c&quot;,
+  272,
+  &quot;defaultTaskHandle = osThreadNew(StartDefaultTask, NULL, &amp;defaultTask_attributes);&quot;
+ ],
+ [
+  &quot;Core/Src/main.c&quot;,
+  275,
+  &quot;task1msHandle = osThreadNew(task1msHandleFunction, NULL, &amp;task1ms_attributes);&quot;
+ ],
+ [
+  &quot;Core/Src/main.c&quot;,
+  278,
+  &quot;task10msHandle = osThreadNew(task10msHandleFunction, NULL, &amp;task10ms_attributes);&quot;
+ ],
+ [
+  &quot;Core/Src/main.c&quot;,
+  281,
+  &quot;task100msHandle = osThreadNew(task100msHandleFunction, NULL, &amp;task100ms_attributes);&quot;
+ ],
+ [
+  &quot;Core/Src/main.c&quot;,
+  284,
+  &quot;DiagnosticTaskHandle = osThreadNew(DiagnosticTask_Function, NULL, &amp;DiagnosticTask_attributes);&quot;
+ ]
+]</pre><p><b>10　search</b>　核对周期调用　0.046 s</p><pre>[]</pre><p><b>11　search</b>　从构建配置确认芯片具体型号　0.151 s</p><pre>[
+ [
+  &quot;CMakeLists.txt&quot;,
+  37,
+  &quot;# Add STM32CubeMX generated sources&quot;
+ ],
+ [
+  &quot;cmake/stm32cubemx/CMakeLists.txt&quot;,
+  4,
+  &quot;# STM32CubeMX generated symbols (macros)&quot;
+ ],
+ [
+  &quot;cmake/stm32cubemx/CMakeLists.txt&quot;,
+  7,
+  &quot;STM32F407xx&quot;
+ ],
+ [
+  &quot;cmake/stm32cubemx/CMakeLists.txt&quot;,
+  11,
+  &quot;# STM32CubeMX generated include paths&quot;
+ ]
+]</pre><p><b>12　review</b>　统计基线缺口　0.144 s</p><pre>{
+ &quot;compiler_diagnostics&quot;: 62,
+ &quot;binding_gap&quot;: 7105
+}</pre><p><b>13　find</b>　核对源码发现的扭矩计算组件　0.027 s</p><pre>{
+ &quot;count&quot;: 1,
+ &quot;sample&quot;: [
+  {
+   &quot;id&quot;: &quot;Core/Src/app/App_Swc.c#119:App_Runnable_TorqueCalc_1ms&quot;,
+   &quot;contract&quot;: {
+    &quot;kind&quot;: &quot;function&quot;,
+    &quot;name&quot;: &quot;App_Runnable_TorqueCalc_1ms&quot;,
+    &quot;ports&quot;: &quot;void (void)&quot;,
+    &quot;source&quot;: &quot;Core/Src/app/App_Swc.c&quot;,
+    &quot;line&quot;: 119,
+    &quot;layer&quot;: &quot;应用&quot;,
+    &quot;verified&quot;: false,
+    &quot;unresolved&quot;: 7
+   },
+   &quot;dependency_first&quot;: [
+    &quot;Core/Src/app/App_Swc.c#119:App_Runnable_TorqueCalc_1ms&quot;
+   ]
+  }
+ ]
+}</pre><p><b>14　search</b>　确定时基　0.003 s</p><pre>[
+ [
+  &quot;Core/Inc/FreeRTOSConfig.h&quot;,
+  71,
+  &quot;#define configTICK_RATE_HZ                       ((TickType_t)1000)&quot;
+ ]
+]</pre><p><b>15　inspect</b>　检查错误分层可能性　0.001 s</p><pre>{
+ &quot;count&quot;: 9,
+ &quot;sample&quot;: [
+  [
+   &quot;Core/demo_bsw/bsw/Mini_Com.c&quot;,
+   &quot;服务&quot;
+  ],
+  [
+   &quot;Core/demo_bsw/bsw/Mini_Dcm.c&quot;,
+   &quot;服务&quot;
+  ],
+  [
+   &quot;Core/demo_bsw/bsw/Mini_Dem.c&quot;,
+   &quot;服务&quot;
+  ],
+  [
+   &quot;Core/demo_bsw/bsw/Mini_EcuM.c&quot;,
+   &quot;服务&quot;
+  ],
+  [
+   &quot;Core/demo_bsw/bsw/Mini_FaultInj.c&quot;,
+   &quot;服务&quot;
+  ],
+  [
+   &quot;Core/demo_bsw/bsw/Mini_Nvm.c&quot;,
+   &quot;服务&quot;
+  ],
+  [
+   &quot;Core/demo_bsw/bsw/Mini_Rte.c&quot;,
+   &quot;RTE&quot;
+  ],
+  [
+   &quot;Core/demo_bsw/bsw/Mini_SchM.c&quot;,
+   &quot;RTE&quot;
+  ],
+  [
+   &quot;Core/demo_bsw/bsw/Mini_Timestamp.c&quot;,
+   &quot;服务&quot;
+  ]
+ ]
+}</pre><p><b>16　inspect</b>　查线程注册是否存在于普通调用　1.098 s</p><pre>{
+ &quot;count&quot;: 9,
+ &quot;sample&quot;: [
+  {
+   &quot;caller&quot;: &quot;USBH_Init&quot;,
+   &quot;target&quot;: &quot;osThreadNew&quot;,
+   &quot;file&quot;: &quot;Middlewares/ST/STM32_USB_Host_Library/Core/Src/usbh_core.c&quot;,
+   &quot;line&quot;: 159,
+   &quot;definition&quot;: &quot;Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c&quot;,
+   &quot;at&quot;: 444,
+   &quot;level&quot;: 2
+  },
+  {
+   &quot;caller&quot;: &quot;main&quot;,
+   &quot;target&quot;: &quot;osThreadNew&quot;,
+   &quot;file&quot;: &quot;Core/Src/main.c&quot;,
+   &quot;line&quot;: 272,
+   &quot;definition&quot;: &quot;Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2/cmsis_os2.c&quot;,
+   &quot;at&quot;: 444,
+   &quot;level&quot;: 2
+  }
+ ]
+}</pre><p><b>17　search</b>　复核所有应用线程，包括是否动态派生　0.011 s</p><pre>[
+ [
+  &quot;Core/Src/main.c&quot;,
+  272,
+  &quot;defaultTaskHandle = osThreadNew(StartDefaultTask, NULL, &amp;defaultTask_attributes);&quot;
+ ],
+ [
+  &quot;Core/Src/main.c&quot;,
+  275,
+  &quot;task1msHandle = osThreadNew(task1msHandleFunction, NULL, &amp;task1ms_attributes);&quot;
+ ],
+ [
+  &quot;Core/Src/main.c&quot;,
+  278,
+  &quot;task10msHandle = osThreadNew(task10msHandleFunction, NULL, &amp;task10ms_attributes);&quot;
+ ],
+ [
+  &quot;Core/Src/main.c&quot;,
+  281,
+  &quot;task100msHandle = osThreadNew(task100msHandleFunction, NULL, &amp;task100ms_attributes);&quot;
+ ],
+ [
+  &quot;Core/Src/main.c&quot;,
+  284,
+  &quot;DiagnosticTaskHandle = osThreadNew(DiagnosticTask_Function, NULL, &amp;DiagnosticTask_attributes);&quot;
+ ],
+ [
+  &quot;Middlewares/ST/STM32_USB_Host_Library/Core/Src/usbh_core.c&quot;,
+  159,
+  &quot;phost-&gt;thread = osThreadNew(USBH_Process_OS, phost, &amp;USBH_Thread_Atrr);&quot;
+ ]
+]</pre><p><b>18　finish</b>　封存首轮　0.0 s</p><pre>{
+ &quot;assessment&quot;: &quot;冻结图缺少五个线程注册关系，62个诊断单元。独立变体改用工程清单。&quot;
+}</pre></details><details><summary>STM32 · 恢复构建　·　11 次请求</summary><p><b>1　start</b>　保留基线并创建独立构建变体　0.001 s</p><pre>&quot;验证CMake清单与ARM目标参数对严格绑定的影响&quot;</pre><p><b>2　extract</b>　使用清单62个单元和目标头文件重试　55.226 s</p><pre>{
+ &quot;mode&quot;: &quot;database&quot;,
+ &quot;files&quot;: 62,
+ &quot;calls&quot;: 7073,
+ &quot;errors&quot;: 0,
+ &quot;example&quot;: &quot;[]&quot;
+}</pre><p><b>3　rules</b>　零错误单元，重新计算任务和分层　2.906 s</p><pre>{
+ &quot;version&quot;: &quot;0c23369da1ea&quot;,
+ &quot;layers&quot;: {
+  &quot;未知&quot;: 11,
+  &quot;服务&quot;: 19,
+  &quot;应用&quot;: 3,
+  &quot;平台&quot;: 26,
+  &quot;RTE&quot;: 2,
+  &quot;MCAL&quot;: 1
+ },
+ &quot;dispatch&quot;: 0
+}</pre><p><b>4　inspect</b>　确认62文件与CMake清单一致　0.0 s</p><pre>{
+ &quot;count&quot;: 0,
+ &quot;sample&quot;: []
+}</pre><p><b>5　graph</b>　核对严格绑定和调度是否同步改善　0.277 s</p><pre>{
+ &quot;mode&quot;: &quot;database&quot;,
+ &quot;policy&quot;: &quot;0c23369da1ea&quot;,
+ &quot;layers&quot;: {
+  &quot;未知&quot;: 11,
+  &quot;服务&quot;: 19,
+  &quot;应用&quot;: 3,
+  &quot;平台&quot;: 26,
+  &quot;RTE&quot;: 2,
+  &quot;MCAL&quot;: 1
+ },
+ &quot;syntax_errors&quot;: 33,
+ &quot;diagnostic_units&quot;: 0,
+ &quot;levels&quot;: {
+  &quot;1&quot;: 5039,
+  &quot;2&quot;: 283,
+  &quot;4&quot;: 1751
+ },
+ &quot;sites&quot;: 7073,
+ &quot;dispatch&quot;: 0,
+ &quot;cross_partition&quot;: 0,
+ &quot;events&quot;: 0,
+ &quot;topology_edges&quot;: 2034,
+ &quot;xml_errors&quot;: 0
+}</pre><p><b>6　review</b>　检查还未绑定的调用　1.466 s</p><pre>{
+ &quot;binding_gap&quot;: 5322
+}</pre><p><b>7　find</b>　复查扭矩计算的依赖　0.041 s</p><pre>{
+ &quot;count&quot;: 1,
+ &quot;sample&quot;: [
+  {
+   &quot;id&quot;: &quot;Core/Src/app/App_Swc.c#119:App_Runnable_TorqueCalc_1ms&quot;,
+   &quot;contract&quot;: {
+    &quot;kind&quot;: &quot;function&quot;,
+    &quot;name&quot;: &quot;App_Runnable_TorqueCalc_1ms&quot;,
+    &quot;ports&quot;: &quot;void (void)&quot;,
+    &quot;source&quot;: &quot;Core/Src/app/App_Swc.c&quot;,
+    &quot;line&quot;: 119,
+    &quot;layer&quot;: &quot;应用&quot;,
+    &quot;verified&quot;: false,
+    &quot;unresolved&quot;: 0
+   },
+   &quot;dependency_first&quot;: [
+    &quot;Core/demo_bsw/bsw/Mini_Rte.c#88:Rte_Read_VehicleSpeed&quot;,
+    &quot;Core/demo_bsw/bsw/Mini_Rte.c#82:Rte_Read_TorqueInput&quot;,
+    &quot;Core/demo_bsw/bsw/Mini_Rte.c#153:Rte_IRead_VehicleSpeed&quot;,
+    &quot;Core/demo_bsw/bsw/Mini_Rte.c#148:Rte_IRead_TorqueInput&quot;,
+    &quot;Core/demo_bsw/bsw/Mini_Rte.c#74:Rte_GetAccessMode&quot;,
+    &quot;Core/demo_bsw/bsw/Mini_Rte.c#199:Rte_CheckConsistency&quot;,
+    &quot;Core/Src/app/App_Swc.c#119:App_Runnable_TorqueCalc_1ms&quot;
+   ]
+  }
+ ]
+}</pre><p><b>8　inspect</b>　确认三个任务到业务函数是否均严格绑定　0.046 s</p><pre>{
+ &quot;count&quot;: 3,
+ &quot;sample&quot;: [
+  {
+   &quot;caller&quot;: &quot;task100msHandleFunction&quot;,
+   &quot;target&quot;: &quot;App_Runnable_DiagMonitor_100ms&quot;,
+   &quot;file&quot;: &quot;Core/Src/main.c&quot;,
+   &quot;line&quot;: 972,
+   &quot;definition&quot;: &quot;Core/Src/app/App_Swc.c&quot;,
+   &quot;at&quot;: 153,
+   &quot;level&quot;: 4
+  },
+  {
+   &quot;caller&quot;: &quot;task10msHandleFunction&quot;,
+   &quot;target&quot;: &quot;App_Runnable_SensorUpdate_10ms&quot;,
+   &quot;file&quot;: &quot;Core/Src/main.c&quot;,
+   &quot;line&quot;: 949,
+   &quot;definition&quot;: &quot;Core/Src/app/App_Swc.c&quot;,
+   &quot;at&quot;: 56,
+   &quot;level&quot;: 4
+  },
+  {
+   &quot;caller&quot;: &quot;task1msHandleFunction&quot;,
+   &quot;target&quot;: &quot;App_Runnable_TorqueCalc_1ms&quot;,
+   &quot;file&quot;: &quot;Core/Src/main.c&quot;,
+   &quot;line&quot;: 926,
+   &quot;definition&quot;: &quot;Core/Src/app/App_Swc.c&quot;,
+   &quot;at&quot;: 119,
+   &quot;level&quot;: 4
+  }
+ ]
+}</pre><p><b>9　source</b>　检查队列等待与诊断函数调用　0.001 s</p><pre>[
+ [
+  987,
+  &quot;void DiagnosticTask_Function(void *argument)&quot;
+ ],
+ [
+  988,
+  &quot;{&quot;
+ ],
+ [
+  989,
+  &quot;/* USER CODE BEGIN DiagnosticTask_Function */&quot;
+ ],
+ [
+  990,
+  &quot;uint8_t rxByte;&quot;
+ ],
+ [
+  991,
+  &quot;/* Infinite loop */&quot;
+ ],
+ [
+  992,
+  &quot;for(;;)&quot;
+ ],
+ [
+  993,
+  &quot;{&quot;
+ ],
+ [
+  994,
+  &quot;/* If there are not data in queue , cpu sleep, zero cpu load */&quot;
+ ],
+ [
+  995,
+  &quot;if (osMessageQueueGet(DcMuartRxQueueHandle, &amp;rxByte, NULL, osWaitForever) == osOK)&quot;
+ ],
+ [
+  996,
+  &quot;{&quot;
+ ],
+ [
+  997,
+  &quot;/* Delete CRLF from Received Bytes */&quot;
+ ],
+ [
+  998,
+  &quot;Dcm_FeedRxByte(rxByte);&quot;
+ ],
+ [
+  999,
+  &quot;}&quot;
+ ],
+ [
+  1000,
+  &quot;}&quot;
+ ],
+ [
+  1001,
+  &quot;/* USER CODE END DiagnosticTask_Function */&quot;
+ ]
+]</pre><p><b>10　search</b>　确认周期调度分发对象　0.003 s</p><pre>[
+ [
+  &quot;Core/demo_bsw/bsw/Mini_SchM.c&quot;,
+  53,
+  &quot;* @brief 1ms MainFunction dispatch&quot;
+ ],
+ [
+  &quot;Core/demo_bsw/bsw/Mini_SchM.c&quot;,
+  59,
+  &quot;void SchM_MainFunction_1ms(void)&quot;
+ ],
+ [
+  &quot;Core/demo_bsw/bsw/Mini_SchM.c&quot;,
+  65,
+  &quot;* @brief 10ms MainFunction dispatch&quot;
+ ],
+ [
+  &quot;Core/demo_bsw/bsw/Mini_SchM.c&quot;,
+  67,
+  &quot;* In real AUTOSAR: SchM triggers Com_MainFunctionTx() at 10ms period.&quot;
+ ],
+ [
+  &quot;Core/demo_bsw/bsw/Mini_SchM.c&quot;,
+  70,
+  &quot;void SchM_MainFunction_10ms(void)&quot;
+ ],
+ [
+  &quot;Core/demo_bsw/bsw/Mini_SchM.c&quot;,
+  72,
+  &quot;Com_MainFunctionTx();&quot;
+ ],
+ [
+  &quot;Core/demo_bsw/bsw/Mini_SchM.c&quot;,
+  76,
+  &quot;* @brief 100ms MainFunction dispatch&quot;
+ ],
+ [
+  &quot;Core/demo_bsw/bsw/Mini_SchM.c&quot;,
+  78,
+  &quot;* In real AUTOSAR: SchM triggers Dem_MainFunction(), NvM_MainFunction().&quot;
+ ],
+ [
+  &quot;Core/demo_bsw/bsw/Mini_SchM.c&quot;,
+  82,
+  &quot;void SchM_MainFunction_100ms(void)&quot;
+ ],
+ [
+  &quot;Core/demo_bsw/bsw/Mini_SchM.c&quot;,
+  84,
+  &quot;Dem_MainFunction();&quot;
+ ],
+ [
+  &quot;Core/demo_bsw/bsw/Mini_SchM.c&quot;,
+  85,
+  &quot;/* NvM_MainFunction() would be called here in a full stack */&quot;
+ ],
+ [
+  &quot;Core/demo_bsw/bsw/Mini_SchM.c&quot;,
+  86,
+  &quot;NvM_MainFunction();&quot;
+ ]
+]</pre><p><b>11　finish</b>　保存AI补充的调度证据　0.0 s</p><pre>{
+ &quot;assessment&quot;: &quot;main.c:272–284 注册默认、1/10/100 tick、诊断五线程。926/949/972 调用 App_Swc.c:119/56/153，995–998 从队列取字节交给 Mini_Dcm.c:432。注册边未写回工具预测。&quot;
+}</pre></details></html>

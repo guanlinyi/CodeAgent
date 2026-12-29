@@ -1,0 +1,42 @@
+{
+  "rb": [
+    "preserve_graph",
+    "unchanged",
+    "prerequisites"
+  ],
+  "arc": [
+    "preserve_graph",
+    "unchanged",
+    "prerequisites"
+  ],
+  "t3": [
+    "preserve_graph",
+    "unchanged",
+    "prerequisites"
+  ],
+  "t4": [
+    "preserve_graph",
+    "unchanged",
+    "prerequisites"
+  ],
+  "A": [
+    "preserve_graph",
+    "unchanged",
+    "prerequisites"
+  ],
+  "B": [
+    "preserve_graph",
+    "unchanged",
+    "prerequisites"
+  ],
+  "stm": [
+    "preserve_graph",
+    "unchanged",
+    "prerequisites"
+  ],
+  "after": [
+    "preserve_graph",
+    "matches",
+    "blocked"
+  ]
+}

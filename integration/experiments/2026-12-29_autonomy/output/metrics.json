@@ -1,0 +1,373 @@
+{
+  "rb": {
+    "mode": "database",
+    "policy": "0c23369da1ea",
+    "layers": {
+      "平台": 15,
+      "MCAL": 108,
+      "应用": 133,
+      "ECUAL": 20,
+      "服务": 9,
+      "RTE": 60
+    },
+    "syntax_errors": 327,
+    "diagnostic_units": 6,
+    "levels": {
+      "3": 219,
+      "1": 13543,
+      "2": 3757,
+      "4": 3942
+    },
+    "sites": 21461,
+    "dispatch": 0,
+    "cross_partition": 0,
+    "events": 0,
+    "topology_edges": 7918,
+    "xml_errors": 0,
+    "checks": [
+      true,
+      true,
+      false,
+      true,
+      true,
+      true
+    ],
+    "score": 5,
+    "found": [
+      "Adc_Sar_Ip_IRQHandler"
+    ],
+    "requests": 13,
+    "failed": 0,
+    "comparison": {
+      "gitnexus": [
+        5898,
+        6693
+      ],
+      "archify": [
+        2107,
+        3118
+      ]
+    }
+  },
+  "arc": {
+    "mode": "database",
+    "policy": "0c23369da1ea",
+    "layers": {
+      "ECUAL": 1,
+      "MCAL": 4,
+      "服务": 4,
+      "RTE": 12
+    },
+    "syntax_errors": 3,
+    "diagnostic_units": 0,
+    "levels": {
+      "1": 34,
+      "4": 26
+    },
+    "sites": 60,
+    "dispatch": 0,
+    "cross_partition": 0,
+    "events": 0,
+    "topology_edges": 26,
+    "xml_errors": 0,
+    "checks": [
+      true,
+      true,
+      false,
+      true,
+      true,
+      true
+    ],
+    "score": 5,
+    "found": [
+      "StepTask"
+    ],
+    "requests": 10,
+    "failed": 0,
+    "comparison": {
+      "gitnexus": [
+        25,
+        25
+      ],
+      "archify": [
+        9,
+        9
+      ]
+    }
+  },
+  "t3": {
+    "mode": "IAR Debug",
+    "policy": "0c23369da1ea",
+    "layers": {
+      "平台": 1,
+      "服务": 53,
+      "ECUAL": 4,
+      "MCAL": 9,
+      "RTE": 2,
+      "应用": 4
+    },
+    "syntax_errors": 56,
+    "diagnostic_units": 72,
+    "levels": {
+      "1": 479,
+      "2": 73,
+      "3": 13
+    },
+    "sites": 565,
+    "dispatch": 19,
+    "cross_partition": 0,
+    "events": 0,
+    "topology_edges": 142,
+    "xml_errors": 0,
+    "checks": [
+      true,
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    "score": 5,
+    "found": [
+      "TurnLigh_DecideRightLongOrShort"
+    ],
+    "requests": 14,
+    "failed": 0,
+    "dispatch_check": {
+      "match": 19,
+      "extra": 0,
+      "miss": 0
+    }
+  },
+  "t4": {
+    "mode": "IAR Debug",
+    "policy": "0c23369da1ea",
+    "layers": {
+      "平台": 3,
+      "服务": 116,
+      "ECUAL": 4,
+      "MCAL": 32,
+      "RTE": 2,
+      "应用": 1
+    },
+    "syntax_errors": 141,
+    "diagnostic_units": 76,
+    "levels": {
+      "1": 11876,
+      "3": 1218,
+      "4": 823,
+      "2": 2084
+    },
+    "sites": 16001,
+    "dispatch": 15,
+    "cross_partition": 0,
+    "events": 0,
+    "topology_edges": 4173,
+    "xml_errors": 0,
+    "checks": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "score": 6,
+    "found": [
+      "LedRunnable"
+    ],
+    "requests": 9,
+    "failed": 0,
+    "dispatch_check": {
+      "match": 15,
+      "extra": 0,
+      "miss": 0
+    }
+  },
+  "A": {
+    "mode": "all",
+    "policy": "0c23369da1ea",
+    "layers": {
+      "应用": 2414,
+      "RTE": 65,
+      "服务": 450,
+      "ECUAL": 19,
+      "MCAL": 53,
+      "平台": 14,
+      "未知": 439
+    },
+    "syntax_errors": 627,
+    "diagnostic_units": 3451,
+    "levels": {
+      "2": 14700,
+      "1": 69364,
+      "3": 14574
+    },
+    "sites": 98638,
+    "dispatch": 0,
+    "cross_partition": 144,
+    "events": 0,
+    "topology_edges": 29562,
+    "xml_errors": 0,
+    "checks": [
+      true,
+      true,
+      true,
+      false,
+      true,
+      true
+    ],
+    "score": 5,
+    "found": [
+      "CoFan_SdlSlow_CmdDiagECTReq"
+    ],
+    "requests": 10,
+    "failed": 1,
+    "labels": [
+      79,
+      87
+    ],
+    "paths_check": {
+      "match": 144,
+      "extra": 0,
+      "miss": 0
+    },
+    "key_binding": [
+      0,
+      1570,
+      1578
+    ]
+  },
+  "B": {
+    "mode": "all",
+    "policy": "0c23369da1ea",
+    "layers": {
+      "服务": 76,
+      "平台": 33,
+      "未知": 34,
+      "MCAL": 137,
+      "测试": 1,
+      "RTE": 1
+    },
+    "syntax_errors": 109,
+    "diagnostic_units": 277,
+    "levels": {
+      "1": 5287,
+      "3": 3057,
+      "2": 154,
+      "4": 7
+    },
+    "sites": 8505,
+    "dispatch": 0,
+    "cross_partition": 0,
+    "events": 4,
+    "topology_edges": 3226,
+    "xml_errors": 0,
+    "checks": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "score": 6,
+    "found": [
+      "PmsmFoc_ASWSpeedLoop"
+    ],
+    "requests": 13,
+    "failed": 0,
+    "labels": [
+      87,
+      100
+    ],
+    "events_check": {
+      "match": 4,
+      "extra": 0,
+      "miss": 0
+    },
+    "key_binding": [
+      0,
+      9,
+      9
+    ]
+  },
+  "blind": {
+    "mode": "all",
+    "policy": "0c23369da1ea",
+    "layers": {
+      "未知": 11,
+      "服务": 20,
+      "应用": 3,
+      "平台": 26,
+      "RTE": 2,
+      "MCAL": 1
+    },
+    "syntax_errors": 33,
+    "diagnostic_units": 62,
+    "levels": {
+      "1": 5032,
+      "2": 991,
+      "3": 1082
+    },
+    "sites": 7105,
+    "dispatch": 0,
+    "cross_partition": 0,
+    "events": 0,
+    "topology_edges": 2073,
+    "xml_errors": 0,
+    "checks": [
+      true,
+      true,
+      false,
+      false,
+      true,
+      true
+    ],
+    "score": 4,
+    "found": [
+      "App_Runnable_TorqueCalc_1ms"
+    ],
+    "requests": 18,
+    "failed": 0
+  },
+  "arm": {
+    "mode": "database",
+    "policy": "0c23369da1ea",
+    "layers": {
+      "未知": 11,
+      "服务": 19,
+      "应用": 3,
+      "平台": 26,
+      "RTE": 2,
+      "MCAL": 1
+    },
+    "syntax_errors": 33,
+    "diagnostic_units": 0,
+    "levels": {
+      "1": 5039,
+      "2": 283,
+      "4": 1751
+    },
+    "sites": 7073,
+    "dispatch": 0,
+    "cross_partition": 0,
+    "events": 0,
+    "topology_edges": 2034,
+    "xml_errors": 0,
+    "checks": [
+      true,
+      true,
+      false,
+      true,
+      true,
+      true
+    ],
+    "score": 5,
+    "found": [
+      "App_Runnable_TorqueCalc_1ms"
+    ],
+    "requests": 11,
+    "failed": 0
+  }
+}

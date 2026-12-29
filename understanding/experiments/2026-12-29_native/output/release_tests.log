@@ -1,0 +1,95 @@
+test_alias_redefined (test_binding.Logic.test_alias_redefined) ... ok
+test_conflict (test_binding.Logic.test_conflict) ... ok
+test_cpu_isolation (test_binding.Logic.test_cpu_isolation) ... ok
+test_duplicate (test_binding.Logic.test_duplicate) ... ok
+test_explicit_trust (test_binding.Logic.test_explicit_trust) ... ok
+test_external (test_binding.Logic.test_external) ... ok
+test_implicit (test_binding.Logic.test_implicit) ... ok
+test_inline (test_binding.Logic.test_inline) ... ok
+test_ir (test_binding.Logic.test_ir) ... ok
+test_library (test_binding.Logic.test_library) ... ok
+test_link_probe (test_binding.Logic.test_link_probe) ... ok
+test_local_symbol (test_binding.Logic.test_local_symbol) ... ok
+test_macro (test_binding.Logic.test_macro) ... ok
+test_options (test_binding.Logic.test_options) ... ok
+test_repeated_codegen (test_binding.Logic.test_repeated_codegen) ... ok
+test_symbol (test_binding.Logic.test_symbol) ... ok
+test_two_owners (test_binding.Logic.test_two_owners) ... ok
+test_unit_conflict (test_binding.Logic.test_unit_conflict) ... ok
+test_unknown_log (test_binding.Logic.test_unknown_log) ... ok
+test_weak (test_binding.Logic.test_weak) ... ok
+test_wrong_caller (test_binding.Logic.test_wrong_caller) ... ok
+test_agent (test_live.Live.test_agent) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 19.373s
+
+OK
+test_address_must_match (test_build.Test.test_address_must_match) ... ok
+test_compiler_change (test_build.Test.test_compiler_change) ... ok
+test_conflict (test_build.Test.test_conflict) ... ok
+test_conflicting_cpu (test_build.Test.test_conflicting_cpu) ... ok
+test_multiplicity (test_build.Test.test_multiplicity) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.008s
+
+OK
+test_adapters (test_agent.AgentTest.test_adapters) ... Artifacts: /workspace/CodeUnderstanding/evolution/adapters/runs/test_tmp9fjo258e
+{'U': 585, 'T': 119, 'O': 282, 'C': 282}
+ok
+test_build_database (test_agent.AgentTest.test_build_database) ... Artifacts: /workspace/CodeUnderstanding/understanding/runs/test_tmp3ey2ksnj
+database 1 0
+clang 0 1
+1 Counter({'未知': 1}) 0 2 1 0 [(1, 'task')]
+Counter({'平台': 1}) 0 0 0
+{'mode': 'database', 'policy': '0c23369da1ea', 'layers': {'平台': 1}, 'syntax_errors': 0, 'diagnostic_units': 0, 'levels': {4: 1}, 'sites': 1, 'dispatch': 0, 'cross_partition': 0, 'events': 0, 'topology_edges': 1, 'xml_errors': 0}
+ok
+test_contracts (test_agent.AgentTest.test_contracts) ... ok
+test_duplicate (test_agent.AgentTest.test_duplicate) ... Artifacts: /workspace/CodeUnderstanding/understanding/runs/test_tmpr1jw7tp4
+all 3 0
+clang 0 0
+3 Counter({'未知': 3}) 0 2 0 0 []
+Counter({'未知': 2, '平台': 1}) 0 0 0
+{'mode': 'all', 'policy': '0c23369da1ea', 'layers': {'未知': 2, '平台': 1}, 'syntax_errors': 0, 'diagnostic_units': 0, 'levels': {1: 1}, 'sites': 1, 'dispatch': 0, 'cross_partition': 0, 'events': 0, 'topology_edges': 0, 'xml_errors': 0}
+ok
+test_grades (test_agent.AgentTest.test_grades) ... Artifacts: /workspace/CodeUnderstanding/understanding/evidence/runs/test_tmpzvsrhe9_
+matched sites 0
+ok
+test_overlay (test_agent.AgentTest.test_overlay) ... Artifacts: /workspace/CodeUnderstanding/understanding/runs/test_tmpigbimn1z
+all 1 0
+clang 1 1
+1 Counter({'未知': 1}) 0 2 1 0 [(1, 'task')]
+Counter({'平台': 1}) 0 0 0
+all 1 0
+clang 0 1
+{'mode': 'all', 'policy': '0c23369da1ea', 'layers': {'平台': 1}, 'syntax_errors': 0, 'diagnostic_units': 1, 'levels': {3: 1}, 'sites': 1, 'dispatch': 0, 'cross_partition': 0, 'events': 0, 'topology_edges': 1, 'xml_errors': 0}
+{'candidate_headers': {'io.h': 'IO.h'}, 'status': 'review', 'lost': 0, 'gain': 1, 'extra_errors': 0}
+ok
+test_no_implicit_chaining (test_decisions.Session.test_no_implicit_chaining) ... ok
+test_source_and_close (test_decisions.Session.test_source_and_close) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 25.764s
+
+OK
+test_ambiguous_prefix (test_tools.Case.test_ambiguous_prefix) ... ok
+test_ambiguous_task (test_tools.Case.test_ambiguous_task) ... ok
+test_build (test_tools.Case.test_build) ... ok
+test_cmsis_v1 (test_tools.Case.test_cmsis_v1) ... ok
+test_missing_evidence (test_tools.Case.test_missing_evidence) ... ok
+test_native_and_cmsis (test_tools.Case.test_native_and_cmsis) ... ok
+test_no_false_edges (test_tools.Case.test_no_false_edges) ... ok
+test_prefix (test_tools.Case.test_prefix) ... ok
+test_registry_shape (test_tools.Case.test_registry_shape) ... ok
+test_resume_and_soft_timeout (test_tools.Case.test_resume_and_soft_timeout) ... ok
+test_stale_source (test_tools.Case.test_stale_source) ... ok
+test_reject_bad_attempt (test_tools.Gate.test_reject_bad_attempt) ... ok
+test_conflicting_definitions (test_tools.MacroCases.test_conflicting_definitions) ... ok
+test_guard_unknown_not_filtered (test_tools.MacroCases.test_guard_unknown_not_filtered) ... ok
+test_two_targets_disagree (test_tools.MacroCases.test_two_targets_disagree) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 8.881s
+
+OK

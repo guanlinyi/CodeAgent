@@ -1,0 +1,17 @@
+{
+ "rc": 0,
+ "targets": {
+  "-mcpu=cortex-m4": {
+   "commands": 108,
+   "objects": 108
+  }
+ },
+ "elf": {
+  "/workspace/CodeUnderstanding/understanding/experiments/2026-12-29_build/input/dual/_bin/Debug/SPI_FullDuplex_ComDMA_CM4_app.elf": {
+   "machine": "EM_ARM",
+   "entry": "0x8104f51",
+   "sha256": "f3e76df5f811abc8681666f2725e22abee4da1ca36606d8be3f35c4a88cfeb22"
+  }
+ },
+ "linked": true
+}

@@ -1,0 +1,17 @@
+{
+ "rc": 0,
+ "targets": {
+  "-mcpu=cortex-m7": {
+   "commands": 5,
+   "objects": 5
+  }
+ },
+ "elf": {
+  "/workspace/CodeUnderstanding/understanding/experiments/2026-12-29_build/output/blind/build/bin/blinky.elf": {
+   "machine": "EM_ARM",
+   "entry": "0x8000731",
+   "sha256": "3758ce76e815e006516d6bddb8356225eed548630b566df595a7a2d3f61edc4e"
+  }
+ },
+ "linked": true
+}

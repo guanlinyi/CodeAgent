@@ -1,0 +1,6 @@
+after 8 0 {}
+{'ethernetif.c': [345, 'ethernetif_input', 529], 'lwip.c': [223, 'ethernet_link_thread', 893], 'CanBridgeTask.c': [22, 'CanBridgeTask', 31], 'CanSendTask.c': [16, 'CanSendTask', 33], 'Core0Task0.c': [707, 'Core0Task0Main', 479], 'Core0Task1.c': [33, 'Core0Task1Main', 12], 'SdBridgeTask.c': [15, 'SdBridgeTask', 24], 'SpiTask.c': [14, 'SpiTask', 41]}
+Traceback (most recent call last):
+  File "/workspace/CodeUnderstanding/evolution/experiments/2026-12-29_adapters/../2026-12-29_task_macros/code/recheck.py", line 32, in <module>
+    hits == expected
+AssertionError

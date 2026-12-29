@@ -1,0 +1,50 @@
+{
+ "rb": {
+  "path": "/workspace/CodeUnderstanding/understanding/experiments/2026-12-29_build/output/rb/typed",
+  "sha256": "362c8fa515149fd9fcef0eead9e3e3f1c6226010db9f03d0e5fbf45a8f26c1fb",
+  "sites": 21461
+ },
+ "arc": {
+  "path": "/workspace/CodeUnderstanding/understanding/experiments/2026-12-29_build/output/arc/typed",
+  "sha256": "84a9e2c466036102221c5b384a2a0444f1e9fca070eb8052078cd05dba9f5e2c",
+  "sites": 60
+ },
+ "t3": {
+  "path": "/workspace/CodeUnderstanding/understanding/experiments/2026-12-29_build/output/t3/typed",
+  "sha256": "c4cbe788f2dee6299c87e6f344b011ed907ed5937671c8889bd16c08658145c9",
+  "sites": 565
+ },
+ "t4": {
+  "path": "/workspace/CodeUnderstanding/understanding/experiments/2026-12-29_build/output/t4/typed",
+  "sha256": "a09e54112acd79f3a9e06653ec068ef40f3d88996083ebc20dba4a5180212a91",
+  "sites": 16001
+ },
+ "A": {
+  "path": "/workspace/CodeUnderstanding/understanding/experiments/2026-12-29_build/output/A/cached",
+  "sha256": "d4b2b35fcaf5b36ea3df05034634d8355d9a066ae1ec975e24585586bebdfe3a",
+  "sites": 98638
+ },
+ "B": {
+  "path": "/workspace/CodeUnderstanding/understanding/experiments/2026-12-29_build/output/B/typed",
+  "sha256": "5831310fc68781ce30c15143b4199e793407a94c0b50f8423640608cf94f0af9",
+  "sites": 8505
+ },
+ "stm": {
+  "path": "/workspace/CodeUnderstanding/understanding/experiments/2026-12-29_build/output/stm/strict",
+  "sha256": "08a428e260df99f57dcd331045cf3dca355857ce16ed2ce63b9198c5ecc8bf42",
+  "sites": 7073
+ },
+ "H": {
+  "path": "/workspace/CodeUnderstanding/evolution/experiments/2026-12-29_adapters/output/before/output_json",
+  "sha256": "d476b280fd3bb9d5cf16603257535998f5e0d6dc16f90aad114c2a89a43f4949",
+  "sites": 17639,
+  "Debug_CM4": "da1b27bfb421daccdf7f6146a152d120b97ed2206c587d345f8fea716d34305b",
+  "Debug_CM7": "c76b699e8afb390dc9daa640037841bae1fbbe8b3d52f24d3cc34239192f8b39",
+  "Debug_CM7_Boot": "42f8877f3f86494f2e2b3352b00d03ce86f9b16d172f2ec92100a90429e247f6"
+ },
+ "blind": {
+  "path": "/workspace/CodeUnderstanding/understanding/experiments/2026-12-29_build/output/blind/after",
+  "sha256": "10f849e01632da4d6e030966afdaa57fea2fb4bfd662e98046c214c0928e73b3",
+  "sites": 10061
+ }
+}

@@ -7,3 +7,7 @@
 可用 --gitnexus 指向 functions.json、calls.json 所在目录。已有 GitNexus 1.6.12 索引时，使用 Node 24 与 @ladybugdb/core 0.18.3 执行 `node understanding/code/export_gitnexus.cjs 工程目录 导出目录`。--archify 接收 cpp-source-direct-v1 的 raw-facts.json。只比较同范围、同路径的直接调用，外部索引不提升等级。
 
 实验记录见 [arccore](experiments/2026-12-28_arccore/)、[S32K144](experiments/2026-12-28_s32/) 和 [TC387](experiments/2026-12-28_tc/)。进一步核对[二进制与运行证据](evidence/)。
+
+[按目标恢复编译环境与核验 ELF](build/README.md) · [八工程回归与第九工程盲测](experiments/2026-12-29_build/output/report.md)
+
+[原生 GCC 语义与多证据函数绑定](binding/README.md) · [九工程固定集评测](experiments/2026-12-29_native/README.md)

@@ -1,0 +1,20 @@
+{
+  "version": "bb648f028bec131fb0b1b8d6a542d51799f1e90f803a860a706d617eae2ee1b0",
+  "tools": {
+    "rtos": "051c1aa51b5787cda9db870a8b060390d7f31f1cebbdb47f95a8a9fa11f398e6",
+    "rtos-expand": "2331ed487baf31c7032476e22be68ffa8de1b6b329b6c6f4e94de0a45232198e",
+    "align-index": "4ba27965add6edc0a104232d869b2916c9b8a8f4f46d2ef9a4b203799c050939",
+    "build-db": "d98e358e548018964646ff00dcbdbb235fe8f94ba075fe72d0fccb818561b749",
+    "resume": "8ce07a291d997916b6a93704776bbc4669e7f11875d5cf072e66f64450017192"
+  },
+  "cases": [
+    "rb",
+    "arc",
+    "t3",
+    "t4",
+    "A",
+    "B",
+    "stm",
+    "after"
+  ]
+}

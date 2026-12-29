@@ -4,6 +4,9 @@ from collections import Counter, defaultdict
 from elftools.elf.elffile import ELFFile
 from elftools.elf.relocation import RelocationSection
 
+resume = sys.argv[1] == "--from-scan"
+if resume:
+    del sys.argv[1]
 B = Path(sys.argv[1]).resolve()
 
 
@@ -17,11 +20,12 @@ def invoke(k):
     )
 
 
-subprocess.run(
-    [sys.executable, str(Path(__file__).with_name("bind.py")), *sys.argv[1:]],
-    check=True,
-)
-invoke("scan")
+if not resume:
+    subprocess.run(
+        [sys.executable, str(Path(__file__).with_name("bind.py")), *sys.argv[1:]],
+        check=True,
+    )
+    invoke("scan")
 d = json.load(open("tool.json"))
 fs = list(d["files"])
 scope = list(range(len(fs)))

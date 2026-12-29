@@ -1,0 +1,5 @@
+ 800051c:	f001 f964 	bl	80017e8 <xTaskGenericCreate>
+ 8000520:	f001 fa96 	bl	8001a50 <vTaskStartScheduler>
+ 8000596:	f001 fa05 	bl	80019a4 <vTaskDelay>
+ 80005a6:	f001 f9fd 	bl	80019a4 <vTaskDelay>
+ 8001a6c:	f7ff febc 	bl	80017e8 <xTaskGenericCreate>

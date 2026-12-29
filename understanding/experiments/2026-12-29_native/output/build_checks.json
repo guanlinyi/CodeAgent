@@ -1,0 +1,12 @@
+{
+ "original": "e562a6eade619806fd9c5033e937b3d656d801037f4dfd56f66830cc73437bce",
+ "recovered": "e562a6eade619806fd9c5033e937b3d656d801037f4dfd56f66830cc73437bce",
+ "git": "45a602d0732c7467707277a20acba5a256d3e6f8",
+ "source_clean": true,
+ "tools": {
+  "arm-none-eabi-gcc": "arm-none-eabi-gcc (15:14.2.rel1-1) 14.2.1 20241119",
+  "tricore-elf-gcc": "tricore-elf-gcc (tricore-gcc-toolchain) 13.4.1 20260422",
+  "cmake": "cmake version 4.5.2",
+  "ninja": "1.13.2.git.kitware.jobserver-pipe-1"
+ }
+}

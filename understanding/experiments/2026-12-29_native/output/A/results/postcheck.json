@@ -1,0 +1,9 @@
+[
+ {
+  "symbol": "RE_MPM_AftsNvm",
+  "definition": "01_Get_Src/ASW/CODE_RTE/PSA_MM/sources/src/mpm/MPM_Aftrs.c",
+  "at": 113,
+  "object": 108,
+  "method": "post-score GCC body + ELF global + source definition on same line"
+ }
+]

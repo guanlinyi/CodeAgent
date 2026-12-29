@@ -1,0 +1,212 @@
+{
+ "direct": {
+  "before": {
+   "tested": 2427,
+   "raw": 2389,
+   "correct": 2427
+  },
+  "after": {
+   "tested": 3129,
+   "raw": 3091,
+   "correct": 3129
+  }
+ },
+ "targets": {
+  "B": {
+   "before": {
+    "tested": 0,
+    "raw": 0,
+    "correct": 0,
+    "reviewed": [],
+    "unresolved": []
+   },
+   "after": {
+    "tested": 613,
+    "raw": 613,
+    "correct": 613,
+    "reviewed": [],
+    "unresolved": []
+   }
+  },
+  "blind": {
+   "before": {
+    "tested": 42,
+    "raw": 42,
+    "correct": 42,
+    "reviewed": [],
+    "unresolved": []
+   },
+   "after": {
+    "tested": 116,
+    "raw": 116,
+    "correct": 116,
+    "reviewed": [],
+    "unresolved": []
+   }
+  },
+  "stm": {
+   "before": {
+    "tested": 907,
+    "raw": 907,
+    "correct": 907,
+    "reviewed": [],
+    "unresolved": []
+   },
+   "after": {
+    "tested": 908,
+    "raw": 908,
+    "correct": 908,
+    "reviewed": [],
+    "unresolved": []
+   }
+  },
+  "Debug_CM4": {
+   "before": {
+    "tested": 6,
+    "raw": 6,
+    "correct": 6,
+    "reviewed": [],
+    "unresolved": []
+   },
+   "after": {
+    "tested": 6,
+    "raw": 6,
+    "correct": 6,
+    "reviewed": [],
+    "unresolved": []
+   }
+  },
+  "Debug_CM7": {
+   "before": {
+    "tested": 1284,
+    "raw": 1249,
+    "correct": 1284,
+    "reviewed": [
+     [
+      "libs/ff15a/source/diskio.h",
+      "libs/ff15a/source/diskio.c",
+      "disk_initialize",
+      3
+     ],
+     [
+      "libs/ff15a/source/diskio.h",
+      "libs/ff15a/source/diskio.c",
+      "disk_ioctl",
+      5
+     ],
+     [
+      "libs/ff15a/source/diskio.h",
+      "libs/ff15a/source/diskio.c",
+      "disk_read",
+      7
+     ],
+     [
+      "libs/ff15a/source/diskio.h",
+      "libs/ff15a/source/diskio.c",
+      "disk_status",
+      2
+     ],
+     [
+      "libs/ff15a/source/diskio.h",
+      "libs/ff15a/source/diskio.c",
+      "disk_write",
+      18
+     ]
+    ],
+    "unresolved": []
+   },
+   "after": {
+    "tested": 1298,
+    "raw": 1263,
+    "correct": 1298,
+    "reviewed": [
+     [
+      "libs/ff15a/source/diskio.h",
+      "libs/ff15a/source/diskio.c",
+      "disk_initialize",
+      3
+     ],
+     [
+      "libs/ff15a/source/diskio.h",
+      "libs/ff15a/source/diskio.c",
+      "disk_ioctl",
+      5
+     ],
+     [
+      "libs/ff15a/source/diskio.h",
+      "libs/ff15a/source/diskio.c",
+      "disk_read",
+      7
+     ],
+     [
+      "libs/ff15a/source/diskio.h",
+      "libs/ff15a/source/diskio.c",
+      "disk_status",
+      2
+     ],
+     [
+      "libs/ff15a/source/diskio.h",
+      "libs/ff15a/source/diskio.c",
+      "disk_write",
+      18
+     ]
+    ],
+    "unresolved": []
+   }
+  },
+  "Debug_CM7_Boot": {
+   "before": {
+    "tested": 188,
+    "raw": 185,
+    "correct": 188,
+    "reviewed": [
+     [
+      "bootloader/flash_map_backend/flash_map_backend.h",
+      "bootloader/mcuboot_port.c",
+      "flash_area_close",
+      1
+     ],
+     [
+      "bootloader/flash_map_backend/flash_map_backend.h",
+      "bootloader/mcuboot_port.c",
+      "flash_area_open",
+      1
+     ],
+     [
+      "bootloader/flash_map_backend/flash_map_backend.h",
+      "bootloader/mcuboot_port.c",
+      "flash_area_read",
+      1
+     ]
+    ],
+    "unresolved": []
+   },
+   "after": {
+    "tested": 188,
+    "raw": 185,
+    "correct": 188,
+    "reviewed": [
+     [
+      "bootloader/flash_map_backend/flash_map_backend.h",
+      "bootloader/mcuboot_port.c",
+      "flash_area_close",
+      1
+     ],
+     [
+      "bootloader/flash_map_backend/flash_map_backend.h",
+      "bootloader/mcuboot_port.c",
+      "flash_area_open",
+      1
+     ],
+     [
+      "bootloader/flash_map_backend/flash_map_backend.h",
+      "bootloader/mcuboot_port.c",
+      "flash_area_read",
+      1
+     ]
+    ],
+    "unresolved": []
+   }
+  }
+ }
+}

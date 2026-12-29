@@ -1,0 +1,9 @@
+{
+"rb":["historical","complete","graph_preserved","paths"],
+"arc":["historical","complete","graph_preserved","paths","restart"],
+"t3":["historical","complete","graph_preserved"],
+"t4":["historical","complete","graph_preserved"],
+"A":["historical","complete","graph_preserved","restart"],
+"B":["historical","complete","graph_preserved"],
+"stm":["historical","complete","graph_preserved","threads","build","strict","slow"]
+}

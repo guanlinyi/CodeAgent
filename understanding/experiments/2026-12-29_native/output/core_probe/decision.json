@@ -1,0 +1,14 @@
+{
+ "cpu": "tc27xx",
+ "inline": [
+  [
+   "/workspace/CodeUnderstanding/understanding/experiments/2026-12-29_build/output/A/compat/Mcal_Compiler.h",
+   185
+  ],
+  [
+   "/workspace/CodeUnderstanding/understanding/experiments/2026-12-29_build/output/A/compat/Mcal_Compiler.h",
+   413
+  ]
+ ],
+ "trial": "-fgnu89-inline"
+}

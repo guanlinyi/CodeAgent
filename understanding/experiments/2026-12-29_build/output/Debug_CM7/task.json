@@ -1,0 +1,14 @@
+{
+ "file": "/workspace/CodeUnderstanding/understanding/experiments/2026-12-29_build/input/dual/app/cores/cm7/Src/CanBridgeTask.c",
+ "bytes": 2724467,
+ "sha256": "8df92520b4f62b6c8f16e295669b70b19cd9c523b9e286403148beceff9d74d9",
+ "defines": 34287,
+ "original": [
+  "ulTaskNotifyTake(pdTRUE, 0);",
+  "ulTaskNotifyTake(pdTRUE, portMAX_DELAY);"
+ ],
+ "expanded": [
+  "ulTaskGenericNotifyTake( ( ( 0 ) ), ( ( ( BaseType_t ) 1 ) ), ( 0 ) );",
+  "ulTaskGenericNotifyTake( ( ( 0 ) ), ( ( ( BaseType_t ) 1 ) ), ( ( TickType_t ) 0xffffffffUL ) );"
+ ]
+}

@@ -1,0 +1,36 @@
+{
+  "registrations": {
+    "272": "StartDefaultTask",
+    "275": "task1msHandleFunction",
+    "278": "task10msHandleFunction",
+    "281": "task100msHandleFunction",
+    "284": "DiagnosticTask_Function"
+  },
+  "verified": {
+    "926": [
+      "App_Runnable_TorqueCalc_1ms",
+      119
+    ],
+    "949": [
+      "App_Runnable_SensorUpdate_10ms",
+      56
+    ],
+    "972": [
+      "App_Runnable_DiagMonitor_100ms",
+      153
+    ],
+    "998": [
+      "Dcm_FeedRxByte",
+      432
+    ]
+  },
+  "before": {
+    "3": 176,
+    "1": 21,
+    "2": 2
+  },
+  "after": {
+    "4": 178,
+    "1": 21
+  }
+}

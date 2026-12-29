@@ -1,0 +1,40 @@
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.024s
+
+OK
+Artifacts: /workspace/CodeUnderstanding/evolution/adapters/runs/test_tmp7oeqbd8w
+{'U': 585, 'T': 119, 'O': 282, 'C': 282}
+.Artifacts: /workspace/CodeUnderstanding/understanding/runs/test_tmpsqrbjod4
+database 1 0
+clang 0 1
+1 Counter({'未知': 1}) 0 2 1 0 [(1, 'task')]
+Counter({'平台': 1}) 0 0 0
+{'mode': 'database', 'policy': '0c23369da1ea', 'layers': {'平台': 1}, 'syntax_errors': 0, 'diagnostic_units': 0, 'levels': {4: 1}, 'sites': 1, 'dispatch': 0, 'cross_partition': 0, 'events': 0, 'topology_edges': 1, 'xml_errors': 0}
+..Artifacts: /workspace/CodeUnderstanding/understanding/runs/test_tmp5zupu6uz
+all 3 0
+clang 0 0
+3 Counter({'未知': 3}) 0 2 0 0 []
+Counter({'未知': 2, '平台': 1}) 0 0 0
+{'mode': 'all', 'policy': '0c23369da1ea', 'layers': {'未知': 2, '平台': 1}, 'syntax_errors': 0, 'diagnostic_units': 0, 'levels': {1: 1}, 'sites': 1, 'dispatch': 0, 'cross_partition': 0, 'events': 0, 'topology_edges': 0, 'xml_errors': 0}
+.Artifacts: /workspace/CodeUnderstanding/understanding/evidence/runs/test_tmp32oexr87
+matched sites 0
+.Artifacts: /workspace/CodeUnderstanding/understanding/runs/test_tmps9_zjg5h
+all 1 0
+clang 1 1
+1 Counter({'未知': 1}) 0 2 1 0 [(1, 'task')]
+Counter({'平台': 1}) 0 0 0
+all 1 0
+clang 0 1
+{'mode': 'all', 'policy': '0c23369da1ea', 'layers': {'平台': 1}, 'syntax_errors': 0, 'diagnostic_units': 1, 'levels': {3: 1}, 'sites': 1, 'dispatch': 0, 'cross_partition': 0, 'events': 0, 'topology_edges': 1, 'xml_errors': 0}
+{'candidate_headers': {'io.h': 'IO.h'}, 'status': 'review', 'lost': 0, 'gain': 1, 'extra_errors': 0}
+...
+----------------------------------------------------------------------
+Ran 8 tests in 38.874s
+
+OK
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 8.236s
+
+OK

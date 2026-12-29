@@ -1,0 +1,15 @@
+Tue Dec 29 03:35:38 UTC 2026
+STM32 FreeRTOS CMake language:C size:1000..10000
+larriti/STM32F7-FreeRTOS-Blinky
+0x7a657573/STM32_Cmake_Template
+larriti/STM32F7-CMake-FreeRTOS-Template
+OmurCeran/Autosar_Bsw_Mini
+Nanachilil/STM32-Lua-
+Yuanzjls/Audio_Player_stm32f769disco
+hugo-juarez/FreeRTOS-Projects
+xiangfuli/STM32_freeRTOS_CMake_template
+KetenBieber/gdut_rc_embedded_fw
+MiloszKow/stm32f746-disco-lab
+kaiwang4096/stm32f429igt6_lwip_freertos_cmake
+bandy6/stm32_cmake_freertos_mqtt
+45a602d0732c7467707277a20acba5a256d3e6f8

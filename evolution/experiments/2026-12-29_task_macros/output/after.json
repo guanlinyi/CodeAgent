@@ -1,0 +1,225 @@
+{
+  "constants": {
+    "NO_SYS": "1"
+  },
+  "registrations": [
+    {
+      "file": "app/cores/cm7/Src/CanBridgeTask.c",
+      "line": 22,
+      "api": "xTaskCreateStatic",
+      "wrapper": "TASK_CREATE_STATIC",
+      "header": "app/cores/cm7/Inc/Core0TasksCfg.h",
+      "argument": "CORE0_TASK0_FUNCTION",
+      "target": "CanBridgeTask",
+      "definition": [
+        "app/cores/cm7/Src/CanBridgeTask.c",
+        31
+      ],
+      "conditional": false,
+      "waits": [
+        {
+          "api": "ulTaskNotifyTake",
+          "line": 39,
+          "args": [
+            "pdTRUE",
+            "0"
+          ]
+        },
+        {
+          "api": "ulTaskNotifyTake",
+          "line": 43,
+          "args": [
+            "pdTRUE",
+            "portMAX_DELAY"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "app/cores/cm7/Src/CanSendTask.c",
+      "line": 16,
+      "api": "xTaskCreateStatic",
+      "wrapper": "TASK_CREATE_STATIC",
+      "header": "app/cores/cm7/Inc/Core0TasksCfg.h",
+      "argument": "CORE0_TASK1_FUNCTION",
+      "target": "CanSendTask",
+      "definition": [
+        "app/cores/cm7/Src/CanSendTask.c",
+        33
+      ],
+      "conditional": false,
+      "waits": [
+        {
+          "api": "ulTaskNotifyTake",
+          "line": 40,
+          "args": [
+            "pdTRUE",
+            "portMAX_DELAY"
+          ]
+        },
+        {
+          "api": "vTaskDelayUntil",
+          "line": 46,
+          "args": [
+            "&xPreviousWakeTime",
+            "xFrequency"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "app/cores/cm7/Src/Core0Task0.c",
+      "line": 707,
+      "api": "xTaskCreateStatic",
+      "wrapper": "TASK_CREATE_STATIC",
+      "header": "app/cores/cm7/Inc/Core0TasksCfg.h",
+      "argument": "CORE0_TASK2_FUNCTION",
+      "target": "Core0Task0Main",
+      "definition": [
+        "app/cores/cm7/Src/Core0Task0.c",
+        479
+      ],
+      "conditional": false,
+      "waits": [
+        {
+          "api": "vTaskDelay",
+          "line": 664,
+          "args": [
+            "pdMS_TO_TICKS(50)"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "app/cores/cm7/Src/Core0Task1.c",
+      "line": 33,
+      "api": "xTaskCreateStatic",
+      "wrapper": "TASK_CREATE_STATIC",
+      "header": "app/cores/cm7/Inc/Core0TasksCfg.h",
+      "argument": "CORE0_TASK3_FUNCTION",
+      "target": "Core0Task1Main",
+      "definition": [
+        "app/cores/cm7/Src/Core0Task1.c",
+        12
+      ],
+      "conditional": false,
+      "waits": [
+        {
+          "api": "ulTaskNotifyTake",
+          "line": 16,
+          "args": [
+            "pdTRUE",
+            "portMAX_DELAY"
+          ]
+        },
+        {
+          "api": "vTaskDelay",
+          "line": 26,
+          "args": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "app/cores/cm7/Src/SdBridgeTask.c",
+      "line": 15,
+      "api": "xTaskCreateStatic",
+      "wrapper": "TASK_CREATE_STATIC",
+      "header": "app/cores/cm7/Inc/Core0TasksCfg.h",
+      "argument": "CORE0_TASK5_FUNCTION",
+      "target": "SdBridgeTask",
+      "definition": [
+        "app/cores/cm7/Src/SdBridgeTask.c",
+        24
+      ],
+      "conditional": false,
+      "waits": [
+        {
+          "api": "ulTaskNotifyTake",
+          "line": 31,
+          "args": [
+            "pdTRUE",
+            "0"
+          ]
+        },
+        {
+          "api": "ulTaskNotifyTake",
+          "line": 35,
+          "args": [
+            "pdTRUE",
+            "portMAX_DELAY"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "app/cores/cm7/Src/SpiTask.c",
+      "line": 14,
+      "api": "xTaskCreateStatic",
+      "wrapper": "TASK_CREATE_STATIC",
+      "header": "app/cores/cm7/Inc/Core0TasksCfg.h",
+      "argument": "CORE0_TASK4_FUNCTION",
+      "target": "SpiTask",
+      "definition": [
+        "app/cores/cm7/Src/SpiTask.c",
+        41
+      ],
+      "conditional": false,
+      "waits": []
+    }
+  ],
+  "blocked": [
+    {
+      "file": "app/services/http/src/ethernetif.c",
+      "line": 345,
+      "api": "osThreadNew",
+      "target": "ethernetif_input",
+      "conditional": true,
+      "definition": [
+        "app/services/http/src/ethernetif.c",
+        529
+      ],
+      "waits": [],
+      "guard": "NO_SYS == 0 || !defined(NO_SYS)"
+    },
+    {
+      "file": "app/services/http/src/lwip.c",
+      "line": 223,
+      "api": "osThreadNew",
+      "target": "ethernet_link_thread",
+      "conditional": true,
+      "definition": [
+        "app/services/http/src/ethernetif.c",
+        893
+      ],
+      "waits": [
+        {
+          "api": "osDelay",
+          "line": 968,
+          "args": [
+            "100"
+          ],
+          "conditional": false
+        },
+        {
+          "api": "osDelay",
+          "line": 970,
+          "args": [
+            "100"
+          ],
+          "conditional": false
+        },
+        {
+          "api": "osDelay",
+          "line": 976,
+          "args": [
+            "100"
+          ],
+          "conditional": false
+        }
+      ],
+      "guard": "NO_SYS == 0"
+    }
+  ]
+}

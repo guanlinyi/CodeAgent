@@ -1,0 +1,4 @@
+080019a4 T vTaskDelay	/workspace/CodeUnderstanding/understanding/experiments/2026-12-29_build/input/ninth/FreeRTOS/Source/tasks.c:922
+08000584 t vTaskLED	/workspace/CodeUnderstanding/understanding/experiments/2026-12-29_build/input/ninth/User/Source/main.c:126
+08001a50 T vTaskStartScheduler	/workspace/CodeUnderstanding/understanding/experiments/2026-12-29_build/input/ninth/FreeRTOS/Source/tasks.c:1543
+080017e8 T xTaskGenericCreate	/workspace/CodeUnderstanding/understanding/experiments/2026-12-29_build/input/ninth/FreeRTOS/Source/tasks.c:551
