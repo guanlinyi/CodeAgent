@@ -1,0 +1,8 @@
+Frozen findings (all treated as positive, only the first three explained public failures):
+1. e2e_check takes a sequence modulo mask instead of mask+1 at 14/15.
+2. sensors_filter_push evicts the wrong sample after ring fills.
+3. fault_report discards the first recovery sample after failed reports.
+4. mode_step leaves SAFE early around uint32 tick wrap.
+5. health_monitor_window retains a stale consecutive-miss count after a healthy check-in following a latched trip. Diagnostic state only.
+6. st_min_to_ms misses 0xF9, delays consecutive frame by 127 rather than 1 ms.
+7. pi_step handles upper and lower exact hits asymmetrically. Retain integral at equality as at lower limit. Exact equality policy inferred, lower confidence.

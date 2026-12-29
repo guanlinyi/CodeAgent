@@ -1,0 +1,14 @@
+test_bootctl.cpp
+test_canif.cpp
+test_control.cpp
+test_crc32.cpp
+test_dids_vs_canforge.cpp
+test_e2e.cpp
+test_image.cpp
+test_image_sig.cpp
+test_noinit.cpp
+test_nvm.cpp
+test_sensors.cpp
+test_time.cpp
+test_uds.cpp
+test_uds_boot.cpp

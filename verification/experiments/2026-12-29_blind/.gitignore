@@ -1,0 +1,14 @@
+/input/*
+!/input/public.txt
+!/input/digests.json
+!/input/sealed/
+/input/sealed/*
+!/input/sealed/truth.json
+!/input/sealed/oracle.cpp
+!/input/sealed/held.txt
+/output/*
+!/output/frozen.sha256
+!/output/seals.sha256
+!/output/findings.txt
+!/output/score.json
+!/output/ci.json

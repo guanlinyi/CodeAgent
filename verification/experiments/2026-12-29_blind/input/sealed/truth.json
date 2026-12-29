@@ -1,0 +1,58 @@
+[
+  {
+    "id": "Blind01",
+    "file": "app/thermal.c",
+    "line": 49,
+    "before": "if (u > c->out_max)",
+    "after": "if (u >= c->out_max)",
+    "note": "PI 积分恰好达到上限时应保留"
+  },
+  {
+    "id": "Blind02",
+    "file": "services/isotp.c",
+    "line": 146,
+    "before": "raw <= ST_MIN_US_LAST",
+    "after": "raw < ST_MIN_US_LAST",
+    "note": "0xF9 仍是 900 微秒，向上取整为 1 ms"
+  },
+  {
+    "id": "Blind03",
+    "file": "app/mode.c",
+    "line": 42,
+    "before": "time_elapsed(in->now, ctx->fault_free_since, MODE_SAFE_RECOVERY_MS)",
+    "after": "in->now >= (ctx->fault_free_since + MODE_SAFE_RECOVERY_MS)",
+    "note": "SAFE 恢复时钟回绕前不能提早退出"
+  },
+  {
+    "id": "Blind04",
+    "file": "services/faultmgr.c",
+    "line": 120,
+    "before": "(count > 0) ? -1",
+    "after": "(count > 0) ? 0",
+    "note": "故障后首次通过应计入连续通过次数"
+  },
+  {
+    "id": "Blind05",
+    "file": "app/sensors.c",
+    "line": 48,
+    "before": "f->sum -= f->samples[f->next]",
+    "after": "f->sum -= f->samples[(f->next + 1u) % SENS_FILTER_LEN]",
+    "note": "滑动平均必须淘汰最旧采样"
+  },
+  {
+    "id": "Blind06",
+    "file": "services/e2e.c",
+    "line": 53,
+    "before": "(st->last_counter + 1u) & E2E_COUNTER_MASK",
+    "after": "(st->last_counter + 1u) % E2E_COUNTER_MASK",
+    "note": "接收计数器应以16为模"
+  },
+  {
+    "id": "Blind07",
+    "file": "app/health.c",
+    "line": 26,
+    "before": "m->misses[i] = 0u;",
+    "after": "m->misses[i] /= 2u;",
+    "note": "签到应完全清零连续缺席次数"
+  }
+]

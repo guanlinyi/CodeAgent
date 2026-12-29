@@ -3,6 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 base=$PWD
+# Optional local, trusted source preparation program. It must return a fresh tree.
+prepare=${1:-}
+if [[ -n "$prepare" ]]; then prepare=$(realpath "$prepare"); fi
 work=$base/verification/runs/btms
 mkdir -p "$(dirname "$work")"
 mkdir "$work" # forbid stale reports
@@ -25,6 +28,13 @@ env/bin/pip install -q -r btms/tests/vehicle/requirements.txt -r renode/tests/re
 export BTMS_PYTHON=$PWD/env/bin/python PATH=$PWD/env/bin:$PWD/renode:$PATH
 unset BTMS_CAN
 cd btms
+if [[ -n "$prepare" ]]; then
+  python "$prepare" "$PWD" "$work/input/prepared"
+  for folder in app services board drivers bootloader; do
+    test -d "$work/input/prepared/$folder"
+    cp -R "$work/input/prepared/$folder/." "$folder/"
+  done
+fi
 python -m pip freeze > "$out/python.txt"
 git rev-parse HEAD > "$out/revision.txt"
 arm-none-eabi-gcc --version > "$out/compiler.txt"
