@@ -1,3 +1,32 @@
+# CodeAgent
+
+面向 C 与 AUTOSAR 域控软件的通用开发 Agent 原型。目标是让 Agent 接手一个陌生工程后，能解释代码如何运行，依据业务和硬件约束审核变更，复用已有组件实现新需求，并通过构建、回归和台架测试验证结果。遇到新的分析失败时，Agent 应能提炼规则，验证旧工程没有退化后再发布，必要时回退。
+
+**当前可以从仓库自带的水泵示例开始**，生成分层图和调度图，定位函数定义，再用边界测试检验修改建议。核心分析无需模型。车灯组件编排、自动修复和自主选工具已有实验记录，完整闭环仍需人或外部 AI 会话参与。
+
+[快速验证](#快速验证) · [外部依赖与复现范围](#外部依赖与复现范围) · [复跑车灯实验](#复跑车灯实验) · [代码架构与阅读顺序](#代码架构与阅读顺序)
+
+## 项目目标与进度
+
+以 [0b936b1](https://github.com/guanlinyi/CodeAgent/tree/0b936b1) 为基线，**24 项能力中有 10 项可通用调用，达成 41.7%，还差 58.3%**。剩余 14 项中，8 项已有实验验证，6 项待实现。下一步的重点是让 Agent 根据工具反馈自行重试，并把补丁、构建结果和回归证据关联到同一次任务。
+
+| 子目标 | 已达成 | 还差 | 可通用调用 | 仅实验验证 | 待实现 |
+|---|---:|---:|---|---|---|
+| [自主调度](integration/code/agent.md) | 1/3 · 33.3% | 66.7% | 按命令调用工具 | 单次自然语言开发、[外部 AI 选工具与重试](integration/experiments/2026-12-29_autonomy/output/README.md) | 内置控制器自主规划并判定何时停止 |
+| [代码理解](understanding/) | 2/3 · 66.7% | 33.3% | 索引与函数绑定、分层与静态调度图 | [固件调用核验](understanding/evidence/) | — |
+| [代码审核](review/) | 2/3 · 66.7% | 33.3% | 证据缺口检查、本地模型建议 | 注入缺陷并验证修复 | — |
+| [组件复用与开发](composition/) | 1/3 · 33.3% | 66.7% | 检索函数及依赖 | 车灯组件编排 | 跨工程生成补丁 |
+| [测试与验证](composition/experiments/2026-12-28_lighting/) | 0/3 · 0% | 100% | — | 车灯主机回归 | 跨工程生成测试、自动执行台架测试 |
+| [知识管理](understanding/code/graph.py) | 2/5 · 40% | 60% | 代码关系图谱、[规则版本库](evolution/) | [车灯原子组件库](composition/experiments/2026-12-28_lighting/output/components.md) | 跨工程统一读写与追溯、业务与硬件知识库 |
+| [自我进化](evolution/) | 2/4 · 50% | 50% | 固定样本学习、规则回归与回退 | AI 编写适配器 | 从新故障自动触发调查、验证和发布 |
+| **合计** | **10/24 · 41.7%** | **58.3%** | **10 项** | **8 项** | **6 项** |
+
+**怎样计分**　每项能力等权，按表中可独立验收的目标计数。能通过正式入口用于支持范围内的新输入，且有可核对的输出，计 1 项。仅有特定工程、实验脚本或人工衔接的端到端结果暂计 0 项。达成率为已达成项数除以本行总项数，总计按 24 项计算。这个比例只反映功能覆盖，不能换算成剩余工期、量产成熟度或准确率。
+
+**怎样判断效果**　以[九工程实验报告](understanding/experiments/2026-12-29_native/output/report.md)为例，固定集的 180,003 个语法调用点中，原 L4 或新增原生证据可定位 15,496 个（8.61%）。在有独立证据可核对的 3,539 个直接调用中，定位了 3,129 个（88.41%），这 3,129 个均匹配。两个分母不同。9 个工程中 5 个取得了原生编译器证据，1 个验证了从干净副本恢复到完整可执行文件，尚无台架验收。
+
+## 从代码到组件的工作原理
+
 这张架构图它实际上描述的是 **CodeAgent 如何从一个陌生的代码工程中提取知识，并利用这些知识进行代码审核和组件复用。**
 
 ```mermaid
@@ -206,10 +235,6 @@ flowchart TD
 
 ---
 
-# CodeAgent
-
-面向 C 与 AUTOSAR 工程的代码理解、审核和组件复用原型。先找出代码和配置能证明的关系，再把不确定的地方交给模型或测试验证。核心分析不需要模型。车灯是一个有完整主机回归的案例。
-
 ## 代码架构与阅读顺序
 
 从 [codeagent.py](codeagent.py) 进入 [integration/code/cli.py](integration/code/cli.py)。先看 `main()` 如何选择命令和输出目录，再看 `execute()` 如何调度各模块。图中实线表示分析时的数据流，虚线表示独立训练后供分析使用的规则。
@@ -260,34 +285,73 @@ flowchart TD
 | 遇到陌生构建方式，规则能否改进 | [规则学习](evolution/) | [回归前后](evolution/experiments/2026-12-25_six_projects/) |
 | 如何检索已有函数和组合组件 | [组件复用](composition/) | [车灯独立出题实验](composition/experiments/2026-12-28_lighting/) |
 
+## 外部依赖与复现范围
+
+**克隆仓库即可运行自带示例和大部分回归测试。** 仓库保留了分析工具、测试、冻结规则、部分输入快照和精简报告。第三方工程、厂商 SDK、模型权重、完整编译目录及固件需按验证目标另行准备。
+
+| 复现目标 | 还要准备什么 | 可以核对什么 |
+|---|---|---|
+| 水泵示例、规则验证 | 下方基础环境，无需汽车工程或模型 | 分层、任务调用、阈值错误、固定样本回归 |
+| 复跑 S32K144 车灯 | 固定提交的公开源码和主机 GCC | 重建组件、回放已有解法和评分。无需车身控制器 |
+| 核对九工程历史结果 | 直接看[报告](understanding/experiments/2026-12-29_native/output/report.md)和[统计数据](understanding/experiments/2026-12-29_native/output/coverage.json) | 可以复算覆盖率。下载 [dashboard.html](understanding/experiments/2026-12-29_native/output/dashboard.html) 后可离线查看明细 |
+| 从源码重建九工程 | 各工程对应版本、子模块、生成代码、SDK、编译器及目标配置 | 依照[构建记录](understanding/experiments/2026-12-29_build/output/report.md)和[原生绑定实验](understanding/experiments/2026-12-29_native/)分目标重建。固定集清单含历史绝对路径，需映射到本机。仓库没有完整输入，无法一键复跑全部工程 |
+| 证明某次调用或硬件行为 | 同一构建的 ELF、符号与调试信息，或实测轨迹、台架和信号定义 | [固件与轨迹核验](understanding/evidence/)可补充静态证据。缺失的历史轨迹不能从源码恢复 |
+
 ## 快速验证
 
-Linux、Python 3.12、Git、GCC。不要使用 Python 的 -O 模式。以下命令从仓库根目录执行，无需下载汽车源码或模型。
+Linux、Python 3.12、Git、GCC。不要使用 Python 的 -O 模式。无需下载汽车源码或模型。已有副本请从仓库根目录创建虚拟环境，跳过前两行。
 
 ~~~sh
-python3 -m venv .venv
+git clone https://github.com/guanlinyi/CodeAgent.git
+cd CodeAgent
+python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 D=review/experiments/2026-12-28_pump
 python -m codeagent review "$D/input" --requirements "$D/input/requirement.txt" -o pump
 python -m codeagent find review/runs/pump/output_json/components.json PumpTask
 python "$D/tests/run.py"
-python -m unittest discover -s integration/tests
 ~~~
 
-打开 [审核模块](review/) 下 runs/pump/output/report.md 查看两层架构和 Monitor → PumpTask → Pump_Write 路径。每次指定新的任务名，省略 -o 自动命名。运行时输出不加入 Git。
+打开 [审核模块](review/) 下 runs/pump/output/report.md 查看两层架构和 Monitor → PumpTask → Pump_Write 路径。重复运行时请把两处 `pump` 任务名换成同一个新名称。运行时输出不加入 Git。
+
+水泵示例测量 79、80、81 三个输入。原逻辑在 80 时出错，回放的模型建议错 3 次，改用 `level >= 80` 后错 0 次。预期结果可在终端的 `failures` 字段核对。
+
+## 回归测试与规则验证
+
+以下命令在仓库根目录、已激活的虚拟环境中执行。首次运行要先用固定快照生成本地规则版本，再执行 `verify`。只执行后者会因缺少 `registry/active` 而失败。日常分析可直接使用仓库中的[默认规则](evolution/config/default.json)。
+
+~~~sh
+python -m codeagent evolve
+python -m codeagent evolve verify
+python -m unittest discover -s integration/tests
+python -m unittest discover -s evolution/tests
+python -m unittest discover -s understanding/build/tests
+python -m unittest discover -s understanding/binding/tests
+~~~
+
+基线共 50 项测试，依次为 8、15、5、22 项。缺少 ARM 工具时，最后一组会跳过 1 项真实编译测试。要跑全，请安装带 C/C++ 编译器和相关库的 Arm GNU Toolchain，将其 `bin` 目录加入 `PATH`，再执行以下命令。验证环境使用 Arm GCC 14.2.1。
+
+~~~sh
+python -m pip install cmake==3.31.10 ninja==1.13.2
+arm-none-eabi-gcc --version
+arm-none-eabi-g++ --version
+python -m unittest discover -s understanding/binding/tests -v
+~~~
+
+确认 `test_live` 中的 `test_agent` 显示 `ok`。该测试使用临时创建的小型工程，完整九工程构建需另行准备。
 
 ## 接入自己的工程
 
 ~~~sh
 python -m codeagent analyze /path/to/repo --db /path/to/compile_commands.json --investigate
-python -m codeagent evolve
-python -m codeagent evolve verify
 python -m codeagent adapters
 python -m codeagent evidence
 ~~~
 
 编译数据库可省略。分析默认使用已验证的规则，训练后读取本地已激活版本。审核可通过 --model 指定本地 GGUF，需另装 llama-cpp-python。输入须为可信工作副本，模型建议不会自动修改源文件。缺少厂商编译器、硬件信号或追踪记录时，静态拓扑只能说明候选关系。
+
+需要还原编译时宏和调用定义时，先按[构建说明](understanding/build/)分离核、配置和编译参数，再按[函数绑定说明](understanding/binding/)核对原生编译器证据。只对已审查的可信工程在隔离环境中使用 `--trusted`，构建脚本会执行工程命令。
 
 ## 复跑车灯实验
 
@@ -298,3 +362,10 @@ python -m codeagent lighting ../turnlight --audit
 ~~~
 
 该入口重建冻结组件、回放一次既有的自然语言开发提交并执行测试。跨项目自动合成、量产部署和硬件台架验证尚未完成。第三方固件源码、模型与厂商 SDK 均未随仓库发布。
+
+**如何核对这次运行**　终端出现 `Replay OK` 表示已有解法与冻结结果一致。等待 `--audit` 完成并检查命令退出码，再按终端打印的任务目录查看结果。
+
+- 在 `composition/experiments/2026-12-28_lighting/runs/<任务名>/` 下打开 `output/report.html`，查看 `challenge/output/score.json`。基线为 161/161 个用例、222,194 帧通过。可与[已归档评分](composition/experiments/2026-12-28_lighting/output_json/score.json)对比。
+- 在 `review/experiments/2026-12-25_lamp_faults/runs/<同一任务名>/output/review.json` 查看每个注入样本和正常对照的检测结果。
+
+主机回放使用已提交的代码和测试，不会重新调用 AI 解题。要评估新需求的自主开发能力，需另行冻结组件库、隔离出题与开发上下文，并用新的独立测试验收。
