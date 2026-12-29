@@ -57,11 +57,17 @@ def main():
             p.add_argument("value", nargs="?")
         if name == "lighting":
             p.add_argument("--audit", action="store_true")
+    p = sub.add_parser("verify", help="check JUnit and Robot reports against a required suite list")
+    p.add_argument("folder", type=Path)
+    p.add_argument("--profile", type=Path)
     p = sub.add_parser("find")
     p.add_argument("graph", type=Path)
     p.add_argument("query")
     p.add_argument("--period", type=int)
     a = ap.parse_args()
+    if a.cmd == "verify":
+        from verification.code.results import report
+        raise SystemExit(report(a.folder, a.profile))
     if a.cmd == "find":
         from composition.code.components import lookup
 

@@ -1,0 +1,6 @@
+{
+  "host": {"expected": 470, "disabled": ["ClosedLoop.PrintDrive", "ClosedLoop.PrintColdStart"]},
+  "renode": {"expected": 38},
+  "vehicle": {"expected": 47},
+  "scenarios": {"expected": 8, "scenario_ids": ["S01","S02","S03","S04","S05","S06","S07","S08"]}
+}
