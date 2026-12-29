@@ -16,6 +16,9 @@ dest=integration/runs/$name/output
 mkdir -p "$dest"
 echo "Run directory: $dest"
 opts=()
+if [[ $# == 0 || " $* " == *" tc297 "* ]]; then
+  opts+=(--tmpfs /runset/input/tc297:rw,size=2g --tmpfs /runset/output/tc297:rw,size=512m)
+fi
 if [[ -n "${CA_BUNDLE:-}" ]]; then
   test -f "$CA_BUNDLE"
   opts+=(-v "$CA_BUNDLE:/etc/ssl/certs/ca-certificates.crt:ro")
@@ -47,6 +50,6 @@ status=0
 run python -m integration.reproduce.verify "${projects[@]}" 2>&1 | tee "$dest/build.log" || status=1
 run python -m integration.reproduce.summary "${projects[@]}" || status=1
 docker cp "$name:/runset/output/summary.json" "$dest/summary.json"
-run sh -c 'cd /runset/output && find . -maxdepth 3 -type f \( -name "*.log" -o -name "result.json" -o -name "context.json" \) -print0 | tar cf - --null -T -' >"$dest/evidence.tar"
+run sh -c 'cd /runset/output && find . -type f \( -name "*.log" -o -name "result.json" -o -name "context.json" -o -name "trace.json" -o -name "verification.json" -o -name "verified_objects.json" \) -print0 | tar cf - --null -T -' >"$dest/evidence.tar"
 echo "$dest/summary.json"
 exit "$status"

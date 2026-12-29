@@ -1,7 +1,6 @@
 """Reproduce the pinned targets. No hardware interaction."""
 
 import csv
-import json
 import os
 import re
 import shutil
@@ -38,7 +37,6 @@ def elf(path, machine):
 
 
 def arm(key, root, d, preset):
-    build = d / "build"
     if key == "f746":
         # Upstream commits binaries. Never count one of them as a new build.
         tree = d / "source"
@@ -92,8 +90,7 @@ def arm(key, root, d, preset):
 
 def build_arm(root, d, preset, flags):
     build = d / "build"
-    if (root / "_bin/Debug").exists() and not preset.startswith("Debug_CM"):
-        raise ValueError("unexpected prior firmware")
+    old = set((root / "_bin/Debug").glob("*.elf"))
     cmd(
         root,
         d / "configure.log",
@@ -121,7 +118,7 @@ def build_arm(root, d, preset, flags):
             "Debug_CM7_Boot": "CM7_boot",
         }[preset]
         files = list((root / "_bin/Debug").glob("*_" + suffix + ".elf"))
-    if len(files) != 1:
+    if len(files) != 1 or files[0] in old:
         raise ValueError(str(files))
     return dict(stage="linked", objects=len(rows), **elf(files[0], "EM_ARM"))
 
@@ -281,6 +278,21 @@ def shift(root, d):
             )[0]
         )
     code = cpp[cpp.index("uint8_t fwd_gearchange") :] + "\n"
+    profiles = (root / "src/profiles.cpp").read_text()
+    # Minimal host fixture, no copy of the vendor code or mock calibration logic.
+    methods = "\n".join(
+        re.search(r"bool ManualProfile::should_" + name + r"\(.*?\n\}", profiles, re.S)[
+            0
+        ]
+        for name in ["upshift", "downshift"]
+    )
+    code += """
+struct SensorData { uint16_t input_rpm; uint8_t pedal_pos; };
+struct ManualProfile {
+    bool should_upshift(GearboxGear, SensorData*);
+    bool should_downshift(GearboxGear, SensorData*);
+};
+""" + methods + "\n"
     unit = d / "probe.cpp"
     unit.write_text(
         "#include <cstdint>\n"
@@ -303,6 +315,7 @@ def shift(root, d):
     cmd(d, d / "test.log", "./probe")
     return dict(
         stage="host",
+        manual_cases=5,
         transitions=8,
         invalid_indices=2,
         gear_indices=10,
@@ -312,5 +325,5 @@ def shift(root, d):
 
 
 if __name__ == "__main__":
-    for k in sys.argv[1:] or [r[0] for r in lock("sources.lock")]:
+    for k in dict.fromkeys(sys.argv[1:] or [r[0] for r in lock("sources.lock")]):
         verify(k)

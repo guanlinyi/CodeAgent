@@ -2,6 +2,16 @@
 #include <cassert>
 #include <cstdio>
 int main() {
+    ManualProfile manual;
+    SensorData data{299,0};
+    assert(!manual.should_downshift(GearboxGear::First,&data));
+    assert(manual.should_downshift(GearboxGear::Second,&data));
+    data.input_rpm=300;
+    assert(!manual.should_downshift(GearboxGear::Second,&data));
+    data={299,1};
+    assert(!manual.should_downshift(GearboxGear::Second,&data));
+    data={4800,200};
+    assert(!manual.should_upshift(GearboxGear::Third,&data));
     GearboxGear gears[] = {GearboxGear::First, GearboxGear::Second, GearboxGear::Third,
         GearboxGear::Fourth, GearboxGear::Fifth, GearboxGear::Reverse_First, GearboxGear::Reverse_Second};
     for(int i=0; i<7; ++i) assert(gear_to_idx_lookup(gears[i]) == i+1);

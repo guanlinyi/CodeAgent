@@ -2,7 +2,6 @@
 
 import json
 import sys
-from pathlib import Path
 from integration.reproduce.fetch import lock, out
 
 targets = {"h745": ["Debug_CM7", "Debug_CM4", "Debug_CM7_Boot"]}
@@ -35,10 +34,24 @@ def grade(key, fetched, rev, results):
     tests = [results.get(name, {}) for name in targets.get(key, ["Debug"])]
     linked = ready and all(r.get("stage") == "linked" for r in tests)
     ok = ready and all(r.get("stage") == expected[key] for r in tests)
-    if expected[key] == "objects":
-        ok = ok and tests[0].get("objects", 0) > 0
-    if key == "s1":
-        ok = ok and tests[0].get("missing") == 0
+    if key in ("rb", "tc297"):
+        minimum = 341 if key == "rb" else 526
+        ok = linked or (ok and tests[0].get("objects", 0) >= minimum)
+    if key in ("s32", "s1"):
+        files, missing = (73, 89) if key == "s32" else (158, 0)
+        ok = (
+            ok
+            and tests[0].get("files", 0) >= files
+            and tests[0].get("missing", 999) <= missing
+        )
+    if key == "arc":
+        ok = ok and tests[0].get("make_commands", 0) >= 75
+    if key == "nag52":
+        ok = (
+            ok
+            and tests[0].get("manual_cases") == 5
+            and tests[0].get("transitions") == 8
+        )
     return dict(
         source=valid, dependencies=ready, linked=linked, baseline=ok, targets=results
     )
@@ -53,7 +66,12 @@ def main(keys):
         results = {
             t: load(out / key / t / "result.json") for t in targets.get(key, ["Debug"])
         }
-        rows[key] = dict(repo=repo, revision=rev, **grade(key, fetched, rev, results))
+        rows[key] = dict(
+            repo=repo,
+            revision=rev,
+            dependency_check=fetched.get("dependencies", {}),
+            **grade(key, fetched, rev, results)
+        )
     fixed = [v for k, v in rows.items() if k != "nag52"]
     data = dict(
         projects=len(fixed),
@@ -71,7 +89,8 @@ def main(keys):
             v["baseline"],
             {t: r.get("stage", "missing") for t, r in v["targets"].items()},
         )
-    print("Fixed suite: %d/%d linked" % (data["linked"], len(fixed)))
+    if fixed:
+        print("Fixed suite: %d/%d linked" % (data["linked"], len(fixed)))
     return 0 if rows and all(v["baseline"] for v in rows.values()) else 1
 
 
