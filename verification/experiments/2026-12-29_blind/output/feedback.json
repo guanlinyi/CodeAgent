@@ -1,0 +1,33 @@
+{
+  "phase": "post-reveal",
+  "tests": [
+    "Feedback.FirstCauseSurvivesLaterFailures",
+    "Feedback.RecordsAreWholeAndMaximal",
+    "Feedback.RepeatsSaturateForEverySequence"
+  ],
+  "failures": {
+    "reference": [],
+    "candidate": [],
+    "Blind01": [],
+    "Blind02": [],
+    "Blind03": [],
+    "Blind04": [],
+    "Blind05": [],
+    "Blind06": [],
+    "Blind07": [],
+    "clean": [],
+    "V01": [],
+    "V02": [],
+    "V03": [],
+    "V04": [
+      "Feedback.RecordsAreWholeAndMaximal"
+    ],
+    "V05": [],
+    "V06": [
+      "Feedback.RepeatsSaturateForEverySequence"
+    ],
+    "V07": [
+      "Feedback.FirstCauseSurvivesLaterFailures"
+    ]
+  }
+}

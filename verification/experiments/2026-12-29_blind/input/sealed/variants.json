@@ -1,0 +1,58 @@
+[
+  {
+    "id": "V01",
+    "file": "app/thermal.c",
+    "line": 92,
+    "before": "(u - THERMAL_FAN_START_PCT) * 2.0f",
+    "after": "(u - THERMAL_FAN_START_PCT) * 1.5f",
+    "note": "风扇在控制量上半区应线性覆盖全量程"
+  },
+  {
+    "id": "V02",
+    "file": "services/isotp.c",
+    "line": 169,
+    "before": "t->tx_waits > ISOTP_MAX_WAITS",
+    "after": "t->tx_waits >= ISOTP_MAX_WAITS",
+    "note": "等待帧允许恰好十个，第十一个才中止"
+  },
+  {
+    "id": "V03",
+    "file": "app/mode.c",
+    "line": 23,
+    "before": "ctx->init_since, MODE_INIT_TIMEOUT_MS",
+    "after": "ctx->init_since, MODE_INIT_TIMEOUT_MS + 1u",
+    "note": "输入仍无效时应在启动满三秒的当次退出初始化"
+  },
+  {
+    "id": "V04",
+    "file": "services/faultmgr.c",
+    "line": 159,
+    "before": "&& ((n + FAULT_RECORD_LEN) <= max)",
+    "after": "&& ((n + FAULT_RECORD_LEN) < max)",
+    "note": "剩余空间恰好能放下记录时应写入"
+  },
+  {
+    "id": "V05",
+    "file": "app/sensors.c",
+    "line": 55,
+    "before": "f->sum / f->count",
+    "after": "f->sum / SENS_FILTER_LEN",
+    "note": "滤波窗口未满时应按实际样本数求平均"
+  },
+  {
+    "id": "V06",
+    "file": "services/e2e.c",
+    "line": 64,
+    "before": "if (st->repeats < UINT8_MAX)",
+    "after": "if (st->repeats < (UINT8_MAX - 1u))",
+    "note": "重复帧计数饱和值应为255"
+  },
+  {
+    "id": "V07",
+    "file": "app/health.c",
+    "line": 32,
+    "before": "if (!m->tripped && (m->misses[i] >= HEALTH_MAX_MISSED_WINDOWS))",
+    "after": "if (m->misses[i] >= HEALTH_MAX_MISSED_WINDOWS)",
+    "note": "诊断记录应始终保留最先触发的任务"
+  }
+]

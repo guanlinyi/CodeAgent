@@ -12,3 +12,9 @@
 !/output/findings.txt
 !/output/score.json
 !/output/ci.json
+!/input/sealed/variants.cpp
+!/input/sealed/variants.json
+!/output/transfer.json
+!/output/selection.json
+!/output/feedback.json
+!/output/holdout.sha256

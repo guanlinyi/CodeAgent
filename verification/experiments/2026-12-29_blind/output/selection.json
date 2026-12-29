@@ -1,0 +1,37 @@
+{
+  "builds": 7,
+  "missed_before": [
+    "Blind01",
+    "Blind02",
+    "Blind03",
+    "Blind07"
+  ],
+  "selected": [
+    {
+      "test": "Probe.HealthConsecutive",
+      "adds": [
+        "Blind07"
+      ]
+    },
+    {
+      "test": "Probe.MirrorPi",
+      "adds": [
+        "Blind01"
+      ]
+    },
+    {
+      "test": "Probe.SeparationTime",
+      "adds": [
+        "Blind02"
+      ]
+    },
+    {
+      "test": "Probe.SignedClockDelta",
+      "adds": [
+        "Blind03"
+      ]
+    }
+  ],
+  "missed_after": [],
+  "test_sha256": "b744ddf58bbcf9312c5b84b24377eea72a47e224108643e9fee06fabd9eb7235"
+}

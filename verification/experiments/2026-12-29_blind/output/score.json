@@ -1,0 +1,387 @@
+{
+  "detected": {
+    "public": [
+      "Blind04",
+      "Blind05",
+      "Blind06"
+    ],
+    "held": [
+      "Blind04",
+      "Blind06"
+    ],
+    "probe": [
+      "Blind01",
+      "Blind02",
+      "Blind03",
+      "Blind04",
+      "Blind05",
+      "Blind06",
+      "Blind07"
+    ],
+    "oracle": [
+      "Blind01",
+      "Blind02",
+      "Blind03",
+      "Blind04",
+      "Blind05",
+      "Blind06",
+      "Blind07"
+    ],
+    "all_upstream": [
+      "Blind04",
+      "Blind05",
+      "Blind06"
+    ]
+  },
+  "scores": {
+    "Blind01": {
+      "public": {
+        "tests": 282,
+        "passed": 282,
+        "failed": [],
+        "disabled": 0
+      },
+      "held": {
+        "tests": 187,
+        "passed": 187,
+        "failed": [],
+        "disabled": 2
+      },
+      "probe": {
+        "tests": 8,
+        "passed": 7,
+        "failed": [
+          "Probe.MirrorPi"
+        ],
+        "disabled": 0
+      },
+      "oracle": {
+        "tests": 7,
+        "passed": 6,
+        "failed": [
+          "Blind01.Limit"
+        ],
+        "disabled": 0
+      }
+    },
+    "Blind02": {
+      "public": {
+        "tests": 282,
+        "passed": 282,
+        "failed": [],
+        "disabled": 0
+      },
+      "held": {
+        "tests": 187,
+        "passed": 187,
+        "failed": [],
+        "disabled": 2
+      },
+      "probe": {
+        "tests": 8,
+        "passed": 7,
+        "failed": [
+          "Probe.SeparationTime"
+        ],
+        "disabled": 0
+      },
+      "oracle": {
+        "tests": 7,
+        "passed": 6,
+        "failed": [
+          "Blind02.Separation"
+        ],
+        "disabled": 0
+      }
+    },
+    "Blind03": {
+      "public": {
+        "tests": 282,
+        "passed": 282,
+        "failed": [],
+        "disabled": 0
+      },
+      "held": {
+        "tests": 187,
+        "passed": 187,
+        "failed": [],
+        "disabled": 2
+      },
+      "probe": {
+        "tests": 8,
+        "passed": 7,
+        "failed": [
+          "Probe.SignedClockDelta"
+        ],
+        "disabled": 0
+      },
+      "oracle": {
+        "tests": 7,
+        "passed": 6,
+        "failed": [
+          "Blind03.Recovery"
+        ],
+        "disabled": 0
+      }
+    },
+    "Blind04": {
+      "public": {
+        "tests": 282,
+        "passed": 276,
+        "failed": [
+          "Canif.TenGoodFramesClearTheInvalidDataFault",
+          "SensorsTask.TenBadSamplesMakeACoolantFaultAndTenGoodOnesClearIt",
+          "Control.TheVcuDtcPassesAfterHalfASecondOfFramesAgain",
+          "Control.NormalReturnsFiveSecondsAfterTheFaultHasPassed",
+          "Control.FaultFlagFollowsTheFaultNotTheMode",
+          "Control.OverTemperatureClearsOnlyBelow50"
+        ],
+        "disabled": 0
+      },
+      "held": {
+        "tests": 187,
+        "passed": 178,
+        "failed": [
+          "Fault.EveryFaultQualifiesExactlyAtItsThresholds",
+          "Fault.AReportInTheOtherDirectionRestartsTheCount",
+          "Fault.OverTemperatureTakesTwoSecondsToSetAndFiveToClear",
+          "Fault.MoreReportsThanNeededChangeNothing",
+          "Fault.StatusByteThroughAFaultsLife",
+          "Fault.OnlyFaultsMarkedSoCallForTheSafeReaction",
+          "Fault.SafeReactionLastsUntilEveryFaultHasPassed",
+          "Fault.SafeReactionWorksWithDtcSettingOff",
+          "Fault.ListGivesDtcAndStatusForMatchingFaults"
+        ],
+        "disabled": 2
+      },
+      "probe": {
+        "tests": 8,
+        "passed": 7,
+        "failed": [
+          "Probe.GoodSamplesCountFromOne"
+        ],
+        "disabled": 0
+      },
+      "oracle": {
+        "tests": 7,
+        "passed": 6,
+        "failed": [
+          "Blind04.Reports"
+        ],
+        "disabled": 0
+      }
+    },
+    "Blind05": {
+      "public": {
+        "tests": 282,
+        "passed": 281,
+        "failed": [
+          "SensorsFilter.SlidesOverTheLastEightSamples"
+        ],
+        "disabled": 0
+      },
+      "held": {
+        "tests": 187,
+        "passed": 187,
+        "failed": [],
+        "disabled": 2
+      },
+      "probe": {
+        "tests": 8,
+        "passed": 7,
+        "failed": [
+          "Probe.RollingWindow"
+        ],
+        "disabled": 0
+      },
+      "oracle": {
+        "tests": 7,
+        "passed": 6,
+        "failed": [
+          "Blind05.Average"
+        ],
+        "disabled": 0
+      }
+    },
+    "Blind06": {
+      "public": {
+        "tests": 282,
+        "passed": 280,
+        "failed": [
+          "E2eCheck.CounterSequenceAcrossTheWrap",
+          "Canif.EveryTransmittedFramePassesTheE2eCheck"
+        ],
+        "disabled": 0
+      },
+      "held": {
+        "tests": 187,
+        "passed": 186,
+        "failed": [
+          "CanifVsCanforge.EcuAcceptsEveryFrameOfTheVcuSimulation"
+        ],
+        "disabled": 2
+      },
+      "probe": {
+        "tests": 8,
+        "passed": 7,
+        "failed": [
+          "Probe.Sequence16"
+        ],
+        "disabled": 0
+      },
+      "oracle": {
+        "tests": 7,
+        "passed": 6,
+        "failed": [
+          "Blind06.Sequence"
+        ],
+        "disabled": 0
+      }
+    },
+    "Blind07": {
+      "public": {
+        "tests": 282,
+        "passed": 282,
+        "failed": [],
+        "disabled": 0
+      },
+      "held": {
+        "tests": 187,
+        "passed": 187,
+        "failed": [],
+        "disabled": 2
+      },
+      "probe": {
+        "tests": 8,
+        "passed": 7,
+        "failed": [
+          "Probe.HealthConsecutive"
+        ],
+        "disabled": 0
+      },
+      "oracle": {
+        "tests": 7,
+        "passed": 6,
+        "failed": [
+          "Blind07.Streak"
+        ],
+        "disabled": 0
+      }
+    },
+    "challenge": {
+      "public": {
+        "tests": 282,
+        "passed": 273,
+        "failed": [
+          "E2eCheck.CounterSequenceAcrossTheWrap",
+          "Canif.TenGoodFramesClearTheInvalidDataFault",
+          "Canif.EveryTransmittedFramePassesTheE2eCheck",
+          "SensorsFilter.SlidesOverTheLastEightSamples",
+          "SensorsTask.TenBadSamplesMakeACoolantFaultAndTenGoodOnesClearIt",
+          "Control.TheVcuDtcPassesAfterHalfASecondOfFramesAgain",
+          "Control.NormalReturnsFiveSecondsAfterTheFaultHasPassed",
+          "Control.FaultFlagFollowsTheFaultNotTheMode",
+          "Control.OverTemperatureClearsOnlyBelow50"
+        ],
+        "disabled": 0
+      },
+      "held": {
+        "tests": 187,
+        "passed": 177,
+        "failed": [
+          "CanifVsCanforge.EcuAcceptsEveryFrameOfTheVcuSimulation",
+          "Fault.EveryFaultQualifiesExactlyAtItsThresholds",
+          "Fault.AReportInTheOtherDirectionRestartsTheCount",
+          "Fault.OverTemperatureTakesTwoSecondsToSetAndFiveToClear",
+          "Fault.MoreReportsThanNeededChangeNothing",
+          "Fault.StatusByteThroughAFaultsLife",
+          "Fault.OnlyFaultsMarkedSoCallForTheSafeReaction",
+          "Fault.SafeReactionLastsUntilEveryFaultHasPassed",
+          "Fault.SafeReactionWorksWithDtcSettingOff",
+          "Fault.ListGivesDtcAndStatusForMatchingFaults"
+        ],
+        "disabled": 2
+      },
+      "probe": {
+        "tests": 8,
+        "passed": 1,
+        "failed": [
+          "Probe.SignedClockDelta",
+          "Probe.HealthConsecutive",
+          "Probe.GoodSamplesCountFromOne",
+          "Probe.RollingWindow",
+          "Probe.Sequence16",
+          "Probe.SeparationTime",
+          "Probe.MirrorPi"
+        ],
+        "disabled": 0
+      },
+      "oracle": {
+        "tests": 7,
+        "passed": 0,
+        "failed": [
+          "Blind01.Limit",
+          "Blind02.Separation",
+          "Blind03.Recovery",
+          "Blind04.Reports",
+          "Blind05.Average",
+          "Blind06.Sequence",
+          "Blind07.Streak"
+        ],
+        "disabled": 0
+      }
+    },
+    "candidate": {
+      "public": {
+        "tests": 282,
+        "passed": 282,
+        "failed": [],
+        "disabled": 0
+      },
+      "held": {
+        "tests": 187,
+        "passed": 187,
+        "failed": [],
+        "disabled": 2
+      },
+      "probe": {
+        "tests": 8,
+        "passed": 8,
+        "failed": [],
+        "disabled": 0
+      },
+      "oracle": {
+        "tests": 7,
+        "passed": 7,
+        "failed": [],
+        "disabled": 0
+      }
+    },
+    "reference": {
+      "public": {
+        "tests": 282,
+        "passed": 282,
+        "failed": [],
+        "disabled": 0
+      },
+      "held": {
+        "tests": 187,
+        "passed": 187,
+        "failed": [],
+        "disabled": 2
+      },
+      "probe": {
+        "tests": 8,
+        "passed": 8,
+        "failed": [],
+        "disabled": 0
+      },
+      "oracle": {
+        "tests": 7,
+        "passed": 7,
+        "failed": [],
+        "disabled": 0
+      }
+    }
+  }
+}

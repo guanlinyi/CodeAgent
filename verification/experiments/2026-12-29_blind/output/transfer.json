@@ -1,0 +1,135 @@
+{
+  "detected": {
+    "public": [
+      "V03",
+      "V05"
+    ],
+    "upstream": [
+      "V01",
+      "V02",
+      "V03",
+      "V05"
+    ],
+    "selected": [],
+    "public_plus": [
+      "V03",
+      "V05"
+    ],
+    "upstream_plus": [
+      "V01",
+      "V02",
+      "V03",
+      "V05"
+    ],
+    "upstream_all_new": [
+      "V01",
+      "V02",
+      "V03",
+      "V05"
+    ]
+  },
+  "details": {
+    "clean": {
+      "public": [],
+      "held": [],
+      "probe": [],
+      "oracle": [],
+      "selected": []
+    },
+    "V01": {
+      "public": [],
+      "held": [
+        "ClosedLoop.HoldsTheTargetAtTheCruiseLoadWithoutHunting",
+        "Thermal.PumpFollowsTheControllerFanJoinsAtHalf",
+        "Thermal.StandbyIsOverruledTenKelvinAboveTarget"
+      ],
+      "probe": [],
+      "oracle": [
+        "V01.Staging"
+      ],
+      "selected": []
+    },
+    "V02": {
+      "public": [],
+      "held": [
+        "IsoTp.GivesUpAfterTooManyWaits"
+      ],
+      "probe": [],
+      "oracle": [
+        "V02.WaitFrames"
+      ],
+      "selected": []
+    },
+    "V03": {
+      "public": [
+        "Control.WithNothingOnTheBusItWaitsThreeSecondsThenGoesSafe"
+      ],
+      "held": [
+        "Mode.InitTimeoutCountsFromWhenInitWasEntered",
+        "Mode.InitWaitsThreeSecondsThenGoesSafe",
+        "Mode.SafeEnteredFromInitRecoversTheSameWay"
+      ],
+      "probe": [],
+      "oracle": [
+        "V03.Startup"
+      ],
+      "selected": []
+    },
+    "V04": {
+      "public": [],
+      "held": [],
+      "probe": [],
+      "oracle": [
+        "V04.Capacity"
+      ],
+      "selected": []
+    },
+    "V05": {
+      "public": [
+        "SensorsFilter.AveragesWhatItHasWhileFilling",
+        "SensorsFilter.FullScaleSamplesDoNotOverflow",
+        "SensorsFilter.ResetForgetsEverything",
+        "SensorsTask.ReadsChannel15AndStoresTheTemperature",
+        "SensorsTask.StartsCleanAfterAFault"
+      ],
+      "held": [],
+      "probe": [
+        "Probe.RollingWindow"
+      ],
+      "oracle": [
+        "V05.Warmup"
+      ],
+      "selected": []
+    },
+    "V06": {
+      "public": [],
+      "held": [],
+      "probe": [],
+      "oracle": [
+        "V06.RepeatCount"
+      ],
+      "selected": []
+    },
+    "V07": {
+      "public": [],
+      "held": [],
+      "probe": [],
+      "oracle": [
+        "V07.Attribution"
+      ],
+      "selected": []
+    }
+  },
+  "gate": {
+    "total": 7,
+    "before": 4,
+    "after": 4,
+    "added": [],
+    "missed": [
+      "V04",
+      "V06",
+      "V07"
+    ],
+    "decision": "historical_only"
+  }
+}

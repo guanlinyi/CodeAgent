@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "suites": {
+    "host": {
+      "ok": true,
+      "expected": 470,
+      "passed": 470,
+      "counts": {
+        "PASS": 470
+      },
+      "disabled": [
+        "ClosedLoop.PrintDrive",
+        "ClosedLoop.PrintColdStart"
+      ],
+      "failed": [],
+      "names": null,
+      "sha256": "e6be0616a6b1886de6564df64b941645c66bf279c7b29ec0e103f6c29c2298cc"
+    },
+    "renode": {
+      "ok": true,
+      "expected": 38,
+      "passed": 38,
+      "counts": {
+        "PASS": 38
+      },
+      "disabled": [],
+      "failed": [],
+      "names": null,
+      "sha256": "d7db3f46f052f5881e4ecc0ac4ed52f4be7c39fa397ec9cd857a68e88fa002b8"
+    },
+    "vehicle": {
+      "ok": true,
+      "expected": 47,
+      "passed": 47,
+      "counts": {
+        "PASS": 47
+      },
+      "disabled": [],
+      "failed": [],
+      "names": null,
+      "sha256": "4cb0954886a9388d842185859304472173ba40b8400e665fdd7edaf4e8a78b9f"
+    },
+    "scenarios": {
+      "ok": true,
+      "expected": 8,
+      "passed": 8,
+      "counts": {
+        "PASS": 8
+      },
+      "disabled": [],
+      "failed": [],
+      "names": [
+        "test_scenario[S01]",
+        "test_scenario[S02]",
+        "test_scenario[S03]",
+        "test_scenario[S04]",
+        "test_scenario[S05]",
+        "test_scenario[S06]",
+        "test_scenario[S07]",
+        "test_scenario[S08]"
+      ],
+      "sha256": "6da1293f64a0688ab63bdcf10e069be8f5e707edb4e9f1edc6ede067adb6d797"
+    }
+  },
+  "workflow_url": "https://github.com/guanlinyi/CodeAgent/actions/runs/52485197121",
+  "commit": "b9bdaca9a10a9ef6ead08695dfabbbc3afe76b70",
+  "passed_lines": [
+    "2026-12-29T09:12:51.0783239Z tests/vehicle/test_scenarios.py::test_scenario[S01] PASSED               [ 12%]",
+    "2026-12-29T09:13:15.0755526Z tests/vehicle/test_scenarios.py::test_scenario[S02] PASSED               [ 25%]",
+    "2026-12-29T09:13:33.7728459Z tests/vehicle/test_scenarios.py::test_scenario[S03] PASSED               [ 37%]",
+    "2026-12-29T09:14:40.3706448Z tests/vehicle/test_scenarios.py::test_scenario[S04] PASSED               [ 50%]",
+    "2026-12-29T09:15:03.3676410Z tests/vehicle/test_scenarios.py::test_scenario[S05] PASSED               [ 62%]",
+    "2026-12-29T09:15:17.0519832Z tests/vehicle/test_scenarios.py::test_scenario[S06] PASSED               [ 75%]",
+    "2026-12-29T09:15:33.9506846Z tests/vehicle/test_scenarios.py::test_scenario[S07] PASSED               [ 87%]",
+    "2026-12-29T09:16:44.4238088Z tests/vehicle/test_scenarios.py::test_scenario[S08] PASSED               [100%]"
+  ]
+}

@@ -10,6 +10,8 @@
 
 [独立分支的全长回归](https://github.com/guanlinyi/CodeAgent/actions/runs/52478306414)通过 470 项主机测试、38 项 Renode 测试、47 项虚拟整车测试和 8 个场景。[实测与图解](verification/experiments/2026-12-29_btms/)记录了 STM32H743 固件、主机测试、Renode 板级仿真和保护超时反例。可用 [verify 和 trace 接口](verification/) 分别核对测试报告和应用任务执行记录。虚拟板级测试与真实台架验收分开计数。
 
+[BTMS 盲修与测试迁移](verification/experiments/2026-12-29_blind/)中，Codex 发现并修复 7/7 个注入缺陷。筛选出的 4 项补充测试将第一组检出从 3/7 提至 7/7。换用另一组变体后，检出仍为 4/7，因此仅保留作历史回归。
+
 ## 项目目标与进度
 
 以 [0b936b1](https://github.com/guanlinyi/CodeAgent/tree/0b936b1) 为基线，**24 项能力中有 10 项可通用调用，达成 41.7%，还差 58.3%**。剩余 14 项中，8 项已有实验验证，6 项待实现。下一步的重点是让 Agent 根据工具反馈自行重试，并把补丁、构建结果和回归证据关联到同一次任务。
@@ -366,7 +368,7 @@ python -m unittest discover -s integration/reproduce/tests
 python -m unittest discover -s verification/tests
 ~~~
 
-共 61 项测试，依次为 8、15、6、22、5、5 项。缺少 ARM 工具时，第四组会跳过 1 项真实编译测试。要跑全，请安装带 C/C++ 编译器和相关库的 Arm GNU Toolchain，将其 `bin` 目录加入 `PATH`，再执行以下命令。验证环境使用 Arm GCC 14.2.1。
+共 67 项测试，依次为 8、21、6、22、5、5 项。缺少 ARM 工具时，第四组会跳过 1 项真实编译测试。要跑全，请安装带 C/C++ 编译器和相关库的 Arm GNU Toolchain，将其 `bin` 目录加入 `PATH`，再执行以下命令。验证环境使用 Arm GCC 14.2.1。
 
 ~~~sh
 python -m pip install cmake==3.31.10 ninja==1.13.2
