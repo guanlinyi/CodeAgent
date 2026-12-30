@@ -1,0 +1,20 @@
+{
+  "ok": false,
+  "expected": 470,
+  "passed": 469,
+  "counts": {
+    "PASS": 469,
+    "skipped": 1
+  },
+  "disabled": [
+    "ClosedLoop.PrintDrive",
+    "ClosedLoop.PrintColdStart"
+  ],
+  "failed": [
+    "tools.mkimage_vs_image_check"
+  ],
+  "names": null,
+  "sha256": "bec4a13bd989fc123266632815208187ed87a2d02651ae0170de31576db01583",
+  "kind": "ctest",
+  "target": "host-tests"
+}

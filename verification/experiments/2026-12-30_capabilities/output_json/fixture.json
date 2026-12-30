@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "elf": "20e464bca06f6d23f0e60aee756402422eaab1892fb721a38597c860b0b1996a",
+  "platform": "8fd80238fb7ab0dff0e4c00350d31e2c5d814c0f70b5dfd7fe20d703d0d19f50",
+  "seconds": 0.5,
+  "required": [
+    "reset:sample",
+    "sample:apply"
+  ],
+  "missing": [],
+  "candidates": [
+    "reset:fallback",
+    "reset:sample",
+    "sample:apply"
+  ],
+  "observed": {
+    "reset:sample": 2,
+    "sample:apply": 2
+  },
+  "entries": {
+    "apply": 2,
+    "reset": 1,
+    "sample": 2
+  }
+}

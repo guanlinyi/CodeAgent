@@ -1,0 +1,59 @@
+{
+  "project": "Stm32-vcu",
+  "tags": [
+    "thermal",
+    "diagnostics"
+  ],
+  "sources": [
+    "src/throttle.cpp",
+    "libopeninv/src/params.cpp",
+    "libopeninv/src/my_string.c"
+  ],
+  "includes": [
+    "include",
+    "libopeninv/include"
+  ],
+  "header": "include/throttle.h",
+  "preamble": "void Param::Change(Param::PARAM_NUM) {}\nconst char *errorListString = \"\";",
+  "setup": "Param::SetInt(Param::TorqDerate,seed);",
+  "flags": {
+    "seeds": [
+      1,
+      2,
+      3,
+      8
+    ],
+    "set": [
+      0,
+      16,
+      0
+    ],
+    "read": "Param::GetInt(Param::TorqDerate)"
+  },
+  "range": [
+    0,
+    120
+  ],
+  "cuts": [
+    {
+      "at": 80,
+      "inclusive": false
+    },
+    {
+      "at": 82,
+      "inclusive": true
+    }
+  ],
+  "levels": [
+    90,
+    50,
+    0
+  ],
+  "function": "Throttle::TemperatureDerate",
+  "arguments": {
+    "tmp": "$x",
+    "tmpMax": 80,
+    "finalSpnt": 90
+  },
+  "observe": "finalSpnt"
+}

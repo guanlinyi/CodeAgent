@@ -1,0 +1,35 @@
+[
+  {
+    "project": "btms-ecu",
+    "revision": "80fa2f3",
+    "source": "../../2026-12-30_transfer/input/history.md",
+    "tags": [
+      "thermal"
+    ],
+    "strategy": "boundary",
+    "lesson": "检查饱和阈值两侧及精确等号",
+    "sha256": "b050f35dc809e5ba787fce04e4dd63b24c1a31802ecc8fcc0bfaebd784daab59"
+  },
+  {
+    "project": "btms-ecu",
+    "revision": "80fa2f3",
+    "source": "../../2026-12-30_transfer/input/history.md",
+    "tags": [
+      "diagnostics"
+    ],
+    "strategy": "preserve",
+    "lesson": "检查后续故障是否覆盖已有归因",
+    "sha256": "b050f35dc809e5ba787fce04e4dd63b24c1a31802ecc8fcc0bfaebd784daab59"
+  },
+  {
+    "project": "Stm32-vcu",
+    "revision": "f55775e",
+    "source": "../../2026-12-30_transfer/output/matrix.md",
+    "tags": [
+      "range"
+    ],
+    "strategy": "boundary",
+    "lesson": "M01 量程阈值附近的有效性应逐点确认",
+    "sha256": "37ee74145be96708f25223fc45089871feedbeee0691c4b857e5b3072fb8eebb"
+  }
+]

@@ -1,0 +1,62 @@
+{
+  "ok": true,
+  "elf": "e9fdcda1da78da574afbfbe3ae5e0c3a50103b1fdb7dbd9bc5bce86126d7bc23",
+  "platform": "508d3abd121097fa083fc2f1a914489f70c333f619899bd0d01da61f3cec76f0",
+  "seconds": 0.5,
+  "required": [
+    "control_task:control_step",
+    "control_task:pwm_set_permille",
+    "sensor_task:sensors_task_step"
+  ],
+  "missing": [],
+  "candidates": [
+    "control_task:control_init",
+    "control_task:control_step",
+    "control_task:fatal_error",
+    "control_task:health_checkin",
+    "control_task:log_printf",
+    "control_task:pwm_set_permille",
+    "control_task:sigstore_set_controller",
+    "control_task:sigstore_set_outputs",
+    "control_task:sigstore_snapshot",
+    "control_task:vTaskDelay",
+    "control_task:xTaskDelayUntil",
+    "control_task:xTaskGetTickCount",
+    "sensor_task:health_checkin",
+    "sensor_task:sensors_task_step",
+    "sensor_task:xTaskDelayUntil",
+    "sensor_task:xTaskGetTickCount"
+  ],
+  "observed": {
+    "control_task:control_init": 1,
+    "control_task:control_step": 4,
+    "control_task:health_checkin": 4,
+    "control_task:pwm_set_permille": 8,
+    "control_task:sigstore_set_controller": 4,
+    "control_task:sigstore_set_outputs": 4,
+    "control_task:sigstore_snapshot": 4,
+    "control_task:vTaskDelay": 1,
+    "control_task:xTaskDelayUntil": 4,
+    "control_task:xTaskGetTickCount": 6,
+    "sensor_task:health_checkin": 49,
+    "sensor_task:sensors_task_step": 49,
+    "sensor_task:xTaskDelayUntil": 49,
+    "sensor_task:xTaskGetTickCount": 50
+  },
+  "entries": {
+    "control_init": 1,
+    "control_step": 4,
+    "control_task": 1,
+    "health_checkin": 592,
+    "log_printf": 2,
+    "pwm_set_permille": 8,
+    "sensor_task": 1,
+    "sensors_task_step": 49,
+    "sigstore_set_controller": 4,
+    "sigstore_set_outputs": 4,
+    "sigstore_snapshot": 18,
+    "vTaskDelay": 1,
+    "xTaskDelayUntil": 109,
+    "xTaskGetTickCount": 597
+  }
+}

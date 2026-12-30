@@ -30,3 +30,11 @@ trace 需要安装根目录 Python 依赖并将 Renode 加入 PATH。脚本须�
 ## 适用范围
 
 BTMS 是独立汽车电池热管理 ECU。Renode 执行 ARM 固件，AVRCore 执行传感器节点，CANForge 提供车辆控制器和诊断工具，Python 计算电池与冷却液温度。物理模型消费 CAN 上报的占空比，不能代替功率驱动、执行器故障反馈、硬件时序和实车验证。新增平台需另行准备芯片外设模型、总线、输入激励及独立验收条件。
+
+## 主机、业务约束与动态调用
+
+[跨工程验收和复跑步骤](experiments/2026-12-30_capabilities/)列出输入、验收数字和失败样本。正式命令不依赖这些实验数据。使用可信的源码、配置和平台脚本，在隔离的 Linux 环境运行。输出目录必须是新路径。
+
+- `python -m codeagent host REPO OUT --expected N` 在 REPO 以外的 OUT 建立临时副本，自动识别唯一可用目标。支持 configure/build/test 同名且名称含 host 和 test 的 CMake 预设，或 test、tests 下声明 BINARY 的 Makefile。前者验证 JUnit，允许多次传入 --disabled 指定已知禁用项。后者要求每条 Test NAME passed. 和末尾 All tests passed，重复名称或数量不符失败。副本不含 .git、build、*.o、*.a、.venv，项目须能在该条件下重建。命令写出日志及 summary.json，构建或进程异常直接失败。
+- `python -m codeagent cases REPO CONTRACT OUT [--database DB]` 运行单变量数值分段约束。参见 [C 指针](experiments/2026-12-30_capabilities/input/btms.json) 和 [C++ 静态方法](experiments/2026-12-30_capabilities/input/vcu.json)。提供 project、tags、源文件、头文件和函数名，arguments 以形参名映射数字或唯一的 $x，observe 选 $return 或输出形参。头文件须可由 libclang 按 C++17 解析。C 入口需声明 C 链接。重载或形参不匹配会中止。range 指输入上下限，cuts 升序，inclusive 为真表示等号归入更高一段，levels 依次声明每段期望值。tolerance 默认为零。preamble、setup、flags.read 都是会编译执行的可信 C++。每个场景在新进程执行。数据库模式自动排除同项目记录，无适用知识即停止。输出 cases.cpp 和含来源摘要、知识 ID、逐项判定的 summary.json。
+- `python -m codeagent topology ELF PLATFORM OUT caller:callee ...` 根据指定调用方自动枚举唯一可定位的 Thumb BL 直接调用，在被调函数入口记录 LR，匹配返回地址与目标。提供含符号的 ARM 可执行文件和如 trace 所述载入 $elf 的 Renode 脚本。输出 topology.json、links.txt 和监视器脚本与日志。任一要求的边未观察到即失败。观察窗 0.5 秒，不推断间接调用、内联、尾调用、时限或未触发分支。原 trace 保留注册任务入口核对。

@@ -9,3 +9,17 @@
 进展与边界见[六工程实验](experiments/2026-12-25_six_projects/)和[模型生成适配器](adapters/)。
 
 [工具注册与版本管理](code/promote.py)配合[工具目录](../integration/tools/README.md)使用。[适配器实验](experiments/2026-12-29_adapters/input/protocol.md)和[任务宏复核](experiments/2026-12-29_task_macros/code/recheck.py)记录规则验证过程。复跑需恢复实验输入工程，仓库只提供脚本和精简证据。
+
+## 跨工程知识与证据
+
+[验收记录](../verification/experiments/2026-12-30_capabilities/) · [清单样例](../verification/experiments/2026-12-30_capabilities/input/lessons.json)
+
+```bash
+python -m codeagent knowledge DB --ingest MANIFEST
+python -m codeagent knowledge DB --tags thermal diagnostics --exclude Stm32-vcu
+python -m codeagent knowledge DB --id ID --export NEW_FILE
+```
+
+DB 为本地 SQLite 文件。导入 JSON 数组，每条记录包含来源工程 project、证据版本 revision、相对清单的文件 source、该文件的 sha256、经验 lesson、标签 tags 和策略 strategy。可信清单可以引用本地文件，导入时会把原始证据一起存入数据库。版本由清单声明，摘要用于校验内容，不认证来源。整批导入失败回滚，同一记录重复写入去重，内容变化产生新 ID。查询按命中标签数降序返回，使用 ID 可导出原证据，导出目标须不存在。读取时复核记录和证据摘要。
+
+[业务测试生成器](../verification/)按标签选择策略。boundary 在阈值两侧增加 step 距离的样本，默认 1。preserve 根据 flags.seeds 预置已有标志，检查各段 flags.set 与种子的按位或。策略由清单指定，未实现自动从自然语言经验推导业务规则。

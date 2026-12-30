@@ -1,0 +1,160 @@
+{
+  "vcu-clean-base": {
+    "project": "Stm32-vcu",
+    "contract": "eb21e3327ecdc0ac311b2764ded47465ff5ccfbb6eae12c0baaebe1ec491b569",
+    "sources": {
+      "include/throttle.h": "1828b889beece8b84300e8d270ca92a9a6e4d1d3b17931837e49a38cf84d0b27",
+      "src/throttle.cpp": "c6da0b4d3858cfd5f44e50033d07c61e06fa2286f14c03b31e35585b76a25e9f",
+      "libopeninv/src/params.cpp": "0435b0c9bbbaff11eca758a5aec27ab2ba7afb2ccc15a09a3e290c3117b07001",
+      "libopeninv/src/my_string.c": "b461ef8ad1bce96a7a76d9ef01e28eed70640585487504c1d4308790bf1519d0"
+    },
+    "generated": "a2e867afe39f777e9aa37d441c86a8fcac579adb35be35ad062042965855452d",
+    "knowledge": [],
+    "passed": 4,
+    "total": 4,
+    "failures": []
+  },
+  "vcu-clean-history": {
+    "project": "Stm32-vcu",
+    "contract": "eb21e3327ecdc0ac311b2764ded47465ff5ccfbb6eae12c0baaebe1ec491b569",
+    "sources": {
+      "include/throttle.h": "1828b889beece8b84300e8d270ca92a9a6e4d1d3b17931837e49a38cf84d0b27",
+      "src/throttle.cpp": "c6da0b4d3858cfd5f44e50033d07c61e06fa2286f14c03b31e35585b76a25e9f",
+      "libopeninv/src/params.cpp": "0435b0c9bbbaff11eca758a5aec27ab2ba7afb2ccc15a09a3e290c3117b07001",
+      "libopeninv/src/my_string.c": "b461ef8ad1bce96a7a76d9ef01e28eed70640585487504c1d4308790bf1519d0"
+    },
+    "generated": "bcab1a06d477c9161628bac4b7917f77635b118047c08a80e306844ba0f674ea",
+    "knowledge": [
+      "117735ec240a547ee10aec2afc27fc4b393b34f287cd146786a5853b6a46fb89",
+      "e4e04a27456d562178926ff7d999701df9d39456dec4c2f345bffe645a75894b"
+    ],
+    "passed": 35,
+    "total": 35,
+    "failures": []
+  },
+  "vcu-mutant-base": {
+    "project": "Stm32-vcu",
+    "contract": "eb21e3327ecdc0ac311b2764ded47465ff5ccfbb6eae12c0baaebe1ec491b569",
+    "sources": {
+      "include/throttle.h": "1828b889beece8b84300e8d270ca92a9a6e4d1d3b17931837e49a38cf84d0b27",
+      "src/throttle.cpp": "fb039249c64c7f26f30707796bd1cb7455c867834a587466265d9967f13bea6b",
+      "libopeninv/src/params.cpp": "0435b0c9bbbaff11eca758a5aec27ab2ba7afb2ccc15a09a3e290c3117b07001",
+      "libopeninv/src/my_string.c": "b461ef8ad1bce96a7a76d9ef01e28eed70640585487504c1d4308790bf1519d0"
+    },
+    "generated": "a2e867afe39f777e9aa37d441c86a8fcac579adb35be35ad062042965855452d",
+    "knowledge": [],
+    "passed": 4,
+    "total": 4,
+    "failures": []
+  },
+  "vcu-mutant-history": {
+    "project": "Stm32-vcu",
+    "contract": "eb21e3327ecdc0ac311b2764ded47465ff5ccfbb6eae12c0baaebe1ec491b569",
+    "sources": {
+      "include/throttle.h": "1828b889beece8b84300e8d270ca92a9a6e4d1d3b17931837e49a38cf84d0b27",
+      "src/throttle.cpp": "fb039249c64c7f26f30707796bd1cb7455c867834a587466265d9967f13bea6b",
+      "libopeninv/src/params.cpp": "0435b0c9bbbaff11eca758a5aec27ab2ba7afb2ccc15a09a3e290c3117b07001",
+      "libopeninv/src/my_string.c": "b461ef8ad1bce96a7a76d9ef01e28eed70640585487504c1d4308790bf1519d0"
+    },
+    "generated": "bcab1a06d477c9161628bac4b7917f77635b118047c08a80e306844ba0f674ea",
+    "knowledge": [
+      "117735ec240a547ee10aec2afc27fc4b393b34f287cd146786a5853b6a46fb89",
+      "e4e04a27456d562178926ff7d999701df9d39456dec4c2f345bffe645a75894b"
+    ],
+    "passed": 31,
+    "total": 35,
+    "failures": [
+      {
+        "x": 81,
+        "seed": 1,
+        "expected": 50,
+        "flags": 17,
+        "passed": false
+      },
+      {
+        "x": 81,
+        "seed": 2,
+        "expected": 50,
+        "flags": 18,
+        "passed": false
+      },
+      {
+        "x": 81,
+        "seed": 3,
+        "expected": 50,
+        "flags": 19,
+        "passed": false
+      },
+      {
+        "x": 81,
+        "seed": 8,
+        "expected": 50,
+        "flags": 24,
+        "passed": false
+      }
+    ]
+  },
+  "btms-clean-base": {
+    "project": "btms-ecu",
+    "contract": "265ef286c3d900741caf03786deaca1e09497330f68bec0326163d882c6885a3",
+    "sources": {
+      "app/sensors.h": "7c4fb30d0e5ea98bc8958f685092b67fa08a463ec8f31766ac096980b5f5ea1c",
+      "app/sensors.c": "0b1f71ad993ac91119f3bea39381f09adbc02194864bd51b322f9b57ac11c256"
+    },
+    "generated": "b88f1e5ce2f5524a3e41bcf1edde7518b3d2ebc97e6415dfbb4badba5039a3b0",
+    "knowledge": [],
+    "passed": 4,
+    "total": 4,
+    "failures": []
+  },
+  "btms-clean-history": {
+    "project": "btms-ecu",
+    "contract": "265ef286c3d900741caf03786deaca1e09497330f68bec0326163d882c6885a3",
+    "sources": {
+      "app/sensors.h": "7c4fb30d0e5ea98bc8958f685092b67fa08a463ec8f31766ac096980b5f5ea1c",
+      "app/sensors.c": "0b1f71ad993ac91119f3bea39381f09adbc02194864bd51b322f9b57ac11c256"
+    },
+    "generated": "6c0083cf0ba03d7e6b93b471333ab799cb3b745b339b1978319a332d74ae412a",
+    "knowledge": [
+      "25e14165621dc4e779c9c2e0322f4a19c4cb5fbebeb3c8ee63c8a6360e6a2144"
+    ],
+    "passed": 8,
+    "total": 8,
+    "failures": []
+  },
+  "btms-mutant-base": {
+    "project": "btms-ecu",
+    "contract": "265ef286c3d900741caf03786deaca1e09497330f68bec0326163d882c6885a3",
+    "sources": {
+      "app/sensors.h": "7c4fb30d0e5ea98bc8958f685092b67fa08a463ec8f31766ac096980b5f5ea1c",
+      "app/sensors.c": "d5d08884e9fd7834551c802f6a7b4e5236c8bf629f926cdd5839b1d07eaba879"
+    },
+    "generated": "b88f1e5ce2f5524a3e41bcf1edde7518b3d2ebc97e6415dfbb4badba5039a3b0",
+    "knowledge": [],
+    "passed": 4,
+    "total": 4,
+    "failures": []
+  },
+  "btms-mutant-history": {
+    "project": "btms-ecu",
+    "contract": "265ef286c3d900741caf03786deaca1e09497330f68bec0326163d882c6885a3",
+    "sources": {
+      "app/sensors.h": "7c4fb30d0e5ea98bc8958f685092b67fa08a463ec8f31766ac096980b5f5ea1c",
+      "app/sensors.c": "d5d08884e9fd7834551c802f6a7b4e5236c8bf629f926cdd5839b1d07eaba879"
+    },
+    "generated": "6c0083cf0ba03d7e6b93b471333ab799cb3b745b339b1978319a332d74ae412a",
+    "knowledge": [
+      "25e14165621dc4e779c9c2e0322f4a19c4cb5fbebeb3c8ee63c8a6360e6a2144"
+    ],
+    "passed": 7,
+    "total": 8,
+    "failures": [
+      {
+        "x": 654,
+        "seed": 0,
+        "expected": 1,
+        "passed": false
+      }
+    ]
+  }
+}

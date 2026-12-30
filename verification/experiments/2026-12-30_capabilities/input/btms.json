@@ -1,0 +1,40 @@
+{
+  "project": "btms-ecu",
+  "tags": [
+    "range"
+  ],
+  "sources": [
+    "app/sensors.c"
+  ],
+  "includes": [
+    "app",
+    "services",
+    "board"
+  ],
+  "header": "app/sensors.h",
+  "range": [
+    0,
+    65535
+  ],
+  "cuts": [
+    {
+      "at": 655,
+      "inclusive": true
+    },
+    {
+      "at": 64880,
+      "inclusive": false
+    }
+  ],
+  "levels": [
+    1,
+    0,
+    2
+  ],
+  "function": "sensors_coolant_sample",
+  "arguments": {
+    "counts": "$x",
+    "t_c": -999
+  },
+  "observe": "$return"
+}

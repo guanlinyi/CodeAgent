@@ -1,0 +1,11 @@
+Starting unit Tests
+Test test_throttle.cpp::TestThrottleTemperateOverMaxThrottleTo0 passed.
+Test test_throttle.cpp::TestThrottleTemperateInDerateZoneThrottleTo50Percent passed.
+Test test_throttle.cpp::TestThrottleUnderTemperateNoDeRate passed.
+Test test_throttle.cpp::TestThrottleTemperateInDerateZoneThrottleButThrottleUnderLimit passed.
+Test test_throttle.cpp::TestCalcThrottleIs0WhenThrottleAndBrakePressed passed.
+Test test_throttle.cpp::TestCalcThrottleIs0WhenNoThrottleAndBrakePressed passed.
+Test test_throttle.cpp::TestCalcThrottleIs0WhenInDeadZone passed.
+Test test_throttle.cpp::TestCalcThrottleIsAbove0WhenJustOutOfDeadZone passed.
+Test test_throttle.cpp::TestCalcThrottleIs100WhenMax passed.
+All tests passed

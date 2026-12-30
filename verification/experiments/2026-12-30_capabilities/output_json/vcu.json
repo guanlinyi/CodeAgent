@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "passed": 9,
+  "expected": 9,
+  "names": [
+    "test_throttle.cpp::TestThrottleTemperateOverMaxThrottleTo0",
+    "test_throttle.cpp::TestThrottleTemperateInDerateZoneThrottleTo50Percent",
+    "test_throttle.cpp::TestThrottleUnderTemperateNoDeRate",
+    "test_throttle.cpp::TestThrottleTemperateInDerateZoneThrottleButThrottleUnderLimit",
+    "test_throttle.cpp::TestCalcThrottleIs0WhenThrottleAndBrakePressed",
+    "test_throttle.cpp::TestCalcThrottleIs0WhenNoThrottleAndBrakePressed",
+    "test_throttle.cpp::TestCalcThrottleIs0WhenInDeadZone",
+    "test_throttle.cpp::TestCalcThrottleIsAbove0WhenJustOutOfDeadZone",
+    "test_throttle.cpp::TestCalcThrottleIs100WhenMax"
+  ],
+  "sha256": "7f62883a044305f9ec554a6c08a9f4f064c2280469e6f0437f475072614f8cb5",
+  "kind": "make",
+  "target": "test/test_vcu"
+}
