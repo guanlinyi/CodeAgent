@@ -120,6 +120,10 @@ def main():
     modes.add_argument("--index", type=Path)
     modes.add_argument("--find", nargs="+")
     p.add_argument("--repo", type=Path)
+    p = sub.add_parser("bench", help="discover C codecs and verify DBC frames on host and Renode CAN")
+    p.add_argument("repo", type=Path)
+    p.add_argument("output", type=Path)
+    p.add_argument("--dbc", type=Path)
     p = sub.add_parser("port", help="generate and verify a cross-project C++ patch")
     for arg in ("database", "repo", "request", "output"):
         p.add_argument(arg, type=Path)
@@ -140,6 +144,10 @@ def main():
         )
         print(json.dumps(result, ensure_ascii=False, indent=2))
         raise SystemExit(0 if result else 1)
+    if a.cmd == "bench":
+        from verification.code.bench import bench
+
+        raise SystemExit(bench(a.repo, a.output, a.dbc))
     if a.cmd == "port":
         from composition.code.port import port
 
