@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "stage": "complete",
+  "inputs": {
+    "inverter_dbc.dbc": "4f00529d965fd032bb9cef1af1579006bbaa012d894cd47701dacbd1ddebd9e3",
+    "c_files/inverter_dbc.h": "e577f472d57790a32d294321f4a48c30ed25093b4885b1b58a0250063b8d35e8",
+    "c_files/inverter_dbc.c": "76d7c46dafd4d7dc1a1e53ddbc8a96a3dadad892225357c73e2c377237489880"
+  },
+  "messages": 24,
+  "signals": 108,
+  "vectors": 284,
+  "adapter": "746b5f92590cfd740544de0d97a6bcf4a1df45d0ecaf152086c44b685f227a96",
+  "host": {
+    "ok": true,
+    "passed": 284
+  },
+  "platform": "STM32F4 CAN1 -> CAN hub -> CAN2",
+  "elf": "79ef4b82598df0385dbff1d40d9645f6a21d875f47563918a3782e308b3a5b77",
+  "mcu": {
+    "ok": true,
+    "passed": 284
+  }
+}

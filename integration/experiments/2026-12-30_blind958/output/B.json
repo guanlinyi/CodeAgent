@@ -1,0 +1,57 @@
+{
+  "ok": false,
+  "stage": "complete",
+  "inputs": {
+    "inverter_dbc.dbc": "4f00529d965fd032bb9cef1af1579006bbaa012d894cd47701dacbd1ddebd9e3",
+    "c_files/inverter_dbc.h": "e577f472d57790a32d294321f4a48c30ed25093b4885b1b58a0250063b8d35e8",
+    "c_files/inverter_dbc.c": "e5068c98a7fb39cf467794bb0f0c42a33cc9a10a0f3ede1bc6cbac6103ea9100"
+  },
+  "messages": 24,
+  "signals": 108,
+  "vectors": 284,
+  "adapter": "746b5f92590cfd740544de0d97a6bcf4a1df45d0ecaf152086c44b685f227a96",
+  "host": {
+    "ok": false,
+    "passed": 2,
+    "error": "payload",
+    "case": {
+      "message": "RL_AMK_Actual_1",
+      "values": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": "0002000000000000"
+    }
+  },
+  "platform": "STM32F4 CAN1 -> CAN hub -> CAN2",
+  "elf": "c8dbb084a2318d152ec56d5fb778ca19e15a24dde776b31ac987f0b319dc386d",
+  "mcu": {
+    "ok": false,
+    "passed": 2,
+    "error": "payload",
+    "case": {
+      "message": "RL_AMK_Actual_1",
+      "values": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": "0002000000000000"
+    }
+  }
+}

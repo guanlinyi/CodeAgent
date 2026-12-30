@@ -1,0 +1,62 @@
+code/prepare.sh: OK
+code/probe.c: OK
+code/test.sh: OK
+input/protocol.md: OK
+input/rubric.md: OK
+input/problems.sha256: OK
+input/time.txt: OK
+A/.gitignore: OK
+A/.idea/.gitignore: OK
+A/.idea/Formula-Main-DBC.iml: OK
+A/.idea/modules.xml: OK
+A/.idea/vcs.xml: OK
+A/README.md: OK
+A/c_files/formula_main_dbc.c: OK
+A/c_files/formula_main_dbc.h: OK
+A/c_files/inverter_dbc.c: OK
+A/c_files/inverter_dbc.h: OK
+A/formula_main_dbc.dbc: OK
+A/formula_main_dbc.sym: OK
+A/inverter_dbc.dbc: OK
+A/inverter_dbc.sym: OK
+A/update.sh: OK
+B/.gitignore: OK
+B/.idea/.gitignore: OK
+B/.idea/Formula-Main-DBC.iml: OK
+B/.idea/modules.xml: OK
+B/.idea/vcs.xml: OK
+B/README.md: OK
+B/c_files/formula_main_dbc.c: OK
+B/c_files/formula_main_dbc.h: OK
+B/c_files/inverter_dbc.c: OK
+B/c_files/inverter_dbc.h: OK
+B/formula_main_dbc.dbc: OK
+B/formula_main_dbc.sym: OK
+B/inverter_dbc.dbc: OK
+B/inverter_dbc.sym: OK
+B/update.sh: OK
+C/.gitignore: OK
+C/.idea/.gitignore: OK
+C/.idea/Formula-Main-DBC.iml: OK
+C/.idea/modules.xml: OK
+C/.idea/vcs.xml: OK
+C/README.md: OK
+C/c_files/formula_main_dbc.c: OK
+C/c_files/formula_main_dbc.h: OK
+C/c_files/inverter_dbc.c: OK
+C/c_files/inverter_dbc.h: OK
+C/formula_main_dbc.dbc: OK
+C/formula_main_dbc.sym: OK
+C/inverter_dbc.dbc: OK
+C/inverter_dbc.sym: OK
+C/update.sh: OK
+2026-12-30T03:02:12Z
+A exit=0
+{"ok": true, "stage": "complete", "inputs": {"inverter_dbc.dbc": "4f00529d965fd032bb9cef1af1579006bbaa012d894cd47701dacbd1ddebd9e3", "c_files/inverter_dbc.h": "e577f472d57790a32d294321f4a48c30ed25093b4885b1b58a0250063b8d35e8", "c_files/inverter_dbc.c": "76d7c46dafd4d7dc1a1e53ddbc8a96a3dadad892225357c73e2c377237489880"}, "messages": 24, "signals": 108, "vectors": 284, "adapter": "746b5f92590cfd740544de0d97a6bcf4a1df45d0ecaf152086c44b685f227a96", "host": {"ok": true, "passed": 284}, "platform": "STM32F4 CAN1 -> CAN hub -> CAN2", "elf": "79ef4b82598df0385dbff1d40d9645f6a21d875f47563918a3782e308b3a5b77", "mcu": {"ok": true, "passed": 284}}
+2026-12-30T03:02:30Z
+B exit=1
+{"ok": false, "stage": "complete", "inputs": {"inverter_dbc.dbc": "4f00529d965fd032bb9cef1af1579006bbaa012d894cd47701dacbd1ddebd9e3", "c_files/inverter_dbc.h": "e577f472d57790a32d294321f4a48c30ed25093b4885b1b58a0250063b8d35e8", "c_files/inverter_dbc.c": "e5068c98a7fb39cf467794bb0f0c42a33cc9a10a0f3ede1bc6cbac6103ea9100"}, "messages": 24, "signals": 108, "vectors": 284, "adapter": "746b5f92590cfd740544de0d97a6bcf4a1df45d0ecaf152086c44b685f227a96", "host": {"ok": false, "passed": 2, "error": "payload", "case": {"message": "RL_AMK_Actual_1", "values": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0], "expected": "0002000000000000"}}, "platform": "STM32F4 CAN1 -> CAN hub -> CAN2", "elf": "c8dbb084a2318d152ec56d5fb778ca19e15a24dde776b31ac987f0b319dc386d", "mcu": {"ok": false, "passed": 2, "error": "payload", "case": {"message": "RL_AMK_Actual_1", "values": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0], "expected": "0002000000000000"}}}
+2026-12-30T03:02:43Z
+C exit=1
+{"ok": false, "stage": "complete", "inputs": {"inverter_dbc.dbc": "4f00529d965fd032bb9cef1af1579006bbaa012d894cd47701dacbd1ddebd9e3", "c_files/inverter_dbc.h": "e577f472d57790a32d294321f4a48c30ed25093b4885b1b58a0250063b8d35e8", "c_files/inverter_dbc.c": "0d84c69bd7e0e992251437945c028500c6ddfd6b9144b61eed3c10515e490ecb"}, "messages": 24, "signals": 108, "vectors": 284, "adapter": "746b5f92590cfd740544de0d97a6bcf4a1df45d0ecaf152086c44b685f227a96", "host": {"ok": false, "passed": 232, "error": "field value", "case": {"message": "FR_AMK_Actual_2", "values": [-32768, 0, 0, 0], "expected": "0080000000000000"}}, "platform": "STM32F4 CAN1 -> CAN hub -> CAN2", "elf": "508038c29c58e8d3d972925a679a9979a72dacd7b4556d2a0b35ff4fdfe491a9", "mcu": {"ok": false, "passed": 232, "error": "field value", "case": {"message": "FR_AMK_Actual_2", "values": [-32768, 0, 0, 0], "expected": "0080000000000000"}}}
+2026-12-30T03:02:59Z
