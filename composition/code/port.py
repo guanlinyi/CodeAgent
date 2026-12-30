@@ -149,7 +149,11 @@ def port(db, repo, request, out):
             )
             report["adapted"] = probe(out, comp, signal, (fresh, req))
             rc = host(
-                fresh, out / "regression", req["expected"], req.get("disabled", [])
+                fresh,
+                out / "regression",
+                req["expected"],
+                req.get("disabled", []),
+                quiet=True,
             )
             require(rc == 0, "host regression failed")
         report.update(ok=True, patch=digest(diff.encode()))

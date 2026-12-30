@@ -70,7 +70,7 @@ def snapshot(repo, work):
     )
 
 
-def host(repo, out, expected, disabled=()):
+def host(repo, out, expected, disabled=(), *, quiet=False):
     repo, out = repo.resolve(), out.resolve()
     if not repo.is_dir() or out.is_relative_to(repo) or expected < 1:
         raise ValueError("need a repository, positive count and separate output")
@@ -119,5 +119,6 @@ def host(repo, out, expected, disabled=()):
             )
     result.update(kind=kind, target=target)
     (out / "summary.json").write_text(json.dumps(result, indent=2) + "\n")
-    print(json.dumps(result))
+    if not quiet:
+        print(json.dumps(result))
     return 0 if result["ok"] else 1
