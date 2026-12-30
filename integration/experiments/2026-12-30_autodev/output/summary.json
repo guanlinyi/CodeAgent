@@ -1,0 +1,52 @@
+{
+  "vcu": {
+    "attempts": 3,
+    "checks": [
+      26,
+      21,
+      31,
+      35,
+      35
+    ],
+    "host": 9,
+    "patch": "9172a00e5a8009ddf90a7125faa4109ec02da0db64ff81d08b56d4610a9eef09",
+    "restored": "c6da0b4d3858cfd5f44e50033d07c61e06fa2286f14c03b31e35585b76a25e9f"
+  },
+  "btms": {
+    "attempts": 2,
+    "checks": [
+      7,
+      6,
+      8,
+      8
+    ],
+    "host": 470,
+    "patch": "d6450a7ffdb796878aeb61541673dd0562a402cbe635fc6282fe77912fa0f1e9",
+    "restored": "0b1f71ad993ac91119f3bea39381f09adbc02194864bd51b322f9b57ac11c256"
+  },
+  "cooling": {
+    "attempts": 2,
+    "checks": [
+      8,
+      8,
+      8
+    ],
+    "host": 1,
+    "patch": "af7e13b6d5a977976c85813ea57cf0d9baeb01a49f2e3104286c915efda93898",
+    "external_inputs": 201
+  },
+  "drive": {
+    "attempts": 5,
+    "checks": [
+      3,
+      0,
+      3,
+      0,
+      8,
+      8
+    ],
+    "host": 1,
+    "patch": "6ac04b6e97e553edfb13a48a88fdb2d48e4af561edccdad8b8571b791c4a2f08",
+    "external_inputs": 101
+  }
+}

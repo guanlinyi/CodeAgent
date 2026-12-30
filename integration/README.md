@@ -5,3 +5,5 @@
 [Agent 单步调用](code/agent.md)支持按任务和返回结果选择下一步操作。[工具目录](tools/README.md)说明接口与限制。[七工程实验](experiments/2026-12-29_autonomy/output/README.md)记录了调用结果和复核方法。
 
 [固定工程复现](reproduce/)提供 Docker 入口、版本锁与验收门槛。[干净环境实测](experiments/2026-12-29_clean_build/)记录九工程构建和换挡逻辑测试。
+
+[本地自主执行](code/develop.md)支持受限中文任务，自动选择检查、局部修复或纯函数编排，按实际失败反馈重试。查看[闭环验收](experiments/2026-12-30_autodev/)。
