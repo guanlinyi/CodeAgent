@@ -21,8 +21,10 @@ def freeze(folder):
 def run(work):
     engine = work / "engine"
     engine.mkdir(parents=True)
-    archive = subprocess.check_output(["git", "archive", rev], cwd=exp)
+    archive = subprocess.check_output(["git", "archive", rev], cwd=exp.parents[2])
     subprocess.run(["tar", "xf", "-"], input=archive, cwd=engine, check=True)
+    if not (engine / "codeagent.py").is_file():
+        raise RuntimeError("incomplete engine archive")
     public = work / "public"
     before = freeze(public)
     dest = work / "submission"
