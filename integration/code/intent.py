@@ -9,6 +9,10 @@ NUMBER = r"(-?[0-9]+)"
 
 def interpret(goal, contract=None):
     text = re.sub(r"[，,。；;：\s]+", " ", goal).strip()
+    if re.fullmatch(r"(?:请|请帮我)? *(检查|验证) *CAN *报文", text, re.I):
+        if contract:
+            raise ValueError("CAN verification takes the project DBC as its contract")
+        return "bench", {}
     match = re.fullmatch(
         rf"(?:请|请帮我)? *(修复|检查|验证|新增|实现) *(?:函数 *)?({NAME}(?:::{NAME})?)(?: +(.*))?",
         text,

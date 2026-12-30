@@ -159,7 +159,13 @@ def bench(repo, out, dbc=None):
     out.mkdir(parents=True)
     report = dict(ok=False, stage="discover")
     try:
-        files = [(repo / dbc).resolve()] if dbc else list(repo.rglob("*.dbc"))
+        files = (
+            [(repo / dbc).resolve()]
+            if dbc
+            else [
+                p for p in repo.rglob("*") if p.is_file() and p.suffix.lower() == ".dbc"
+            ]
+        )
         check(
             len(files) == 1 and files[0].resolve().is_relative_to(repo),
             "select one project DBC with --dbc",

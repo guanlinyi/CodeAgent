@@ -122,3 +122,53 @@ class AutonomousDevelopment(unittest.TestCase):
             "请帮我实现函数 duty，输入从 1 至 101，不超过 10 时返回 0，高于 95 时返回 3，否则返回 2。"
         )
         self.assertEqual([False, False], [c["inclusive"] for c in spec["cuts"]])
+
+
+class CanGoals(unittest.TestCase):
+    def test_accept_only_can_verification(self):
+        self.assertEqual(interpret("请验证 CAN 报文。"), ("bench", {}))
+        for task in ("修复 CAN 报文", "验证 CAN 报文并写入控制器"):
+            with self.assertRaises(ValueError):
+                interpret(task)
+        with self.assertRaises(ValueError):
+            interpret("检查 CAN 报文", Path("other.json"))
+
+    def test_all_databases_required(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from integration.code.develop import Controller
+
+        def execute(repo, dest, dbc):
+            dest.mkdir()
+            report = json.loads((repo / dbc).read_text())
+            (dest / "summary.json").write_text(json.dumps(report))
+            return int(not report["ok"])
+
+        for stage, ok, expected in [
+            ("discover", False, "blocked"),
+            ("complete", False, "check_failed"),
+            ("complete", True, "verified_no_change"),
+        ]:
+            with (
+                tempfile.TemporaryDirectory() as folder,
+                patch("verification.code.bench.bench", execute),
+            ):
+                root = Path(folder)
+                src = root / "repo"
+                src.mkdir()
+                (src / "a.DBC").write_text(json.dumps(dict(stage=stage, ok=ok)))
+                (src / "b.dbc").write_text(json.dumps(dict(stage="complete", ok=True)))
+                args = SimpleNamespace(
+                    repo=src,
+                    library=None,
+                    database=None,
+                    disabled=[],
+                    expected=None,
+                    budget=2,
+                )
+                agent = Controller(args, root)
+                self.assertEqual(agent.verify_can(root / "copy"), expected)
+                self.assertEqual(agent.attempts, 2)
+                args.budget = 1
+                with self.assertRaises(ValueError):
+                    agent.verify_can(root / "copy2")

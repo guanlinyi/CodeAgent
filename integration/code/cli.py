@@ -109,7 +109,7 @@ def main():
     source.add_argument("--contract", type=Path)
     source.add_argument("--library", type=Path)
     p.add_argument("--database", type=Path)
-    p.add_argument("--expected", type=int, required=True)
+    p.add_argument("--expected", type=int, help="required for non-CAN development")
     p.add_argument("--disabled", action="append", default=[])
     p.add_argument("--budget", type=int, default=12)
     p = sub.add_parser(

@@ -170,12 +170,44 @@ class Controller:
                 options.extendleft(reversed(better))
         return "no_verified_candidate"
 
+    def verify_can(self, repo):
+        from verification.code.bench import bench
+
+        a = self.args
+        if a.library or a.database or a.disabled or a.expected is not None:
+            raise ValueError(
+                "CAN verification does not accept scalar regression options"
+            )
+        snapshot(a.repo, repo)
+        files = sorted(
+            p.relative_to(repo)
+            for p in repo.rglob("*")
+            if p.suffix.lower() == ".dbc" and p.is_file()
+        )
+        self.log("plan", intent="bench", databases=[str(p) for p in files])
+        if not 1 <= len(files) <= a.budget <= 64:
+            raise ValueError("require 1..budget DBC files and budget <= 64")
+        state = "verified_no_change"
+        for dbc in files:
+            self.attempts += 1
+            dest = self.out / f"bench-{self.attempts}"
+            rc = bench(repo, dest, dbc)
+            report = json.loads((dest / "summary.json").read_text())
+            self.log("bench", dbc=str(dbc), folder=dest.name, result=report)
+            if rc and report["stage"] == "complete":
+                state = "check_failed"
+            elif rc and state != "check_failed":
+                state = "blocked"
+        return state
+
     def run(self, repo):
         a = self.args
         action, spec = interpret(a.goal, a.contract)
+        if action == "bench":
+            return self.verify_can(repo)
         self.spec = spec
         self.log("plan", intent=action, function=spec["function"])
-        if not 1 <= a.budget <= 64 or a.expected < 1:
+        if not 1 <= a.budget <= 64 or a.expected is None or a.expected < 1:
             raise ValueError("require 1..64 candidates and a positive regression count")
         for f in [
             *spec.get("sources", []),
