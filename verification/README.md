@@ -48,3 +48,5 @@ BTMS 是独立汽车电池热管理 ECU。Renode 执行 ARM 固件，AVRCore 执
 - [适配器与执行器](code/bench.py)生成 adapter.c 与 plan.json，先跑主机，再用 [STM32F4 驱动](code/bus.c)执行 CAN1 发、CAN2 收。检查短缓冲区返回值、载荷、标识符、长度和解码字段。summary.json 记录输入摘要、用例数和首个失败场景，trace.resc 和 trace.log 保留台架配置与执行证据。两个目标都必须返回完整用例数，仿真窗口为 0.5 秒。
 
 [多工程验收、断线反例和未支持样本](experiments/2026-12-30_auto_bench/)。
+
+bench 与 develop 自动读取[本地 CAN 测试策略](../evolution/#can-测试自主学习)。批量任务启动时固定策略版本。未启用学习版本时沿用原始边界测试。发布后 summary.json 的 policy 字段标明启用的版本，plan.json 可查具体增量。

@@ -1,0 +1,174 @@
+{
+  "wide": {
+    "version": "bbdd20aab394de913e063062346f27151fad031af21144ce4b2c05f8f70035d2",
+    "messages": 24,
+    "before_cases": 284,
+    "after_cases": 600,
+    "pairs": 13216,
+    "32bit": 7936,
+    "before": 1724,
+    "after": 13216,
+    "lost": 0,
+    "gained": 11492,
+    "16bit": 5280
+  },
+  "wide_masks": [
+    21844,
+    39320,
+    57824,
+    65024,
+    1431633920,
+    1717960704,
+    2021130240,
+    2139095040,
+    2147483648
+  ],
+  "first": "833e883a2f70ca38401af6164dea5eaad3fe70b648689ad8386a8b32546398a9",
+  "replay": "5108710d22d2b3a9cb1976c79f6353b7f105652d60c99f8a20db362766e94b9e",
+  "masks": [
+    21844,
+    39320,
+    57824,
+    65024
+  ],
+  "candidate": "64039adcd9bff3df1d2bb3667ec60efdc416b35e5f75f25e27e67bf7738fc164",
+  "transfer": {
+    "version": "833e883a2f70ca38401af6164dea5eaad3fe70b648689ad8386a8b32546398a9",
+    "messages": 24,
+    "before_cases": 284,
+    "after_cases": 524,
+    "pairs": 13216,
+    "32bit": 7936,
+    "before": 1724,
+    "after": 11104,
+    "lost": 0,
+    "gained": 9380,
+    "16bit": 5280
+  },
+  "controls": {
+    "repeat": {
+      "state": "unchanged",
+      "parent": "833e883a2f70ca38401af6164dea5eaad3fe70b648689ad8386a8b32546398a9"
+    },
+    "reject": {
+      "state": "rejected",
+      "parent": "833e883a2f70ca38401af6164dea5eaad3fe70b648689ad8386a8b32546398a9",
+      "masks": [
+        21844,
+        39320,
+        57824,
+        65024,
+        1431633920,
+        1717960704,
+        2021130240,
+        2139095040,
+        2147483648
+      ],
+      "candidate": "ab517bd379f5a5308678c6b595e8cddd11cfdb998e2aa6a19f4d1c4181947fe8",
+      "reason": "unexpected failure: new"
+    },
+    "live": {
+      "ok": true,
+      "stage": "complete",
+      "inputs": {
+        "include/ecu-dash2.dbc": "3bec4afae4c0d83f1a62ef670b7dc27574aafb0d0af19ff892ade902e156d353",
+        "include/ecu_dash2.h": "29d08d55f581b4d0b4279e4ece2898704591851324c734c424cb6bd4fb95ccdc",
+        "src/ecu_dash.c": "2f2e36b316c3589124612e838fcf0846ddde4cc64ccaab306af2e48a8fa93f07"
+      },
+      "messages": 5,
+      "signals": 15,
+      "policy": "833e883a2f70ca38401af6164dea5eaad3fe70b648689ad8386a8b32546398a9",
+      "vectors": 55,
+      "adapter": "a8827fa903b6bfba7826cb541c0fb03de382f6bff985938623731d5270632b3d",
+      "host": {
+        "ok": true,
+        "passed": 55
+      },
+      "platform": "STM32F4 CAN1 -> CAN hub -> CAN2",
+      "elf": "c598d250f2faacbe2cbe922fbd6cf49c7cd03454811a604bab3768b9a8a87e2d",
+      "mcu": {
+        "ok": true,
+        "passed": 55
+      }
+    },
+    "existing_fault": {
+      "ok": false,
+      "stage": "complete",
+      "inputs": {
+        "include/ecu-dash2.dbc": "3bec4afae4c0d83f1a62ef670b7dc27574aafb0d0af19ff892ade902e156d353",
+        "include/ecu_dash2.h": "29d08d55f581b4d0b4279e4ece2898704591851324c734c424cb6bd4fb95ccdc",
+        "src/ecu_dash.c": "d097a425bb1cee2f0b00c0fe272ff61caf990c74f412f223a43c33d4e4a705e5"
+      },
+      "messages": 5,
+      "signals": 15,
+      "policy": "833e883a2f70ca38401af6164dea5eaad3fe70b648689ad8386a8b32546398a9",
+      "vectors": 55,
+      "adapter": "a8827fa903b6bfba7826cb541c0fb03de382f6bff985938623731d5270632b3d",
+      "host": {
+        "ok": false,
+        "passed": 1,
+        "error": "payload",
+        "case": {
+          "message": "Motor_Status",
+          "values": [
+            1,
+            0,
+            0
+          ],
+          "expected": "0001000000000000"
+        }
+      },
+      "platform": "STM32F4 CAN1 -> CAN hub -> CAN2",
+      "elf": "7484eb9b9b554516cf5e0f6f324ea33b1a2cc635a7abbd7a731fe802195f9b52",
+      "mcu": {
+        "ok": false,
+        "passed": 1,
+        "error": "payload",
+        "case": {
+          "message": "Motor_Status",
+          "values": [
+            1,
+            0,
+            0
+          ],
+          "expected": "0001000000000000"
+        }
+      }
+    },
+    "rollback": {
+      "ok": true,
+      "stage": "complete",
+      "inputs": {
+        "include/ecu-dash2.dbc": "3bec4afae4c0d83f1a62ef670b7dc27574aafb0d0af19ff892ade902e156d353",
+        "include/ecu_dash2.h": "29d08d55f581b4d0b4279e4ece2898704591851324c734c424cb6bd4fb95ccdc",
+        "src/ecu_dash.c": "2f2e36b316c3589124612e838fcf0846ddde4cc64ccaab306af2e48a8fa93f07"
+      },
+      "messages": 5,
+      "signals": 15,
+      "vectors": 33,
+      "adapter": "6d7ef7bd700ca1b301cb7be5da80f21ccefd04fedb94ea8775c6be69a9654acb",
+      "host": {
+        "ok": true,
+        "passed": 33
+      },
+      "platform": "STM32F4 CAN1 -> CAN hub -> CAN2",
+      "elf": "1865653f74f5b4a1c5dfdc87ff90e53eb19ec8711d642d22da5b8e1b96801cc7",
+      "mcu": {
+        "ok": true,
+        "passed": 33
+      }
+    },
+    "corrupt": {
+      "ok": false,
+      "stage": "generate",
+      "inputs": {
+        "include/ecu-dash2.dbc": "3bec4afae4c0d83f1a62ef670b7dc27574aafb0d0af19ff892ade902e156d353",
+        "include/ecu_dash2.h": "29d08d55f581b4d0b4279e4ece2898704591851324c734c424cb6bd4fb95ccdc",
+        "src/ecu_dash.c": "2f2e36b316c3589124612e838fcf0846ddde4cc64ccaab306af2e48a8fa93f07"
+      },
+      "messages": 5,
+      "signals": 15,
+      "reason": "invalid CAN release digest"
+    }
+  }
+}

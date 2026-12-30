@@ -9,3 +9,5 @@
 [本地自主执行](code/develop.md)支持受限中文任务，自动选择检查、局部修复或纯函数编排，按实际失败反馈重试。查看[闭环验收](experiments/2026-12-30_autodev/)。
 
 [冻结 75% 版本的独立出题记录](experiments/2026-12-30_blind75/examiner.md)保留首次启动失败和同题复跑的两份成绩。[跨工程移植验收](../composition/experiments/2026-12-30_port/)记录后续版本的功能增量。
+
+[冻结 95.8% 版本的独立命题与评分](experiments/2026-12-30_blind958/examiner.md)在 RIT 逆变器工程使用原版和两份故障副本。后续[CAN 探针自主学习及本地发布](../evolution/experiments/2026-12-30_growth/)独立记录复测，避免将复测计入盲测。
