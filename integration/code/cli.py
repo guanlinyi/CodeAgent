@@ -1,11 +1,17 @@
 """One entry point. Keep legacy extraction processes and fixtures isolated."""
 
+import argparse
+import json
+import re
+import shutil
+import subprocess
+import sys
 from pathlib import Path
-import argparse, subprocess, sys, json
-from understanding.code.graph import build, dump
-from .artifacts import restore, publish
 from tempfile import TemporaryDirectory
-import shutil, re
+
+from understanding.code.graph import build, dump
+
+from .artifacts import publish, restore
 
 PKG = Path(__file__).resolve().parents[2]
 EV = PKG / "evolution"
@@ -67,11 +73,57 @@ def main():
     )
     p.add_argument("folder", type=Path)
     p.add_argument("--profile", type=Path)
+    p = sub.add_parser("host", help="build and run a trusted host suite")
+    p.add_argument("repo", type=Path)
+    p.add_argument("output", type=Path)
+    p.add_argument("--expected", type=int, required=True)
+    p.add_argument("--disabled", action="append", default=[])
+    p = sub.add_parser("topology", help="verify ARM direct calls in trusted Renode")
+    for arg in ("elf", "platform", "output"):
+        p.add_argument(arg, type=Path)
+    p.add_argument("edges", nargs="+", metavar="caller:callee")
+    p = sub.add_parser(
+        "knowledge", help="import or retrieve evidence-backed observations"
+    )
+    p.add_argument("database", type=Path)
+    action = p.add_mutually_exclusive_group(required=True)
+    action.add_argument("--ingest", type=Path)
+    action.add_argument("--tags", nargs="+")
+    action.add_argument("--id")
+    p.add_argument("--exclude")
+    p.add_argument("--export", type=Path)
+    p = sub.add_parser(
+        "cases", help="generate and run trusted C/C++ threshold contracts"
+    )
+    for arg in ("repo", "contract", "output"):
+        p.add_argument(arg, type=Path)
+    p.add_argument("--database", type=Path)
     p = sub.add_parser("find")
     p.add_argument("graph", type=Path)
     p.add_argument("query")
     p.add_argument("--period", type=int)
     a = ap.parse_args()
+    if a.cmd == "host":
+        from verification.code.host import host
+
+        raise SystemExit(host(a.repo, a.output, a.expected, a.disabled))
+    if a.cmd == "topology":
+        from verification.code.topology import topology
+
+        raise SystemExit(topology(a.elf, a.platform, a.output, a.edges))
+    if a.cmd == "knowledge":
+        from evolution.code.knowledge import ingest, lookup
+
+        if a.ingest:
+            result = ingest(a.database, a.ingest)
+        else:
+            result = lookup(a.database, a.tags or (), a.exclude, a.id, a.export)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        raise SystemExit(0 if result else 1)
+    if a.cmd == "cases":
+        from verification.code.contracts import execute as run_contract
+
+        raise SystemExit(run_contract(a.repo, a.contract, a.output, a.database))
     if a.cmd == "trace":
         from verification.code.trace import trace
 
@@ -156,7 +208,9 @@ def execute(a, work, dest, ap):
             args = (
                 [Path(a.value).resolve()]
                 if a.action == "feedback"
-                else [a.value] if a.value else []
+                else [a.value]
+                if a.value
+                else []
             )
             run(EV / "code/manage.py", a.action, *args, cwd=work)
         if (work / "results").exists():

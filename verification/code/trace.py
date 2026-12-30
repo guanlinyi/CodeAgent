@@ -4,16 +4,17 @@ The platform script must load $elf, leave the machine stopped and expose cpu.
 This measures entry, not periodicity, latency or branch coverage.
 """
 
-from collections import Counter, defaultdict
-from hashlib import sha256
-from pathlib import Path
 import json
 import re
 import shutil
 import subprocess
 import tempfile
+from collections import Counter, defaultdict
+from hashlib import sha256
+from pathlib import Path
 
 from elftools.elf.elffile import ELFFile
+
 from integration.tools.rtos import discover
 
 
@@ -76,26 +77,7 @@ def trace(src, data, elf, platform, out):
         commands.append(
             f'''cpu AddHook 0x{addresses[key]:x} "import System; System.IO.File.AppendAllText('{events}', '{key}|')"'''
         )
-    commands.extend(['emulation RunFor "0.5"', "quit"])
-    resc = out / "trace.resc"
-    resc.write_text("\n".join(commands) + "\n")
-    log = out / "trace.log"
-    with log.open("w") as f:
-        subprocess.run(
-            [
-                "renode",
-                "--disable-gui",
-                "--plain",
-                "--console",
-                "-e",
-                f"include @{resc}",
-            ],
-            stdout=f,
-            stderr=subprocess.STDOUT,
-            stdin=subprocess.DEVNULL,
-            timeout=380,
-            check=True,
-        )
+    log = simulate(commands, out)
     hits = Counter(filter(None, events.read_text().split("|")))
     matched = tasks & addresses.keys()
     good = (
@@ -117,3 +99,27 @@ def trace(src, data, elf, platform, out):
     (out / "trace.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result))
     return 0 if good else 1
+
+
+def simulate(commands, out):
+    commands.extend(['emulation RunFor "0.5"', "quit"])
+    resc = out / "trace.resc"
+    resc.write_text("\n".join(commands) + "\n")
+    log = out / "trace.log"
+    with log.open("w") as f:
+        subprocess.run(
+            [
+                "renode",
+                "--disable-gui",
+                "--plain",
+                "--console",
+                "-e",
+                f"include @{resc}",
+            ],
+            stdout=f,
+            stderr=subprocess.STDOUT,
+            stdin=subprocess.DEVNULL,
+            timeout=380,
+            check=True,
+        )
+    return log
