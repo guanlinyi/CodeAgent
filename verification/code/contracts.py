@@ -90,7 +90,7 @@ def generate(spec, cases):
     return "\n".join(lines + ["default: return 2;", "}", "}", ""])
 
 
-def execute(repo, contract, out, db=None):
+def execute(repo, contract, out, db=None, *, thorough=False):
     repo, out = repo.resolve(), out.resolve()
     spec = json.loads(contract.read_text())
     if (
@@ -106,7 +106,10 @@ def execute(repo, contract, out, db=None):
         records = [r for r in records if r["strategy"] != "preserve"]
     if db and not records:
         raise ValueError("no cross-project matches")
-    cases = plan(spec, records)
+    strategies = list(records)
+    if thorough:
+        strategies.extend([{"strategy": "boundary"}, {"strategy": "preserve"}])
+    cases = plan(spec, strategies)
     from .bindings import bind
 
     spec["call"], spec["read"] = bind(repo, spec)

@@ -98,11 +98,29 @@ def main():
     for arg in ("repo", "contract", "output"):
         p.add_argument(arg, type=Path)
     p.add_argument("--database", type=Path)
+    p = sub.add_parser(
+        "develop",
+        help="plan, repair or compose in a disposable copy of a trusted project",
+    )
+    p.add_argument("repo", type=Path)
+    p.add_argument("output", type=Path)
+    p.add_argument("goal")
+    source = p.add_mutually_exclusive_group()
+    source.add_argument("--contract", type=Path)
+    source.add_argument("--library", type=Path)
+    p.add_argument("--database", type=Path)
+    p.add_argument("--expected", type=int, required=True)
+    p.add_argument("--disabled", action="append", default=[])
+    p.add_argument("--budget", type=int, default=12)
     p = sub.add_parser("find")
     p.add_argument("graph", type=Path)
     p.add_argument("query")
     p.add_argument("--period", type=int)
     a = ap.parse_args()
+    if a.cmd == "develop":
+        from .develop import develop
+
+        raise SystemExit(develop(a))
     if a.cmd == "host":
         from verification.code.host import host
 

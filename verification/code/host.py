@@ -60,6 +60,16 @@ def detect(repo):
     return choices[0]
 
 
+def snapshot(repo, work):
+    shutil.copytree(
+        repo,
+        work,
+        ignore=shutil.ignore_patterns(
+            ".git", "build", "*.o", "*.a", "__pycache__", ".venv"
+        ),
+    )
+
+
 def host(repo, out, expected, disabled=()):
     repo, out = repo.resolve(), out.resolve()
     if not repo.is_dir() or out.is_relative_to(repo) or expected < 1:
@@ -68,13 +78,7 @@ def host(repo, out, expected, disabled=()):
     out.mkdir(parents=True)
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         work = Path(tmp) / "src"
-        shutil.copytree(
-            repo,
-            work,
-            ignore=shutil.ignore_patterns(
-                ".git", "build", "*.o", "*.a", "__pycache__", ".venv"
-            ),
-        )
+        snapshot(repo, work)
         if kind == "ctest":
             command(["cmake", "--preset", target], work, out / "configure.log")
             command(

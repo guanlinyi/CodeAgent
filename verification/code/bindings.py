@@ -7,18 +7,25 @@ from pathlib import Path
 from clang.cindex import CursorKind, Diagnostic, Index, TypeKind
 
 
-def bind(repo, spec):
-    header = (repo / spec["header"]).resolve()
+def parse(repo, path, includes):
+    header = (repo / path).resolve()
     builtin = subprocess.check_output(
         ["gcc", "-print-file-name=include"], text=True
     ).strip()
-    args = ["-xc++", "-std=c++17", "-isystem", builtin]
-    for path in [".", *spec["includes"]]:
+    args = ["-xc", "-std=c11"] if header.suffix == ".c" else ["-xc++", "-std=c++17"]
+    args += ["-isystem", builtin]
+    for path in [".", *includes]:
         args += ["-iquote", str(repo / path)]
     unit = Index.create().parse(str(header), args=args)
     errors = [str(d) for d in unit.diagnostics if d.severity >= Diagnostic.Error]
     if errors:
         raise ValueError(errors)
+    return unit
+
+
+def bind(repo, spec):
+    header = (repo / spec["header"]).resolve()
+    unit = parse(repo, header, spec["includes"])
     matches = []
     for node in unit.cursor.walk_preorder():
         if node.kind not in (CursorKind.FUNCTION_DECL, CursorKind.CXX_METHOD):
