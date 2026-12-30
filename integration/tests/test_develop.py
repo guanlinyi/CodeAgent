@@ -138,7 +138,7 @@ class CanGoals(unittest.TestCase):
         from unittest.mock import patch
         from integration.code.develop import Controller
 
-        def execute(repo, dest, dbc):
+        def execute(repo, dest, dbc, *, policy):
             dest.mkdir()
             report = json.loads((repo / dbc).read_text())
             (dest / "summary.json").write_text(json.dumps(report))

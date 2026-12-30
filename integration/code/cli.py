@@ -120,7 +120,21 @@ def main():
     modes.add_argument("--index", type=Path)
     modes.add_argument("--find", nargs="+")
     p.add_argument("--repo", type=Path)
-    p = sub.add_parser("bench", help="discover C codecs and verify DBC frames on host and Renode CAN")
+    p = sub.add_parser(
+        "learn-can",
+        help="investigate missed CAN bit swaps and qualify a local probe policy",
+    )
+    for name in ("repo", "gate", "output"):
+        p.add_argument(name, type=Path)
+    p.add_argument("--dbc", type=Path)
+    p.add_argument("--gate-dbc", type=Path)
+    p.add_argument(
+        "--history", nargs=2, action="append", default=[], metavar=("REPO", "DBC")
+    )
+    sub.add_parser("rollback-can", help="restore the parent CAN policy")
+    p = sub.add_parser(
+        "bench", help="discover C codecs and verify DBC frames on host and Renode CAN"
+    )
     p.add_argument("repo", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--dbc", type=Path)
@@ -144,6 +158,15 @@ def main():
         )
         print(json.dumps(result, ensure_ascii=False, indent=2))
         raise SystemExit(0 if result else 1)
+    if a.cmd == "learn-can":
+        from evolution.code.learn_can import learn
+
+        raise SystemExit(learn(a))
+    if a.cmd == "rollback-can":
+        from evolution.code.can_policy import current, change
+
+        print(json.dumps({"version": change(current()[0])}))
+        return
     if a.cmd == "bench":
         from verification.code.bench import bench
 

@@ -3,6 +3,8 @@
 import json
 import re
 import shutil
+import sqlite3
+from evolution.code.can_policy import current
 import subprocess
 from hashlib import sha256
 from pathlib import Path
@@ -32,7 +34,7 @@ def number(x):
     return str(x) + ("LL" if x < 0 else "ULL")
 
 
-def adapter(header, messages, bindings):
+def adapter(header, messages, bindings, masks=()):
     check(re.fullmatch(r"[a-zA-Z0-9_.+-]+", header.name), "invalid header name")
     lines = [
         f'''#include "{header.name}"
@@ -60,7 +62,7 @@ _Static_assert({stem}_FRAME_ID == {msg.identifier}u &&
 static __attribute__((noinline)) int {function}(unsigned *index) {{
         uint8_t tx[8], rx[8];
         static const struct {{ struct {record} input; uint8_t expected[8]; }} rows[] = {{""")
-        for values, expected in msg.vectors():
+        for values, expected in msg.vectors(masks):
             fields = ", ".join(
                 f".{k}={number(v)}" for k, v in zip(api["fields"], values)
             )
@@ -150,7 +152,7 @@ def digest(file):
     return sha256(file.read_bytes()).hexdigest()
 
 
-def bench(repo, out, dbc=None):
+def bench(repo, out, dbc=None, *, policy=None):
     repo, out = repo.resolve(), out.resolve()
     check(
         not out.is_relative_to(repo) and re.fullmatch(r"[A-Za-z0-9_./+-]+", str(out)),
@@ -180,7 +182,10 @@ def bench(repo, out, dbc=None):
             signals=sum(len(m.signals) for m in messages),
             stage="generate",
         )
-        code, plan = adapter(header, messages, apis)
+        version, masks = current() if policy is None else policy
+        if version != "base":
+            report["policy"] = version
+        code, plan = adapter(header, messages, apis, masks)
         driver = out / "adapter.c"
         driver.write_text(code)
         (out / "plan.json").write_text(
@@ -240,7 +245,13 @@ def bench(repo, out, dbc=None):
         report.update(elf=digest(elf), stage="Renode")
         report["mcu"] = result(virtual(elf, out), plan)
         report.update(stage="complete", ok=report["host"]["ok"] and report["mcu"]["ok"])
-    except (ValueError, OSError, subprocess.SubprocessError, KeyError) as exc:
+    except (
+        ValueError,
+        OSError,
+        subprocess.SubprocessError,
+        KeyError,
+        sqlite3.Error,
+    ) as exc:
         report["reason"] = str(exc)
     (out / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report))

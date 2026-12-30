@@ -56,7 +56,7 @@ class Message:
             check(len(set(bits)) == len(bits), f"overlapping signals: {self.name}")
             yield value
 
-    def vectors(self):
+    def vectors(self, masks=()):
         for branch in self.branches():
             zero = tuple(branch if s.selector else 0 for s in self.signals)
             values = {zero: None}
@@ -68,6 +68,16 @@ class Message:
                     values[zero[:i] + (value,) + zero[i + 1 :]] = None
                 final[i] = -1 if signal.signed else signal.boundaries()[-1]
             values[tuple(final)] = None
+            # Append new probes after the unchanged boundary rows of this branch.
+            for i, signal in enumerate(self.signals):
+                if signal.selector or signal.branch not in (None, branch):
+                    continue
+                span = 1 << len(signal.bits)
+                for mask in masks:
+                    value = mask % span
+                    if signal.signed and value >= span // 2:
+                        value -= span
+                    values[zero[:i] + (value,) + zero[i + 1 :]] = None
             for row in values:
                 word = 0
                 for sig, raw in zip(self.signals, row):

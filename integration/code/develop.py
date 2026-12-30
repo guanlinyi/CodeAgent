@@ -172,6 +172,7 @@ class Controller:
 
     def verify_can(self, repo):
         from verification.code.bench import bench
+        from evolution.code.can_policy import current
 
         a = self.args
         if a.library or a.database or a.disabled or a.expected is not None:
@@ -188,10 +189,11 @@ class Controller:
         if not 1 <= len(files) <= a.budget <= 64:
             raise ValueError("require 1..budget DBC files and budget <= 64")
         state = "verified_no_change"
+        policy = current()
         for dbc in files:
             self.attempts += 1
             dest = self.out / f"bench-{self.attempts}"
-            rc = bench(repo, dest, dbc)
+            rc = bench(repo, dest, dbc, policy=policy)
             report = json.loads((dest / "summary.json").read_text())
             self.log("bench", dbc=str(dbc), folder=dest.name, result=report)
             if rc and report["stage"] == "complete":
