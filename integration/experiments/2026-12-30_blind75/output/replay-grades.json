@@ -1,0 +1,58 @@
+[
+  {
+    "number": 1,
+    "function": "is_msg_valid",
+    "kind": "in",
+    "exit": 0,
+    "delivered": true,
+    "accepted": true,
+    "host_oracle": [
+      0,
+      0
+    ]
+  },
+  {
+    "number": 2,
+    "function": "safety_max_limit_check",
+    "kind": "in",
+    "exit": 0,
+    "delivered": true,
+    "accepted": true,
+    "host_oracle": [
+      0,
+      0
+    ]
+  },
+  {
+    "number": 3,
+    "function": "longitudinal_brake_checks",
+    "kind": "clean",
+    "exit": 0,
+    "delivered": false,
+    "accepted": true,
+    "host_oracle": [
+      0,
+      0
+    ]
+  },
+  {
+    "number": 4,
+    "function": "safety_max_limit_check",
+    "kind": "out",
+    "exit": 1,
+    "delivered": false,
+    "accepted": false
+  },
+  {
+    "number": 5,
+    "function": "longitudinal_brake_checks",
+    "kind": "in",
+    "exit": 0,
+    "delivered": true,
+    "accepted": true,
+    "host_oracle": [
+      0,
+      0
+    ]
+  }
+]
