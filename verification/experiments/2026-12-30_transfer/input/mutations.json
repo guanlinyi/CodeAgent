@@ -1,0 +1,62 @@
+[
+  {
+    "old": "(*potval > (potMax + POT_SLACK))",
+    "new": "(*potval > potMax)",
+    "reason": "高端量程检查漏掉容差，轻微超量程的踏板被误判为故障。"
+  },
+  {
+    "old": "(float)(potmax[potIdx] - potmin[potIdx])",
+    "new": "(float)(potmax[potIdx] - potmin[0])",
+    "reason": "第二路踏板归一化分母误用第一路零点，双路信号出现偏差。"
+  },
+  {
+    "old": "regenBrake); // taper",
+    "new": "regenmax); // taper",
+    "reason": "制动踏板中速回收插值误用松油门回收上限。"
+  },
+  {
+    "old": "100.0f / (100.0f - throtdead)",
+    "new": "100.0f / 100.0f",
+    "reason": "扣除死区后漏掉量程补偿，满踏板无法达到额定请求。"
+  },
+  {
+    "old": "throtmaxRev * 10",
+    "new": "throtmax * 10",
+    "reason": "倒车误用前进挡扭矩上限。"
+  },
+  {
+    "old": "speed, regenendRpm, regenRpm, 0,\n                                  regenmax",
+    "new": "speed, 0, regenRpm, 0,\n                                  regenmax",
+    "reason": "松油门回收按零转速起算，忽略设定的回收截止转速。"
+  },
+  {
+    "old": "RAMPDOWN(throttleRamped, potnom, regenRamp)",
+    "new": "RAMPDOWN(throttleRamped, potnom, throttleRamp)",
+    "reason": "增加回收力度时误用加速斜率。"
+  },
+  {
+    "old": "DerateReason |= 16;",
+    "new": "DerateReason = 16;",
+    "reason": "温度降额覆盖先前的电气降额标志，丢失并发故障信息。"
+  },
+  {
+    "old": "float udcErr = udc - udcmax;",
+    "new": "float udcErr = udc - udcmin;",
+    "reason": "回收时误用母线电压下限，电压尚有余量时提前禁止回收。"
+  },
+  {
+    "old": "idcmax - idcFiltered",
+    "new": "idcmax - idc",
+    "reason": "驱动电流限幅直接使用瞬时采样，短时电流尖峰导致过度降额。"
+  },
+  {
+    "old": "int res = speederr / 4;",
+    "new": "int res = speederr / 2;",
+    "reason": "接近限速时扭矩收减斜率标定错误，相同转速余量下允许两倍驱动请求。"
+  },
+  {
+    "old": "PedalPosTot -= PedalPosArr[PedalPosIdx];",
+    "new": "PedalPosTot -= PedalPosArr[(PedalPosIdx + 1) % PedalPosArrLen];",
+    "reason": "踏板滑动平均移除相邻样本，窗口换代时平稳踏板请求偏移。"
+  }
+]

@@ -1,3 +1,6 @@
 /input/ecu/
 /output/build*/
 /code/*/output/
+/input/check/
+/output/replay.*
+/output/*.bundle

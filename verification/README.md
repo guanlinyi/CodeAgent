@@ -4,6 +4,8 @@
 
 [BTMS 盲修与测试迁移](experiments/2026-12-29_blind/)记录独立出题、修复前后对照、单缺陷检出和新变体验收，含完整复现入口。
 
+[STM32 VCU 跨工程预实验](experiments/2026-12-30_transfer/)比较上游主机套件、无历史独立 AI 与附带 BTMS 缺陷表的 AI，分别检出 1、10、12 个变体，共 12 个。
+
 ## 运行固定案例
 
 使用一次性的 Ubuntu 24.04 x86-64 虚拟机，参考[流水线](../.github/workflows/btms.yml)安装依赖并创建独占的 vcan0。需要允许加载 vcan 的内核，Docker 单独添加 NET_ADMIN 无法补齐宿主内核缺少的 CAN 协议。仅在隔离环境里运行受信任的工程和 Renode 脚本，不连接真实 CAN。首次执行从 CodeAgent 根目录运行以下命令。

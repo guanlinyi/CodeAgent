@@ -1,0 +1,315 @@
+M01
+line 4 T::CheckAndLimitRange(&raw,0) expected 1 observed 0
+line 4 raw expected 3500 observed 500
+line 13 T::CheckAndLimitRange(&raw,1) expected 1 observed 0
+line 13 raw expected 3200 observed 1200
+check 15 expected 1.000000 got 0.000000
+check 16 expected 3500.000000 got 500.000000
+check 17 expected 1.000000 got 0.000000
+check 18 expected 3500.000000 got 500.000000
+check 35 expected 1.000000 got 0.000000
+check 36 expected 3200.000000 got 800.000000
+check 37 expected 1.000000 got 0.000000
+check 38 expected 3200.000000 got 800.000000
+M02
+line 16 T::NormalizeThrottle(2700,1) expected 25 observed -71.4286
+line 17 T::NormalizeThrottle(2200,1) expected 50 observed -142.857
+line 18 T::NormalizeThrottle(1700,1) expected 75 observed -214.286
+line 19 T::NormalizeThrottle(1200,1) expected 100 observed -285.714
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+line 36 pedal(1,0,2100,false,1) expected 40 observed 1.2207e-07
+check 4 expected 1.000000 got -8.000000
+check 6 expected 25.000000 got -200.000000
+check 8 expected 50.000000 got -400.000000
+check 10 expected 73.000000 got -584.000000
+check 12 expected 99.000000 got -792.000000
+check 14 expected 100.000000 got -800.000000
+check 2 expected 15.000000 got 0.000000
+check 3 expected 30.000000 got 0.000000
+check 6 expected 5.000000 got -20.000000
+check 7 expected 30.000000 got -20.000000
+M03
+line 51 pedal(1,450,3500,1) expected -7.5 observed -5
+line 52 pedal(1,700,3500,1) expected -15 observed -10
+line 53 pedal(1,950,3500,1) expected -22.5 observed -15
+line 56 pedal(1,-700,3500,1) expected -15 observed -10
+line 78 pedal(1,700,500,true) expected -15 observed 0
+line 85 pedal(1,700,500,true) expected 0 observed -10
+check 5 expected -0.030000 got -0.020000
+check 6 expected -15.000000 got -10.000000
+check 7 expected -29.969999 got -19.980000
+M04
+line 26 pedal(1,2000,3500) expected 80 observed 70
+line 33 pedal(1,0,2150) expected 40 observed 36
+line 34 pedal(1,0,3500) expected 80 observed 72
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 36 pedal(1,0,2100,false,1) expected 40 observed 36
+line 39 pedal(-1,-1500,3500) expected 30 observed 27
+line 40 pedal(-1,-1500,2150) expected 15 observed 13.5
+line 76 pedal(1,1500,2150) expected 40 observed 36
+line 86 pedal(1,1500,3500) expected 80 observed 70
+check 3 expected 45.000000 got 40.500000
+check 4 expected 90.000000 got 81.000000
+check 11 expected 35.000000 got 29.500000
+check 12 expected 90.000000 got 79.000000
+check 2 expected 15.000000 got 13.500000
+check 3 expected 30.000000 got 27.000000
+check 6 expected 5.000000 got 2.500000
+check 7 expected 30.000000 got 25.000000
+M05
+line 39 pedal(-1,-1500,3500) expected 30 observed 80
+line 40 pedal(-1,-1500,2150) expected 15 observed 40
+check 2 expected 15.000000 got 45.000004
+check 3 expected 30.000000 got 90.000008
+check 6 expected 5.000000 got 35.000008
+check 7 expected 30.000000 got 90.000015
+M06
+line 44 pedal(-1,-700,500) expected -10 observed -11.6667
+line 63 pedal(1,200,500,0) expected 0 observed -3.33333
+line 64 pedal(1,450,500,0) expected -5 observed -7.5
+line 65 pedal(1,700,500,0) expected -10 observed -11.6667
+line 66 pedal(1,950,500,0) expected -15 observed -15.8333
+line 69 pedal(1,-700,500,0) expected -10 observed -11.6667
+line 83 pedal(1,700,500) expected -10 observed -11.6667
+check 6 expected 0.000000 got -4.615385
+check 7 expected -0.020000 got -4.630769
+check 8 expected -10.000000 got -12.307693
+check 9 expected -19.980000 got -19.984615
+check 5 expected -10.000000 got -12.307693
+M07
+line 99 T::RampThrottle(-90) expected -4 observed -10
+line 100 T::RampThrottle(-90) expected -8 observed -20
+line 101 T::RampThrottle(-90) expected -12 observed -30
+line 102 T::RampThrottle(-90) expected -16 observed -35
+line 103 T::RampThrottle(-90) expected -20 observed -35
+line 104 T::RampThrottle(-90) expected -24 observed -35
+line 105 T::RampThrottle(-90) expected -28 observed -35
+line 106 T::RampThrottle(-90) expected -32 observed -35
+check 9 expected -6.000000 got -17.000000
+check 10 expected -12.000000 got -34.000000
+check 11 expected -18.000000 got -35.000000
+check 12 expected -24.000000 got -35.000000
+check 13 expected -30.000000 got -35.000000
+M08
+check 45 expected 19.000000 got 16.000000
+check 60 expected 19.000000 got 16.000000
+check 75 expected 19.000000 got 16.000000
+check 90 expected 19.000000 got 16.000000
+check 105 expected 19.000000 got 16.000000
+M09
+line 116 q expected -14 observed 0
+check 3 expected -35.000000 got 0.000000
+check 4 expected 0.000000 got 2.000000
+check 6 expected 1.000000 got 3.000000
+check 8 expected 1.000000 got 3.000000
+check 10 expected 1.000000 got 3.000000
+check 11 expected -17.500000 got 0.000000
+M10
+line 123 q expected 80 observed 0
+check 1 expected 50.000000 got 0.000000
+check 2 expected 0.000000 got 8.000000
+check 4 expected 0.000000 got 8.000000
+M11
+check 2 expected 50.000000 got 90.000000
+check 3 expected 1.000000 got 2.000000
+check 4 expected 0.000000 got 1.000000
+check 9 expected 8.000000 got 17.000000
+M12
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+line 36 pedal(1,0,2100,false,1) expected 40 observed 39.2
+check 50 expected 0.040000 got 0.020000
+check 52 expected 0.020000 got 0.000000
+check 103 expected 1.000000 got 0.980000
+check 104 expected 0.980000 got 0.960000
+check 105 expected 0.960000 got 0.940000
+check 106 expected 0.940000 got 0.920000
+check 107 expected 0.920000 got 0.900000
+check 108 expected 0.900000 got 0.880000
+check 109 expected 0.880000 got 0.860000
+check 110 expected 0.860000 got 0.840000
+check 111 expected 0.840000 got 0.820000
+check 112 expected 0.820000 got 0.800000
+check 113 expected 0.800000 got 0.780000
+check 114 expected 0.780000 got 0.760000
+check 115 expected 0.760000 got 0.740000
+check 116 expected 0.740000 got 0.720000
+check 117 expected 0.720000 got 0.700000
+check 118 expected 0.700000 got 0.680000
+check 119 expected 0.680000 got 0.660000
+check 120 expected 0.660000 got 0.640000
+check 121 expected 0.640000 got 0.620000
+check 122 expected 0.620000 got 0.600000
+check 123 expected 0.600000 got 0.580000
+check 124 expected 0.580000 got 0.560000
+check 125 expected 0.560000 got 0.540000
+check 126 expected 0.540000 got 0.520000
+check 127 expected 0.520000 got 0.500000
+check 128 expected 0.500000 got 0.480000
+check 129 expected 0.480000 got 0.460000
+check 130 expected 0.460000 got 0.440000
+check 131 expected 0.440000 got 0.420000
+check 132 expected 0.420000 got 0.400000
+check 133 expected 0.400000 got 0.380000
+check 134 expected 0.380000 got 0.360000
+check 135 expected 0.360000 got 0.340000
+check 136 expected 0.340000 got 0.320000
+check 137 expected 0.320000 got 0.300000
+check 138 expected 0.300000 got 0.280000
+check 139 expected 0.280000 got 0.260000
+check 140 expected 0.260000 got 0.240000
+check 141 expected 0.240000 got 0.220000
+check 142 expected 0.220000 got 0.200000
+check 143 expected 0.200000 got 0.180000
+check 144 expected 0.180000 got 0.160000
+check 145 expected 0.160000 got 0.140000
+check 146 expected 0.140000 got 0.120000
+check 147 expected 0.120000 got 0.100000
+check 148 expected 0.100000 got 0.080000
+check 149 expected 0.080000 got 0.060000
+check 150 expected 0.060000 got 0.040000
+check 151 expected 0.040000 got 0.020000
+check 152 expected 0.020000 got 0.000000

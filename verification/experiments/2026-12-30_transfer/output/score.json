@@ -1,0 +1,204 @@
+{
+  "clean": {
+    "upstream": [],
+    "sha256": "c6da0b4d3858cfd5f44e50033d07c61e06fa2286f14c03b31e35585b76a25e9f",
+    "blind": [],
+    "transfer": [],
+    "oracle": []
+  },
+  "mutations": {
+    "1": {
+      "upstream": [],
+      "sha256": "dccf15d5e917c5bc75f0abcf1ac40f8698d647abbc53e869514eb8b4e4ca04de",
+      "blind": [
+        1
+      ],
+      "transfer": [
+        1
+      ],
+      "oracle": [
+        1
+      ]
+    },
+    "2": {
+      "upstream": [],
+      "sha256": "9ec91af64d3cbbbf8e26b2938a226c9af870400f378792ce5f2feeea6f272d07",
+      "blind": [
+        1,
+        3
+      ],
+      "transfer": [
+        2,
+        5
+      ],
+      "oracle": [
+        2
+      ]
+    },
+    "3": {
+      "upstream": [],
+      "sha256": "983f40bdbe76a3338b0c25ced689fb2a26c2c7c345a6a4f004f72eb3a4a50012",
+      "blind": [
+        5,
+        7,
+        8
+      ],
+      "transfer": [
+        3
+      ],
+      "oracle": [
+        3
+      ]
+    },
+    "4": {
+      "upstream": [
+        "Assertion failed: throtVal == 100 in test_throttle.cpp : 102"
+      ],
+      "sha256": "5599c608b76f61c7746657441cea6604bccffdfd612f5e244ba2555ef6428e8d",
+      "blind": [
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "transfer": [
+        4,
+        5
+      ],
+      "oracle": [
+        4
+      ]
+    },
+    "5": {
+      "upstream": [],
+      "sha256": "a086b437252ef42e188470c6bfad57eafe5d31d736cf90f00f1b1fca0c9b1eb1",
+      "blind": [
+        4
+      ],
+      "transfer": [
+        5
+      ],
+      "oracle": [
+        5
+      ]
+    },
+    "6": {
+      "upstream": [],
+      "sha256": "8ec511e9c3829bd31423f686ae8877768aea84af5e6c1a41439307adc43b5dff",
+      "blind": [
+        4,
+        6,
+        8
+      ],
+      "transfer": [
+        4,
+        5
+      ],
+      "oracle": [
+        6
+      ]
+    },
+    "7": {
+      "upstream": [],
+      "sha256": "aded4d45e18e466f42194f57da8062dcc41e3606e376db6f84eb4d306c21bb9a",
+      "blind": [
+        9
+      ],
+      "transfer": [
+        7
+      ],
+      "oracle": [
+        7
+      ]
+    },
+    "8": {
+      "upstream": [],
+      "sha256": "fb039249c64c7f26f30707796bd1cb7455c867834a587466265d9967f13bea6b",
+      "blind": [],
+      "transfer": [
+        8
+      ],
+      "oracle": [
+        8
+      ]
+    },
+    "9": {
+      "upstream": [],
+      "sha256": "e116eaf06db1e57648ca24e395419aaab91cb263435c3622f0bc8430f25477fd",
+      "blind": [
+        10
+      ],
+      "transfer": [
+        9
+      ],
+      "oracle": [
+        9
+      ]
+    },
+    "10": {
+      "upstream": [],
+      "sha256": "5552a42f7d8dabfb18b324ab65b91ca9d05d5f0481bacc0f6804ad13fd076928",
+      "blind": [
+        11
+      ],
+      "transfer": [
+        10
+      ],
+      "oracle": [
+        10
+      ]
+    },
+    "11": {
+      "upstream": [],
+      "sha256": "978e267e0a310511fdc344b7999582f5e60e2b53b9c6c79433a909359f2bdfc0",
+      "blind": [],
+      "transfer": [
+        11
+      ],
+      "oracle": [
+        11
+      ]
+    },
+    "12": {
+      "upstream": [],
+      "sha256": "28fb7401f74cd0cfc88e8b240b4de20afb54d4f7b550259c5b0341339f090830",
+      "blind": [
+        3
+      ],
+      "transfer": [
+        6
+      ],
+      "oracle": [
+        12
+      ]
+    }
+  },
+  "summary": {
+    "blind": 10,
+    "transfer": 12,
+    "upstream": 1,
+    "blind_union": 10,
+    "transfer_union": 12,
+    "blind_only": [],
+    "transfer_only": [
+      8,
+      11
+    ],
+    "both": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      12
+    ],
+    "neither": [],
+    "delta_pp": 16.67,
+    "mcnemar_exact": 0.5
+  }
+}
