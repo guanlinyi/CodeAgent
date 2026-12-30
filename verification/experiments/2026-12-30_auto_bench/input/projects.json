@@ -1,0 +1,5 @@
+{
+  "dashboard": ["virginiamotorsports/dashboard-2025","a073e3883051cdd852ab8527771993f1df3928f2"],
+  "ter": ["Tecnun-eRacing/TeR_DATABASES","ca603467d142d5d447cb5b2cc0b2595eba766c7f"],
+  "cantools": ["cantools/cantools","e3c66da1ab30e37c4ccde1b50b9d114173969e07"]
+}

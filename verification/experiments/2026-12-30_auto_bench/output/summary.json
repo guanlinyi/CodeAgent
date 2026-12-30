@@ -1,0 +1,212 @@
+{
+  "totals": {
+    "messages": 264,
+    "signals": 736,
+    "vectors": 2242
+  },
+  "databases": {
+    "dashboard": {
+      "ok": true,
+      "stage": "complete",
+      "inputs": {
+        "include/ecu-dash2.dbc": "3bec4afae4c0d83f1a62ef670b7dc27574aafb0d0af19ff892ade902e156d353",
+        "include/ecu_dash2.h": "29d08d55f581b4d0b4279e4ece2898704591851324c734c424cb6bd4fb95ccdc",
+        "src/ecu_dash.c": "2f2e36b316c3589124612e838fcf0846ddde4cc64ccaab306af2e48a8fa93f07"
+      },
+      "messages": 5,
+      "signals": 15,
+      "vectors": 33,
+      "adapter": "6d7ef7bd700ca1b301cb7be5da80f21ccefd04fedb94ea8775c6be69a9654acb",
+      "host": {
+        "ok": true,
+        "passed": 33
+      },
+      "platform": "STM32F4 CAN1 -> CAN hub -> CAN2",
+      "elf": "1865653f74f5b4a1c5dfdc87ff90e53eb19ec8711d642d22da5b8e1b96801cc7",
+      "mcu": {
+        "ok": true,
+        "passed": 33
+      }
+    },
+    "AMS": {
+      "ok": true,
+      "stage": "complete",
+      "inputs": {
+        "AMS.dbc": "c98df8424f2b37c18ef1c94ea20b51b73c7af4d87df8555768c090a9337487d9",
+        "ams.h": "2d144c1a238cf7186af311b8a710a2d51538851ed66f2e49302e2884ffa41a3a",
+        "ams.c": "a6bf12185cab804640b48bf8bb790c294d251254446007d233dd86667c6cbf06"
+      },
+      "messages": 9,
+      "signals": 163,
+      "vectors": 388,
+      "adapter": "7d3f178b35a904bfb5670f67a6009037666bbdfb8d976883f8327e5c88d397fb",
+      "host": {
+        "ok": true,
+        "passed": 388
+      },
+      "platform": "STM32F4 CAN1 -> CAN hub -> CAN2",
+      "elf": "8eb4bef7b0f912ee3cbd33609508ab3418f2207a1e4f3e304be7ac9e76143874",
+      "mcu": {
+        "ok": true,
+        "passed": 388
+      }
+    },
+    "INVERTER": {
+      "ok": true,
+      "stage": "complete",
+      "inputs": {
+        "INVERTER.dbc": "5682d1c69dff357c4766b234bcefa8df54f1c17c2b7127e00ee7c69df2f8ed42",
+        "inverter.h": "97ec4e9b2850aad057e3a26c3a83c08c81c73712f4b0741d339c907daef9ba9b",
+        "inverter.c": "48df3edf021368386717b25b61d55cc2f7c595b1c6c72fe7e14af5ba24927c86"
+      },
+      "messages": 30,
+      "signals": 86,
+      "vectors": 300,
+      "adapter": "8d062bf2da99c0b7cf459532f1f6f7d0e57cc7270b6fea9944ac41eb4f20aebc",
+      "host": {
+        "ok": true,
+        "passed": 300
+      },
+      "platform": "STM32F4 CAN1 -> CAN hub -> CAN2",
+      "elf": "f604e6660506f1d52413f62a69b093712ab29311261c5d86260957203805a02a",
+      "mcu": {
+        "ok": true,
+        "passed": 300
+      }
+    },
+    "BOOTER": {
+      "ok": true,
+      "stage": "complete",
+      "inputs": {
+        "BOOTER.dbc": "4ae6c7f4dc3018c2e8e7096668132f5f380032d5954d43d9f1922d65a058438c",
+        "booter.h": "32c8630cd2e4ba9c4bf2c76d3eb47f10d10247b7392d5fdc8c6f45e1f66c6ab3",
+        "booter.c": "ef834ed7f3193324696be763ea2ba54b9dd81bb622cb9c4e0efa3a28109d0042"
+      },
+      "messages": 3,
+      "signals": 10,
+      "vectors": 21,
+      "adapter": "ff325d0b1d2999a73e540b32391e5cab1da4d09ed2975c8cb0fe88a29313ac55",
+      "host": {
+        "ok": true,
+        "passed": 21
+      },
+      "platform": "STM32F4 CAN1 -> CAN hub -> CAN2",
+      "elf": "fcecc19173a64b9a03baf80887903291cf49cece1aeb7eee1949a98f25e53d14",
+      "mcu": {
+        "ok": true,
+        "passed": 21
+      }
+    },
+    "vehicle": {
+      "ok": true,
+      "stage": "complete",
+      "inputs": {
+        "tests/files/dbc/vehicle.dbc": "55692e14309ed8dd3a73c646fa99138d0edd496193a3a8c2e7c42e58ecc39796",
+        "tests/files/c_source/vehicle.h": "654ac34930a0af2e23d52d58458bfcd8d1fde27f59b87fd64acd06cdcf515ca8",
+        "tests/files/c_source/vehicle.c": "8d481f4d67d67017b34dc4729d2a2a73c72aebf1fb4556a25010dc989c5d1dc0"
+      },
+      "messages": 217,
+      "signals": 462,
+      "vectors": 1500,
+      "adapter": "c71ca97260762f56c45a7364859869ebc49ba37c4b597f8f97c8fdd9178f22d1",
+      "host": {
+        "ok": true,
+        "passed": 1500
+      },
+      "platform": "STM32F4 CAN1 -> CAN hub -> CAN2",
+      "elf": "6efab4e21ea3ba6e3b986cd0ed4126a96c0321766531bdc46f8920e1078b5ea4",
+      "mcu": {
+        "ok": true,
+        "passed": 1500
+      }
+    },
+    "HVBMS": {
+      "ok": false,
+      "stage": "discover",
+      "reason": "unsupported or invalid DBC at line 36"
+    },
+    "TER": {
+      "ok": false,
+      "stage": "discover",
+      "reason": "unsupported or invalid DBC at line 149"
+    },
+    "CHARGER": {
+      "ok": false,
+      "stage": "discover",
+      "reason": "unsupported or invalid DBC at line 299"
+    },
+    "ALL": {
+      "ok": false,
+      "stage": "discover",
+      "reason": "unsupported or invalid DBC at line 1559"
+    }
+  },
+  "swap": {
+    "ok": false,
+    "stage": "complete",
+    "inputs": {
+      "include/ecu-dash2.dbc": "3bec4afae4c0d83f1a62ef670b7dc27574aafb0d0af19ff892ade902e156d353",
+      "include/ecu_dash2.h": "29d08d55f581b4d0b4279e4ece2898704591851324c734c424cb6bd4fb95ccdc",
+      "src/ecu_dash.c": "d097a425bb1cee2f0b00c0fe272ff61caf990c74f412f223a43c33d4e4a705e5"
+    },
+    "messages": 5,
+    "signals": 15,
+    "vectors": 33,
+    "adapter": "6d7ef7bd700ca1b301cb7be5da80f21ccefd04fedb94ea8775c6be69a9654acb",
+    "host": {
+      "ok": false,
+      "passed": 1,
+      "error": "payload",
+      "case": {
+        "message": "Motor_Status",
+        "values": [
+          1,
+          0,
+          0
+        ],
+        "expected": "0001000000000000"
+      }
+    },
+    "platform": "STM32F4 CAN1 -> CAN hub -> CAN2",
+    "elf": "a369b961e617138055804d7942b1aa7436dd8e3993cf1119ef466ad8122e7a82",
+    "mcu": {
+      "ok": false,
+      "passed": 1,
+      "error": "payload",
+      "case": {
+        "message": "Motor_Status",
+        "values": [
+          1,
+          0,
+          0
+        ],
+        "expected": "0001000000000000"
+      }
+    }
+  },
+  "disconnected": {
+    "elf": "1865653f74f5b4a1c5dfdc87ff90e53eb19ec8711d642d22da5b8e1b96801cc7",
+    "host": {
+      "ok": true,
+      "passed": 33
+    },
+    "mcu": {
+      "ok": false,
+      "passed": 0,
+      "error": "CAN timeout",
+      "case": {
+        "message": "Motor_Status",
+        "values": [
+          0,
+          0,
+          0
+        ],
+        "expected": "0000000000000000"
+      }
+    }
+  },
+  "goals": [
+    "verified_no_change",
+    "blocked"
+  ]
+}

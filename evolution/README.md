@@ -29,3 +29,5 @@ DB 为本地 SQLite 文件。导入 JSON 数组，每条记录包含来源工程
 用 `python -m codeagent catalog DB --repo REPO --index MANIFEST` 从可信项目入库，用 `python -m codeagent catalog DB --find temperature ntc` 对记录字段做忽略大小写的多词交集查询。见[来源与仿真清单](../composition/experiments/2026-12-30_port/input/)和[整数契约测试](../composition/tests/test_port.py)。
 
 [本地 SQLite 库](code/assets.py)按内容摘要保存信号和带来源许可的组件。清单提供版本、业务含义、边界、状态码和硬件参数。入库时检查证据片段唯一性，记录行号和文件摘要，同版本拒绝信号、引脚或通道冲突。版本标签由调用方提供，文本命中无法证明全部参数或实物接线。只有结构化字段参与判定，自由文本仅供检索。入库调用 composition 提取并验证函数，移植时从库中读取完整组件，复查目标证据。仅在可信源码、清单和本地库上运行，会编译执行项目代码。
+
+[从陌生接口生成测试适配器](../verification/experiments/2026-12-30_auto_bench/)由 verification 实现，供 develop 和 bench 调用。生成范围限定在工程 DBC 与受支持的 C 编解码接口，尚不能自主扩展解析器并发布新规则。

@@ -30,3 +30,13 @@ python -m codeagent develop integration/experiments/2026-12-30_autodev/input/coo
 [编排器](../../composition/code/pipeline.py)按函数签名检索并实际运行候选。整数规则模式在边界测试通过后，额外编译独立循环检查整个声明区间。若只有内部点失败，编排器换组合，修复器在不能定位时停止。所有模式固定驱动、契约及知识来源，候选通过后在新副本重放补丁，重新执行约束与上游主机测试。回归失败会拒绝候选。所有候选耗尽或超出预算时不交付修改。
 
 [验收记录](../experiments/2026-12-30_autodev/)包含真实工程的受控故障与两个小型组件工程。该流程没有覆盖任意自然语言、多模块需求、任务调度接入或实车验收。
+
+## 验证 CAN 报文
+
+在已安装 ARM GNU 工具链和 Renode 的环境中，对可信工程执行下列命令。
+
+~~~sh
+python -m codeagent develop REPO OUT '请验证 CAN 报文。'
+~~~
+
+本任务直接使用工程 DBC，不传 --expected、--disabled、--contract、--library 或 --database。其他开发任务仍要求 --expected。控制器枚举副本中的全部 DBC，--budget 默认 12，最多 64 份，空集或超预算均停止。每份交给[虚拟 CAN 台架](../../verification/#虚拟-can-台架)。只有全部通过才报告 verified_no_change。出现行为不一致时报告 check_failed。若未发现行为错误但部分无法验证，则报告 blocked。原工程保持不变。每份结果见 OUT/output/bench-N，汇总见 OUT/output/report.json。
