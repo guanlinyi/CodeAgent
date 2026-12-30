@@ -112,11 +112,38 @@ def main():
     p.add_argument("--expected", type=int, required=True)
     p.add_argument("--disabled", action="append", default=[])
     p.add_argument("--budget", type=int, default=12)
+    p = sub.add_parser(
+        "catalog", help="register or search trusted signal and component records"
+    )
+    p.add_argument("database", type=Path)
+    modes = p.add_mutually_exclusive_group(required=True)
+    modes.add_argument("--index", type=Path)
+    modes.add_argument("--find", nargs="+")
+    p.add_argument("--repo", type=Path)
+    p = sub.add_parser("port", help="generate and verify a cross-project C++ patch")
+    for arg in ("database", "repo", "request", "output"):
+        p.add_argument(arg, type=Path)
     p = sub.add_parser("find")
     p.add_argument("graph", type=Path)
     p.add_argument("query")
     p.add_argument("--period", type=int)
     a = ap.parse_args()
+    if a.cmd == "catalog":
+        from evolution.code.assets import store, query
+
+        if a.index and not a.repo:
+            ap.error("--index requires --repo")
+        result = (
+            store(a.database, a.repo.resolve(), a.index)
+            if a.index
+            else query(a.database, a.find)
+        )
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        raise SystemExit(0 if result else 1)
+    if a.cmd == "port":
+        from composition.code.port import port
+
+        raise SystemExit(port(a.database, a.repo, a.request, a.output))
     if a.cmd == "develop":
         from .develop import develop
 
