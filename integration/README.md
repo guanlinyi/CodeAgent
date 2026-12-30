@@ -7,3 +7,5 @@
 [固定工程复现](reproduce/)提供 Docker 入口、版本锁与验收门槛。[干净环境实测](experiments/2026-12-29_clean_build/)记录九工程构建和换挡逻辑测试。
 
 [本地自主执行](code/develop.md)支持受限中文任务，自动选择检查、局部修复或纯函数编排，按实际失败反馈重试。查看[闭环验收](experiments/2026-12-30_autodev/)。
+
+[冻结 75% 版本的独立出题记录](experiments/2026-12-30_blind75/examiner.md)保留首次启动失败和同题复跑的两份成绩。[跨工程移植验收](../composition/experiments/2026-12-30_port/)记录后续版本的功能增量。

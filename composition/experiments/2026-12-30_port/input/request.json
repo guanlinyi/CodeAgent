@@ -1,0 +1,13 @@
+{
+  "project": "Stm32-vcu",
+  "revision": "b061f840ea05aa3e6c761953e746dabed9d9a375",
+  "signal": "GP_analog1_sim",
+  "header": "include/temp_meas.h",
+  "source": "src/temp_meas.cpp",
+  "api": "SampleAuxTemperature",
+  "includes": [
+    "include",
+    "libopeninv/include"
+  ],
+  "expected": 9
+}

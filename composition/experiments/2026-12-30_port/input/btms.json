@@ -1,0 +1,86 @@
+{
+  "project": "btms-ecu",
+  "revision": "03f9ee0b2529bc52127cd2da3f67958051c48c5b",
+  "signals": [
+    {
+      "name": "coolant_adc",
+      "tags": [
+        "ntc",
+        "temperature"
+      ],
+      "quantity": "temperature",
+      "unit": "degC",
+      "basis": "source",
+      "profile": "ntc",
+      "pin": "PA3",
+      "channel": "ADC1 INP15",
+      "bits": 16,
+      "normal": [
+        655,
+        64880
+      ],
+      "states": [
+        1,
+        0,
+        2
+      ],
+      "tolerance_c": 0.001,
+      "circuit": {
+        "topology": "pullup_ntc_to_ground",
+        "pullup_ohm": 10000,
+        "r25_ohm": 10000,
+        "beta_k": 3950,
+        "supply_mv": 3300,
+        "vref_mv": 3300
+      },
+      "rule": "原始 ADC 低于 655 判短路，高于 64880 判开路，故障时不写温度。先判原始值再滤波。连续 10 次坏样本置 FLT_COOLANT，10 次好样本清除。",
+      "evidence": [
+        {
+          "file": "app/sensors.h",
+          "contains": "10 kOhm NTC"
+        },
+        {
+          "file": "app/sensors.h",
+          "contains": "to 3.3 V, read by ADC1"
+        },
+        {
+          "file": "app/sensors.h",
+          "contains": "#define SENS_COUNTS_SHORT_BELOW"
+        },
+        {
+          "file": "app/sensors.h",
+          "contains": "#define SENS_COUNTS_OPEN_ABOVE"
+        },
+        {
+          "file": "app/sensors.c",
+          "contains": "Judge the raw reading"
+        },
+        {
+          "file": "drivers/adc.c",
+          "contains": "PA3 = ADC1 INP15"
+        },
+        {
+          "file": "drivers/adc.c",
+          "contains": "16 bits, one conversion"
+        },
+        {
+          "file": "services/faultmgr.c",
+          "contains": "[FLT_COOLANT] ="
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "signal": "coolant_adc",
+      "function": "sensors_coolant_sample",
+      "source": "app/sensors.c",
+      "includes": [
+        "board",
+        "services",
+        "app"
+      ],
+      "license": "LICENSE"
+    }
+  ]
+}

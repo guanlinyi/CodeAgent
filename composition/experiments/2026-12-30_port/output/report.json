@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "request": "38f2afda3adb05d962b35f2ccfc911f7405e22ec1e6bc21245f6bc31972c2389",
+  "component": "22c3cbcb010ba895fa38c9c7bc276774f93d22f3c01688938c845ed4f452721a",
+  "donor": "btms-ecu",
+  "source_signal": "ff625dcb47b4ea5b4f371c072578a167c12b15997c5e62a81e0af0b9b21568e3",
+  "destination": "ad23d6d2c3079b82c5c9587355ebbeb8176ff985a239249e57aed57b2117eb2e",
+  "basis": "simulation",
+  "original": {
+    "inputs": 65536,
+    "trace_sha256": "191f0cb468cbce3b62fb31a7cbc249ac15833821a7ac81c4a54bd1b8f6781bdd",
+    "maximum_error_c": 5.84e-05
+  },
+  "adapted": {
+    "inputs": 4096,
+    "trace_sha256": "afed8d11f908e6142a55f12f8ce34276451a3276b8f19007042be0b93b1fa122",
+    "maximum_error_c": 0.0122075
+  },
+  "patch": "698970931aa095a567bd89a24bb4131b2ab0b0840add3167b905776331be871a"
+}

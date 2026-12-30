@@ -1,0 +1,53 @@
+{
+  "project": "Stm32-vcu",
+  "revision": "b061f840ea05aa3e6c761953e746dabed9d9a375",
+  "signals": [
+    {
+      "name": "GP_analog1_sim",
+      "tags": [
+        "ntc",
+        "temperature"
+      ],
+      "quantity": "temperature",
+      "unit": "degC",
+      "basis": "simulation",
+      "profile": "ntc",
+      "pin": "PC2",
+      "channel": "ADC12_IN12",
+      "bits": 12,
+      "normal": [
+        41,
+        4054
+      ],
+      "states": [
+        1,
+        0,
+        2
+      ],
+      "tolerance_c": 0.02,
+      "circuit": {
+        "topology": "pullup_ntc_to_ground",
+        "pullup_ohm": 10000,
+        "r25_ohm": 10000,
+        "beta_k": 3950,
+        "supply_mv": 3300,
+        "vref_mv": 3300
+      },
+      "rule": "假设通用模拟输入接入同型分压器。以 12 位计数判短路、有效和开路，故障不改写输出。仅供主机验证，未确认实物接线。",
+      "evidence": [
+        {
+          "file": "include/anain_prj.h",
+          "contains": "ANA_IN_ENTRY(GP_analog1, GPIOC, 2)"
+        },
+        {
+          "file": "libopeninv/src/anain.cpp",
+          "contains": "PC2 ADC12_IN12"
+        },
+        {
+          "file": "include/param_prj.h",
+          "contains": "potmax, \"dig\", 0, 4095"
+        }
+      ]
+    }
+  ]
+}
